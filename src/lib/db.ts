@@ -236,8 +236,14 @@ export async function deleteWebinar(id: string): Promise<number> {
   return data?.length ?? 0
 }
 
-export async function countRegistrations(webinarId: string): Promise<number> {
-  const { count, error } = await supabase
+// `client`: the admin control page passes the suite client — the session the
+// SDK's two-step prompt upgrades — and calls these only once that session owes
+// no code (platform 0343 refuses `registrations` until then, as an EMPTY list).
+export async function countRegistrations(
+  webinarId: string,
+  client: RpcClient = supabase,
+): Promise<number> {
+  const { count, error } = await client
     .from('registrations')
     .select('id', { head: true, count: 'exact' })
     .eq('webinar_id', webinarId)
@@ -247,8 +253,9 @@ export async function countRegistrations(webinarId: string): Promise<number> {
 
 export async function listRegistrations(
   webinarId: string,
+  client: RpcClient = supabase,
 ): Promise<RegistrationRow[]> {
-  const { data, error } = await supabase
+  const { data, error } = await client
     .from('registrations')
     .select('*')
     .eq('webinar_id', webinarId)

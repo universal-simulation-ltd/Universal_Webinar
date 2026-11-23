@@ -23,7 +23,7 @@ import {
   VolumeX,
   X,
 } from 'lucide-react'
-import { Chip, ValueChip } from '@unisim/sdk'
+import { Chip, ValueChip, useTwoStepDue, useUniversal } from '@unisim/sdk'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -92,6 +92,35 @@ export function AdminControl() {
 
   const knownMessageIds = useRef<Set<string>>(new Set())
 
+  // The attendee list is the host's own data: platform 0343 refuses
+  // `registrations` to a session that has an authenticator app but has not
+  // entered its code, and a refused read is EMPTY ("No one has registered
+  // yet"), not an error. So it is read on the suite session — the one this
+  // page's sign-in and the SDK's code dialog use — and only once that session
+  // owes nothing; useTwoStepDue re-asks when the code is entered, so the list
+  // arrives without a reload.
+  const { supabase: suite, session } = useUniversal()
+  const hostId = session?.user && session.user.is_anonymous !== true ? session.user.id : null
+  const twoStep = useTwoStepDue(suite, hostId)
+  const webinarId = webinar?.id ?? null
+
+  useEffect(() => {
+    if (!webinarId || twoStep !== 'clear') return
+    let active = true
+    Promise.all([countRegistrations(webinarId, suite), listRegistrations(webinarId, suite)])
+      .then(([count, regs]) => {
+        if (!active) return
+        setRegistrationCount(count)
+        setRegistrations(regs)
+      })
+      .catch((err) => {
+        if (active) setError(getErrorMessage(err, 'Could not load registrations.'))
+      })
+    return () => {
+      active = false
+    }
+  }, [webinarId, twoStep, suite])
+
   useEffect(() => {
     let active = true
     setLoading(true)
@@ -104,17 +133,13 @@ export function AdminControl() {
           return
         }
         setWebinar(w)
-        const [count, regs, msgs, rxns, atts, reqs] = await Promise.all([
-          countRegistrations(w.id),
-          listRegistrations(w.id),
+        const [msgs, rxns, atts, reqs] = await Promise.all([
           listMessages(w.id),
           listReactionsForWebinar(w.id),
           listAttendees(w.id),
           listSpeakRequests(w.id),
         ])
         if (!active) return
-        setRegistrationCount(count)
-        setRegistrations(regs)
         setMessages(msgs)
         setReactions(rxns)
         setAttendees(atts)
@@ -614,11 +639,13 @@ export function AdminControl() {
                 Registrations
               </CardTitle>
               <CardDescription>
-                {registrationCount} pre-registered
+                {twoStep === 'clear'
+                  ? `${registrationCount} pre-registered`
+                  : 'Loads once your two-step code is entered'}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {registrations.length === 0 ? (
+              {twoStep !== 'clear' ? null : registrations.length === 0 ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400">
                   No one has registered yet.
                 </p>
