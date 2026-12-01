@@ -9,7 +9,6 @@ import type { CustomAnswers } from './customQuestions'
 import type {
   AttendanceRow,
   AttendeeInsert,
-  AttendeeRole,
   AttendeeRow,
   JoinTokenLookup,
   MessageRow,
@@ -19,10 +18,8 @@ import type {
   SpeakQueueRow,
   SpeakRequestInsert,
   SpeakRequestRow,
-  SpeakRequestStatus,
   WebinarInsert,
   WebinarRow,
-  WebinarUpdate,
   WebinarWithManageToken,
 } from './database.types'
 
@@ -142,16 +139,6 @@ export async function getSharedDoc(webinarId: string): Promise<SharedDoc | null>
   return { url: res.url, name: res.name ?? null }
 }
 
-export async function listWebinars(): Promise<WebinarRow[]> {
-  const { data, error } = await supabase
-    .from('webinars')
-    .select(WEBINAR_COLUMNS)
-    .order('scheduled_at', { ascending: false, nullsFirst: false })
-    .order('created_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []).map(publicWebinarRow)
-}
-
 export async function getWebinarBySlug(slug: string): Promise<WebinarRow | null> {
   const { data, error } = await supabase
     .from('webinars')
@@ -205,63 +192,6 @@ export async function createWebinar(
     manage_token: manageToken,
     entry_pin: null,
   }
-}
-
-export async function updateWebinar(
-  id: string,
-  patch: WebinarUpdate,
-): Promise<WebinarRow> {
-  const { data, error } = await supabase
-    .from('webinars')
-    .update(patch)
-    .eq('id', id)
-    .select(WEBINAR_COLUMNS)
-    .single()
-  if (error) throw error
-  return publicWebinarRow(data)
-}
-
-// Returns how many rows were actually removed. PostgREST reports an RLS-denied
-// DELETE as a *success with zero rows*, not an error — so without reading the
-// count back, a caller cannot tell "removed" from "not allowed to remove", and
-// the rollback in HostNewForm would report success having done nothing. (Same
-// trap on UPDATE: an anon/guest session silently updates zero rows.)
-export async function deleteWebinar(id: string): Promise<number> {
-  const { data, error } = await supabase
-    .from('webinars')
-    .delete()
-    .eq('id', id)
-    .select('id')
-  if (error) throw error
-  return data?.length ?? 0
-}
-
-// `client`: the admin control page passes the suite client — the session the
-// SDK's two-step prompt upgrades — and calls these only once that session owes
-// no code (platform 0343 refuses `registrations` until then, as an EMPTY list).
-export async function countRegistrations(
-  webinarId: string,
-  client: RpcClient = supabase,
-): Promise<number> {
-  const { count, error } = await client
-    .from('registrations')
-    .select('id', { head: true, count: 'exact' })
-    .eq('webinar_id', webinarId)
-  if (error) throw error
-  return count ?? 0
-}
-
-export async function listRegistrations(
-  webinarId: string,
-  client: RpcClient = supabase,
-): Promise<RegistrationRow[]> {
-  const { data, error } = await client
-    .from('registrations')
-    .select('*')
-    .eq('webinar_id', webinarId)
-    .order('registered_at', { ascending: false })
-  if (error) throw error
-  return (data ?? []) as RegistrationRow[]
 }
 
 // Unverified hosts (token-only, no auth session) read their registrations
@@ -668,17 +598,6 @@ export async function sendMessage(
   if (error) throw error
 }
 
-export async function softDeleteMessage(messageId: string): Promise<void> {
-  const { error } = await supabase
-    .from('messages')
-    .update({
-      deleted_at: new Date().toISOString(),
-      deleted_by_admin: true,
-    })
-    .eq('id', messageId)
-  if (error) throw error
-}
-
 // ──────────────────────────────────────────────────────────────────────────────
 // Reactions
 // ──────────────────────────────────────────────────────────────────────────────
@@ -724,51 +643,6 @@ export async function removeReaction(
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Attendee moderation (admin only)
-// ──────────────────────────────────────────────────────────────────────────────
-
-export async function listAttendees(webinarId: string): Promise<AttendeeRow[]> {
-  const { data, error } = await supabase
-    .from('attendees')
-    .select('*')
-    .eq('webinar_id', webinarId)
-    .is('left_at', null)
-    .order('joined_at', { ascending: true })
-  if (error) throw error
-  return (data ?? []) as AttendeeRow[]
-}
-
-export async function muteAttendee(
-  attendeeId: string,
-  muted: boolean,
-): Promise<void> {
-  const { error } = await supabase
-    .from('attendees')
-    .update({ muted_by_admin: muted })
-    .eq('id', attendeeId)
-  if (error) throw error
-}
-
-export async function setAttendeeRole(
-  attendeeId: string,
-  role: AttendeeRole,
-): Promise<void> {
-  const { error } = await supabase
-    .from('attendees')
-    .update({ role })
-    .eq('id', attendeeId)
-  if (error) throw error
-}
-
-export async function kickAttendee(attendeeId: string): Promise<void> {
-  const { error } = await supabase
-    .from('attendees')
-    .update({ left_at: new Date().toISOString() })
-    .eq('id', attendeeId)
-  if (error) throw error
-}
-
-// ──────────────────────────────────────────────────────────────────────────────
 // Speak requests
 // ──────────────────────────────────────────────────────────────────────────────
 
@@ -795,32 +669,4 @@ export async function raiseSpeakRequest(
     .single()
   if (error) throw error
   return data as SpeakRequestRow
-}
-
-/**
- * The admin control room's approve / deny. Goes through migration 0004's
- * `resolve_speak_request`, which resolves the request AND moves the attendee's
- * role in one transaction.
- *
- * ⚠️ This used to be a plain `update` on `speak_requests`, which meant the
- * admin room's **Approve button never actually promoted anybody** — it marked
- * the request approved and left `attendees.role` as 'guest', so the person was
- * never given a publish-capable LiveKit token. The RPC has existed in prod
- * since Phase 4 (verified 2026-08-05); it simply wasn't being called. The
- * host-side equivalent is `approveSpeakRequestByToken` (migration 0105).
- *
- * Admin-only by `is_admin()` inside the function — which is also why the old
- * table update was doubly untrustworthy: PostgREST reports an RLS-denied
- * UPDATE as a success with zero rows, so a denial would have looked identical
- * to success. An RPC raises.
- */
-export async function resolveSpeakRequest(
-  requestId: string,
-  status: SpeakRequestStatus,
-): Promise<void> {
-  const { error } = await supabase.rpc('resolve_speak_request', {
-    p_request_id: requestId,
-    p_status: status,
-  })
-  if (error) throw error
 }

@@ -2,7 +2,7 @@
 
 This walks you through the **one-time backend setup** for Universal Webinar. Total time: ~10 minutes. No credit card required.
 
-You'll create a Supabase project, run the migration SQL, create the admin user, and paste two env vars locally and on Vercel.
+You'll create a Supabase project, run the migration SQL, and paste two env vars locally and on Vercel.
 
 ---
 
@@ -25,7 +25,7 @@ In **SQL Editor → New query**, paste each migration file in order and click **
 
 1. [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) — creates the tables, base RLS, and the Realtime publication.
 2. [`supabase/migrations/0002_phase3_chat.sql`](supabase/migrations/0002_phase3_chat.sql) — adds the guest-chat RLS policies, identity helper functions, and the `author_name` trigger.
-3. [`supabase/migrations/0003_multihost.sql`](supabase/migrations/0003_multihost.sql) — pivots to multi-host SaaS: adds host-email / company / logo fields to webinars, the `manage_token`-based RPC for unverified hosts, the OTP-verification RPC, and the `logos` storage bucket. Pins `is_admin()` to `accounts@unisim.co.uk` so OTP-verified hosts don't inherit god-mode.
+3. [`supabase/migrations/0003_multihost.sql`](supabase/migrations/0003_multihost.sql) — pivots to multi-host SaaS: adds host-email / company / logo fields to webinars, the `manage_token`-based RPC for unverified hosts, the OTP-verification RPC, and the `logos` storage bucket. Pins `is_admin()` to `accounts@unisim.co.uk` so OTP-verified hosts don't inherit platform-admin rights.
 4. [`supabase/migrations/0005_registration_list.sql`](supabase/migrations/0005_registration_list.sql) — the read counterpart of the `manage_token` write RPC: `list_registrations_by_token(slug, token)` lets an unverified host see their own registrations on `/host/w/:slug`. Also tightens the authenticated registration policies so an OTP-verified host only sees / manages registrations for their own webinars (the old policy let any host read every host's registrant emails).
 
 (`0004_phase4_livekit.sql` is the Phase 4 video migration — see the LiveKit section below; run it when you reach Phase 4.)
@@ -34,59 +34,11 @@ All migrations are idempotent and safe to re-run.
 
 ---
 
-## 3. Create the admin user
+## 3. No admin user needed
 
-1. In the left nav, open **Authentication → Users**.
-2. Click **Add user → Create new user**.
-3. Email: `Accounts@unisim.co.uk` (or whichever admin email you want).
-4. Set a strong password and save it.
-5. **Important**: Check **Auto Confirm User** before creating, so you don't have to click an email link.
+Earlier versions had an admin sign-in at `/admin/login` and an admin dashboard. That area was removed on 2026-12-01 (any `/admin` address now redirects to `/host/new`). Hosts create a webinar at `/host/new` and run it from their private host link (`/host/w/:slug`), so there is no account to create here.
 
-That's your admin login.
-
-> Email signup is the default Auth method. Anyone with the anon key can *attempt* to sign in, but only this user has a valid password.
-
-> **Optional but recommended**: under **Authentication → Providers → Email**, turn **off** "Enable email signups" so nobody else can create an account through the front-end.
-
-## 3a. Enable anonymous sign-in (required from Phase 3 onward)
-
-Guests don't sign up — they join with just a name and email, which becomes an attendee row tied to a Supabase **anonymous** user. RLS uses that anonymous user's `auth.uid()` to gate who can post chat messages and reactions.
-
-Turn it on under **Authentication → Sign In / Providers**:
-
-1. Find **"Allow anonymous sign-ins"** (sometimes nested under the Email provider, depending on your dashboard version) and toggle it **on**.
-2. Save.
-
-If you skip this, the Join page will fail with "Anonymous sign-ins are disabled".
-
-## 3b. Enable Email OTP (required from Phase 3.5)
-
-Hosts verify their email with a 6-digit code when they click **Go live** for the first time. This uses Supabase's built-in Email OTP.
-
-1. Still under **Authentication → Sign In / Providers**, open the **Email** block.
-2. Make sure **"Enable Email Provider"** is on.
-3. Find **"Confirm email"** / **"Email OTP expiration"** / **"OTP length"** — defaults are fine (6 digits, 1-hour expiry).
-4. *(Optional)* Turn **off** **"Enable email signups"** if you only want hosts who came through the OTP flow — Supabase still allows OTP sign-in for existing users when signups are off. With signups on, anyone with an email can become a host (which is the SaaS intent).
-
-## 3c. Wire Resend as the SMTP provider so OTP emails come from your domain
-
-By default Supabase sends auth emails from `noreply@mail.app.supabase.io`, throttled to a handful per hour. Connect Resend (you already have a UNI SIM account) so the codes arrive from `webinar@unisim.co.uk`.
-
-1. In Resend → **Domains** → confirm `unisim.co.uk` is verified (or use a sub-domain like `mail.unisim.co.uk`). Make sure the SPF / DKIM records are green.
-2. Generate an **API key** in Resend with **Sending Access** — copy the value (`re_xxx`).
-3. In Supabase → **Project Settings → Authentication → SMTP Settings** → enable **"Enable Custom SMTP"** and fill in:
-   - Sender email: `webinar@unisim.co.uk`
-   - Sender name: `Universal Webinar`
-   - Host: `smtp.resend.com`
-   - Port: `465` (SSL) or `587` (TLS)
-   - Username: `resend`
-   - Password: paste the Resend API key
-4. Save and click **Send test email** to your own inbox. You should receive a test mail from `webinar@unisim.co.uk`.
-5. *(Optional)* Customise the OTP template under **Authentication → Email Templates → "Magic Link"** — that's the one used for OTP. Replace the boilerplate with your own copy, keeping the `{{ .Token }}` placeholder for the 6-digit code.
-
-## 3d. Verify the logos storage bucket exists
-
-Migration 0003 already creates a public `logos` bucket. To double-check: **Storage** in the left nav → you should see a bucket named `logos` marked public. If it's not there, re-run migration 0003.
+> Leave email sign-ups **on** under **Authentication → Providers → Email**: hosts confirm their address with a one-time code when they go live, and that creates their account.
 
 ---
 
@@ -116,7 +68,7 @@ Then:
 npm run dev
 ```
 
-Open <http://localhost:5173/admin/login>, sign in with `Accounts@unisim.co.uk` and your password. You should land on the dashboard.
+Open <http://localhost:5173/host/new> and create a webinar. You should land on its host page.
 
 ---
 
@@ -135,13 +87,12 @@ Click **Save**, then **Deployments → … → Redeploy** to apply.
 
 ## 7. Verify end-to-end
 
-1. **Admin login**: `https://your-vercel-url/admin/login` → sign in.
-2. **Create a webinar**: click **New webinar** on the dashboard.
-3. **Copy the registration link** from the control room (top of the page).
-4. **Open it in another browser / incognito**, fill in name + email, submit.
-5. Back in the control room: refresh — your registration appears in the right-side **Registrations** panel.
+1. **Create a webinar**: open `https://your-vercel-url/host/new` and fill in the form. You land on the host page (`/host/w/:slug`).
+2. **Copy the registration link** from the host page (top of the page).
+3. **Open it in another browser / incognito**, fill in name + email, submit.
+4. Back on the host page: your registration appears in the **Registrations** panel.
 
-If all five steps work, Phase 2 is complete. 🎉
+If all four steps work, the backend is set up. 🎉
 
 ---
 
@@ -263,7 +214,7 @@ Click **Run**. You should see `Success. No rows returned.`
 
 This migration adds:
 - Guest RLS policies on the `speak_requests` table so attendees can submit and read their own requests.
-- A `resolve_speak_request(request_id, status)` function that the admin calls to atomically approve/deny a request and update the attendee's role in one transaction.
+- A `resolve_speak_request(request_id, status)` function a platform admin can call to atomically approve/deny a request and update the attendee's role in one transaction.
 
 ---
 
@@ -281,26 +232,24 @@ This migration adds:
 
 ### Step 7 — Test it end-to-end
 
-Open two browser windows — one for admin, one for a test guest.
+Open two browser windows — one for the host, one for a test guest.
 
 **Browser permissions:** the first time you use the camera/mic, your browser will ask for permission. Click **Allow**. If you accidentally clicked Block, reset it in your browser's address bar (click the lock icon → Permissions).
 
-1. **Admin** (`/admin/login`) → create a webinar or open an existing one → open the control room (`/admin/w/:slug`).
+1. **Host** → create a webinar at `/host/new` (or open your host link, `/host/w/:slug`).
 2. **Guest** → open `/w/:slug` in a second browser/incognito → fill in name + email → join.
-3. **Admin** → click **Go live**. Your camera preview should appear in the stage area. If it asks for camera permission, click Allow.
+3. **Host** → click **Go live** (the first time, confirm your email with the code it sends). Your camera preview should appear in the stage area. If it asks for camera permission, click Allow.
 4. **Guest** → refresh (or the status will update automatically via realtime) → you should see the host's video stream appear.
 5. **Guest** → click **Request to speak**. The button changes to "Request sent — waiting…"
-6. **Admin** → the speaker queue card shows the guest's name with Approve/Deny buttons → click **Approve**.
+6. **Host** → the speaker queue shows the guest's name → click **On air** (or ✕ to turn the request down, or the block icon to stop them asking again).
 7. **Guest** → their view switches to the full `VideoConference` stage. They can now turn on their camera/mic.
-8. **Admin** → click the mute icon (speaker icon) next to any attendee → the guest sees "The host has muted you" and their chat input disappears.
-9. **Admin** → click **✕** next to an attendee → they are kicked and redirected back to the join page.
-10. **Admin** → click **End webinar** → the session closes.
+8. **Host** → click **End webinar** → the session closes and you land on the wrap-up page.
 
 ---
 
 ### Troubleshooting
 
-**"LiveKit is not configured" shown in the admin stage**
+**"LiveKit is not configured" shown in the host stage**
 > `VITE_LIVEKIT_URL` is not set. Add it to `.env.local` and restart `npm run dev`, or add it to Cloudflare Pages env vars and redeploy.
 
 **Camera/mic not working**

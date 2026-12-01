@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { UniversalAppsNavBar, UniversalNavBar, UpdateNotice, type AboutAppConfig } from '@unisim/sdk'
+import { UniversalAppsNavBar, UpdateNotice, type AboutAppConfig } from '@unisim/sdk'
 import { HeaderBrandMark } from './HeaderBrandMark'
 import { Logo } from './Logo'
 import { useThemeStore } from '@/stores/themeStore'
@@ -83,39 +83,6 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <Footer />
-    </div>
-  )
-}
-
-export function AdminLayout() {
-  // No Settings page and no tab strip (James, 2026-09-28: settings live in
-  // "Tune this app" suite-wide). The page held only the admin's email and Sign
-  // out, which the account panel already has, and a "coming soon" card.
-  // No Actions menu here, but App preferences still offers the colour scheme
-  // override — the same store as the public bar, so the two always agree.
-  const theme = useThemeStore((s) => s.effective)
-
-  // Since SDK 0.222.0 UniversalNavBar sits fixed at the foot of a phone screen
-  // (below 768px) and pads <body> by --u-bar-bottom. index.css gives html, body
-  // and #root `height: 100%`, so long content overflows <body> and that padding
-  // lands at the bottom of the screen, not under the last line. Pad this root
-  // instead, as the SDK README says (0px on wider screens).
-  return (
-    <div className="flex min-h-full flex-col bg-slate-50 pb-[var(--u-bar-bottom,0px)] dark:bg-slate-950">
-      <UniversalNavBar
-        product="webinar"
-        productLogo={<ProductLogo />}
-        newAssessmentHref={null}
-        theme={theme}
-        about={ABOUT}
-        onResetDefaults={resetWebinarPrefs}
-        themeStore={useThemeStore}
-        // BASE_URL, not `/` — see the note in PublicLayout.
-        suiteSwitcherIconSrc={`${import.meta.env.BASE_URL}unisim-icon.png`}
-      />
-      <main className="flex-1">
-        <Outlet />
-      </main>
     </div>
   )
 }

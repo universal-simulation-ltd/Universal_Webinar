@@ -357,8 +357,8 @@ export function HostManage() {
         .then(([q, s]) => {
           if (!active) return
           setSpeakQueue(q)
-          // Picks up a speaker promoted from the admin control room, or from
-          // this host's other tab, rather than only what this page did itself.
+          // Picks up a speaker promoted from this host's other tab or device,
+          // rather than only what this page did itself.
           setSpeakers(s)
         })
         .catch(() => {

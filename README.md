@@ -4,7 +4,7 @@
 
 A modern, mobile-friendly webinar platform — host live Q&A with chat, reactions, and on-demand speakers.
 
-Built as an installable PWA. One admin hosts a single live webinar. Guests join with a name and email, watch the stream, chat with emoji reactions and floating hearts, and can request to come on camera for live Q&A. The admin moderates everything: mute, kick, ban, delete messages, screen-share, lock the room with a PIN.
+Built as an installable PWA. Anyone can host a webinar from `/host/new`, no sign-up needed to start; the host runs the room from their own private link. Guests join with a name and email, watch the stream, chat with emoji reactions and floating hearts, and can request to come on camera for live Q&A. The host approves speakers, takes them off air, blocks repeat requests, screen-shares and can lock the room with a PIN.
 
 ## Stack
 
@@ -16,9 +16,9 @@ Built as an installable PWA. One admin hosts a single live webinar. Guests join 
 - **Video/audio:** LiveKit Cloud *(wires up in Phase 4)*
 - **Hosting:** Cloudflare Pages, served at <https://opensource.unisim.co.uk/webinar> via the `opensource-portal` Worker
 
-## Current status: Phase 2 — Supabase, admin auth, webinar CRUD, pre-registration
+## Routes
 
-The admin can sign in, create webinars, share a pre-registration link, and see registrations roll in. See [SUPABASE.md](SUPABASE.md) for one-time backend setup (~10 minutes, no card).
+A host creates a webinar, shares the pre-registration link, and runs the room from their private host link. See [SUPABASE.md](SUPABASE.md) for one-time backend setup (~10 minutes, no card).
 
 | Route | Page |
 | --- | --- |
@@ -26,9 +26,12 @@ The admin can sign in, create webinars, share a pre-registration link, and see r
 | `/w/:slug/register` | Pre-registration (name + email) |
 | `/w/:slug` | Guest join (name + email at the door) |
 | `/w/:slug/live` | Guest live room (video + chat — Phases 3–4) |
-| `/admin/login` | Admin sign-in (Supabase Auth) |
-| `/admin` | Admin dashboard — list + create webinars |
-| `/admin/w/:slug` | Admin control room (settings, registrations, live controls) |
+| `/replay/:id` | Replay of a recorded session |
+| `/host/new` | Host a webinar (create one) |
+| `/host/w/:slug` | The host's room: settings, registrations, speaker queue, go live |
+| `/host/w/:slug/wrap` | After "End webinar": keep, replay and close decisions |
+
+The old admin area (`/admin`, `/admin/login`, `/admin/w/:slug`) was removed on 2026-12-01; any `/admin` address now redirects to `/host/new`.
 
 ## Local development
 
@@ -77,10 +80,8 @@ This is built in phases. Each phase ends with a verification checkpoint before t
 src/
   components/
     ui/                shadcn primitives (Button, Input, Card, Dialog, Label)
-    Layout.tsx         Public + admin layouts
+    Layout.tsx         Public layout (suite nav bar + footer)
     Logo.tsx           Brand mark
-    NewWebinarDialog.tsx
-    ProtectedRoute.tsx
   lib/
     auth.tsx           Auth provider + useAuth hook (Supabase)
     brand.ts           Color tokens
@@ -95,11 +96,10 @@ src/
     Register.tsx        Pre-registration
     Live.tsx            (stubbed — Phase 3)
     NotFound.tsx
-    admin/
-      Login.tsx
-      Dashboard.tsx     Lists webinars + opens NewWebinarDialog
-      Control.tsx       Live controls, settings toggles, registrations list
-      Settings.tsx
+    host/
+      New.tsx           Create a webinar
+      Manage.tsx        The host's room (manage-token link)
+      WrapUp.tsx        After the session ends
   index.css
   App.tsx
   main.tsx
