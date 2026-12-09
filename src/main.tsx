@@ -1,3 +1,5 @@
+// Practice mode (SDK 0.274.0+): must run before anything reads storage.
+import '@unisim/sdk/practice-boot'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
