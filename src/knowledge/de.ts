@@ -43,34 +43,34 @@ Universal Webinar nutzt WebRTC, den in moderne Browser eingebauten Standard für
 
 ## Wenn das Bild wackelt
 
-Live-Video passt sich an die vorhandene Verbindung an. Wird Ihre Verbindung langsamer, kann das Bild unschärfer werden oder kurz stehen bleiben, während der Ton weiterläuft, denn der Stream gibt dem Live-Bleiben Vorrang vor der Bildschärfe. Einige praktische Tipps:
+Live-Video passt sich an die vorhandene Verbindung an. Wird deine Verbindung langsamer, kann das Bild unschärfer werden oder kurz stehen bleiben, während der Ton weiterläuft, denn der Stream gibt dem Live-Bleiben Vorrang vor der Bildschärfe. Einige praktische Tipps:
 
 - Für Gastgeber und alle, die auf Sendung gehen, bringt eine Kabelverbindung oder ein Platz nahe am WLAN-Router den größten Unterschied.
-- Wenn Sie andere Apps schließen, die das Internet stark nutzen, etwa große Downloads oder andere Videoanrufe, wird Kapazität frei.
-- Bleibt das Video dauerhaft eingefroren, verbindet Sie ein Neuladen der Seite meist wieder mit dem Raum.
+- Wenn du andere Apps schließt, die das Internet stark nutzen, etwa große Downloads oder andere Videoanrufe, wird Kapazität frei.
+- Bleibt das Video dauerhaft eingefroren, verbindet dich ein Neuladen der Seite meist wieder mit dem Raum.
 
-## Ihre Kamera und Ihr Mikrofon
+## Deine Kamera und dein Mikrofon
 
-Teilnehmende empfangen nur Video. Ihre eigene Kamera und Ihr Mikrofon werden nie verwendet, es sei denn, der Gastgeber holt Sie auf Sendung und Sie schalten sie dann selbst ein. Beim ersten Mal fragt Ihr Browser Sie um Erlaubnis.`,
+Teilnehmende empfangen nur Video. Deine eigene Kamera und dein Mikrofon werden nie verwendet, es sei denn, der Gastgeber holt dich auf Sendung und du schaltest sie dann selbst ein. Beim ersten Mal fragt dein Browser dich um Erlaubnis.`,
   },
   {
     id: 'registering-and-joining',
     title: 'Anmelden und teilnehmen',
-    summary: 'Die Bestätigung, die Erinnerungen und der Teilnahmelink, und was ein Gastgeber verlangen kann, bevor Sie hineinkommen.',
+    summary: 'Die Bestätigung, die Erinnerungen und der Teilnahmelink, und was ein Gastgeber verlangen kann, bevor du hineinkommst.',
     group: 'So funktioniert es',
     body: `## Anmelden
 
-Für die Anmeldung werden Ihr Name und Ihre E-Mail-Adresse abgefragt, dazu Antworten auf eventuelle Fragen, die der Gastgeber hinzugefügt hat. Sie brauchen kein Konto.
+Für die Anmeldung werden dein Name und deine E-Mail-Adresse abgefragt, dazu Antworten auf eventuelle Fragen, die der Gastgeber hinzugefügt hat. Du brauchst kein Konto.
 
-Nach der Anmeldung erhalten Sie eine Bestätigungs-E-Mail mit den Details der Sitzung, eine Einladung, die Sie in Ihren Kalender übernehmen können, und Ihren eigenen persönlichen Teilnahmelink. Dieser Link bringt Sie auf jedem Gerät direkt hinein, ohne dass Sie Ihre Angaben erneut eingeben müssen. Es lohnt sich also, ihn aufzubewahren.
+Nach der Anmeldung erhältst du eine Bestätigungs-E-Mail mit den Details der Sitzung, eine Einladung, die du in deinen Kalender übernehmen kannst, und deinen eigenen persönlichen Teilnahmelink. Dieser Link bringt dich auf jedem Gerät direkt hinein, ohne dass du deine Angaben erneut eingeben musst. Es lohnt sich also, ihn aufzubewahren.
 
 ## Erinnerungen und Nachbereitung
 
-Sofern der Gastgeber sie nicht abgeschaltet hat, erhalten Sie außerdem:
+Sofern der Gastgeber sie nicht abgeschaltet hat, erhältst du außerdem:
 
 - eine Erinnerung innerhalb der 24 Stunden vor Beginn der Sitzung;
 - eine zweite Erinnerung etwa eine Stunde vor Beginn;
-- eine Nachricht nach dem Ende, die sich für Ihre Teilnahme bedankt oder, falls Sie es verpasst haben, darauf hinweist. Fügt der Gastgeber einen Link zu einer Aufzeichnung hinzu, ist er enthalten. Diese Nachricht wird verschickt, sobald der Gastgeber eine Aufzeichnung hinzugefügt hat, oder einen Tag nach dem Ende des Webinars, falls er das nicht getan hat.
+- eine Nachricht nach dem Ende, die sich für deine Teilnahme bedankt oder, falls du es verpasst hast, darauf hinweist. Fügt der Gastgeber einen Link zu einer Aufzeichnung hinzu, ist er enthalten. Diese Nachricht wird verschickt, sobald der Gastgeber eine Aufzeichnung hinzugefügt hat, oder einen Tag nach dem Ende des Webinars, falls er das nicht getan hat.
 
 Jede E-Mail enthält denselben persönlichen Teilnahmelink. Gastgeber können die Bestätigung, die Erinnerungen und die Nachbereitung getrennt ein- oder ausschalten.
 
@@ -78,100 +78,100 @@ Jede E-Mail enthält denselben persönlichen Teilnahmelink. Gastgeber können di
 
 Gastgeber können den Zugang auf verschiedene Weise einrichten:
 
-- **Freigabe** — Ihre Anmeldung wartet, bis der Gastgeber sie freigibt. Die Bestätigungs-E-Mail mit Ihrem Teilnahmelink wird erst verschickt, wenn Sie freigegeben wurden.
+- **Freigabe** — deine Anmeldung wartet, bis der Gastgeber sie freigibt. Die Bestätigungs-E-Mail mit deinem Teilnahmelink wird erst verschickt, wenn du freigegeben wurdest.
 - **Platzbegrenzung** — ist das Webinar voll, landen neue Anmeldungen auf einer Warteliste, und die Personen rücken automatisch nach, wenn ein Platz frei wird.
 - **Offener Teilnahmelink** — der Gastgeber kann Leuten erlauben, am Tag selbst ohne vorherige Anmeldung teilzunehmen, und diesen Zugang jederzeit schließen. Wer sich bereits angemeldet hat und freigegeben wurde, kommt weiterhin hinein.
 - **PIN** — der Gastgeber kann den Raum mit einer PIN schützen. Alle brauchen sie zum Eintreten, auch angemeldete Personen.
 
-Diese Regeln werden vom Dienst geprüft, nicht nur von der Seite, die Sie sehen.
+Diese Regeln werden vom Dienst geprüft, nicht nur von der Seite, die du siehst.
 
 ## Teilnahme am Tag selbst
 
-Öffnen Sie Ihren Teilnahmelink oder den Link, den der Gastgeber geteilt hat, und geben Sie Ihren Namen und Ihre E-Mail-Adresse ein, falls danach gefragt wird. Ihr Browser merkt sie sich für das nächste Mal. Im Raum können Sie zuschauen, im Chat schreiben, Reaktionen senden und die Hand heben, um ums Wort zu bitten.`,
+Öffne deinen Teilnahmelink oder den Link, den der Gastgeber geteilt hat, und gib deinen Namen und deine E-Mail-Adresse ein, falls danach gefragt wird. Dein Browser merkt sie sich für das nächste Mal. Im Raum kannst du zuschauen, im Chat schreiben, Reaktionen senden und die Hand heben, um ums Wort zu bitten.`,
   },
   {
     id: 'hosting-a-webinar',
     title: 'Ein Webinar veranstalten',
-    summary: 'Ihr Verwaltungslink, live gehen, Fragen annehmen und abschließen.',
+    summary: 'Dein Verwaltungslink, live gehen, Fragen annehmen und abschließen.',
     group: 'So funktioniert es',
     body: `## Einrichtung
 
-Sie können die Details eines neuen Webinars ausfüllen, ohne sich anzumelden. Um live zu gehen oder es zu planen, brauchen Sie eine kostenlose Universal ID: Wenn Sie noch keine haben, schickt Ihnen die App einen sechsstelligen Code per E-Mail, und mit dessen Eingabe wird Ihr Konto erstellt. Das Hosten ist mit einer Universal ID kostenlos. Kostenlose Konten haben ein großzügiges Limit, und falls Sie es einmal erreichen, schafft das Schließen eines gespeicherten Webinars Platz für das nächste. Ein kostenloses Webinar kann bis zu 25 Personen haben und dauert höchstens 90 Minuten; in den letzten zehn Minuten sieht der Host, wie viel Zeit noch bleibt.
+Du kannst die Details eines neuen Webinars ausfüllen, ohne dich anzumelden. Um live zu gehen oder es zu planen, brauchst du eine kostenlose Universal ID: Wenn du noch keine hast, schickt dir die App einen sechsstelligen Code per E-Mail, und mit dessen Eingabe wird dein Konto erstellt. Das Hosten ist mit einer Universal ID kostenlos. Kostenlose Konten haben ein großzügiges Limit, und falls du es einmal erreichst, schafft das Schließen eines gespeicherten Webinars Platz für das nächste. Ein kostenloses Webinar kann bis zu 25 Personen haben und dauert höchstens 90 Minuten; in den letzten zehn Minuten sieht der Host, wie viel Zeit noch bleibt.
 
-Wenn Sie ein Webinar erstellen, erhalten Sie einen **Verwaltungslink**. Er ist der Schlüssel zu Ihrem Webinar: Wer ihn hat, kann die Einstellungen ändern, die Anmeldungen sehen und den Raum leiten. Dieser Browser merkt ihn sich für Sie, aber bewahren Sie eine Kopie an einem sicheren Ort auf, damit Sie das Webinar auch von einem anderen Gerät aus verwalten können, und geben Sie ihn nicht weiter.
+Wenn du ein Webinar erstellst, erhältst du einen **Verwaltungslink**. Er ist der Schlüssel zu deinem Webinar: Wer ihn hat, kann die Einstellungen ändern, die Anmeldungen sehen und den Raum leiten. Dieser Browser merkt ihn sich für dich, aber bewahre eine Kopie an einem sicheren Ort auf, damit du das Webinar auch von einem anderen Gerät aus verwalten kannst, und gib ihn nicht weiter.
 
 ## Im Raum
 
-- **Ihre Bühne** — Ihre Kamera und Ihr Mikrofon werden an alle im Raum übertragen.
-- **Ein Dokument teilen** — Sie können ein PDF oder ein Bild auf die Bühne stellen, damit die Teilnehmenden es lesen können. Jede Person scrollt selbst; die Seiten laufen nicht synchron mit Ihren.
-- **Fragen** — Teilnehmende heben die Hand. Sie können jemanden auf Sendung holen, wieder herausnehmen, eine Anfrage ablehnen oder eine Person daran hindern, erneut zu fragen, während sie weiterhin zuschauen und im Chat schreiben kann.
-- **Anmeldungen** — Sie sehen, wer sich angemeldet hat, können Personen freigeben oder ablehnen, wenn Sie eine Freigabe verlangen, und eine Warteliste verwalten.
+- **Deine Bühne** — deine Kamera und dein Mikrofon werden an alle im Raum übertragen.
+- **Ein Dokument teilen** — du kannst ein PDF oder ein Bild auf die Bühne stellen, damit die Teilnehmenden es lesen können. Jede Person scrollt selbst; die Seiten laufen nicht synchron mit deinen.
+- **Fragen** — Teilnehmende heben die Hand. Du kannst jemanden auf Sendung holen, wieder herausnehmen, eine Anfrage ablehnen oder eine Person daran hindern, erneut zu fragen, während sie weiterhin zuschauen und im Chat schreiben kann.
+- **Anmeldungen** — du siehst, wer sich angemeldet hat, kannst Personen freigeben oder ablehnen, wenn du eine Freigabe verlangst, und eine Warteliste verwalten.
 
 ## Abschluss
 
 Wenn die Sitzung endet, fasst die Abschlussseite zusammen, was noch zu tun ist.
 
-1. **Aufzeichnung** — Universal Webinar zeichnet die Sitzung nicht selbst auf. Wenn Sie sie auf andere Weise aufgezeichnet haben, fügen Sie den Link hier ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
-2. **Ihre Liste** — laden Sie eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
-3. **Behalten oder schließen** — wählen Sie **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie Sie möchten. Oder wählen Sie **Webinar schließen**, um Platz für Ihr nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Laden Sie Ihre Liste also vorher herunter.`,
+1. **Aufzeichnung** — Universal Webinar zeichnet die Sitzung nicht selbst auf. Wenn du sie auf andere Weise aufgezeichnet hast, füge den Link hier ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
+2. **Deine Liste** — lade eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
+3. **Behalten oder schließen** — wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste also vorher herunter.`,
   },
   {
     id: 'privacy-for-attendees',
-    title: 'Ihre Privatsphäre als Teilnehmende',
-    summary: 'Was Sie teilen, wer es sehen kann und wie lange es aufbewahrt wird.',
+    title: 'Deine Privatsphäre als teilnehmende Person',
+    summary: 'Was du teilst, wer es sehen kann und wie lange es aufbewahrt wird.',
     group: 'Datenschutz und Sicherheit',
-    body: `## Was Sie angeben
+    body: `## Was du angibst
 
-Wenn Sie sich anmelden oder teilnehmen, geben Sie Ihren Namen und Ihre E-Mail-Adresse an, dazu Antworten auf eventuelle Fragen des Gastgebers. Die App erfasst außerdem, ob Sie den Raum betreten haben, was Sie im Chat schreiben, welche Reaktionen Sie senden und ob Sie um das Wort gebeten haben.
+Wenn du dich anmeldest oder teilnimmst, gibst du deinen Namen und deine E-Mail-Adresse an, dazu Antworten auf eventuelle Fragen des Gastgebers. Die App erfasst außerdem, ob du den Raum betreten hast, was du im Chat schreibst, welche Reaktionen du sendest und ob du um das Wort gebeten hast.
 
 ## Wer was sehen kann
 
-- **Andere Teilnehmende** sehen Ihren Namen neben Ihren Chatnachrichten. Ihre E-Mail-Adresse sehen sie nicht.
-- **Der Gastgeber** sieht Ihren Namen, Ihre E-Mail-Adresse, Ihre Antworten, ob Sie teilgenommen haben, und Ihre Chatnachrichten. Er kann diese Liste herunterladen, wie bei jeder Veranstaltung, die er durchführt.
-- **Alle im Raum** können Sie sehen und hören, wenn der Gastgeber Sie auf Sendung holt und Sie Ihre Kamera oder Ihr Mikrofon einschalten. Andernfalls werden Ihre Kamera und Ihr Mikrofon nicht verwendet.
+- **Andere Teilnehmende** sehen deinen Namen neben deinen Chatnachrichten. Deine E-Mail-Adresse sehen sie nicht.
+- **Der Gastgeber** sieht deinen Namen, deine E-Mail-Adresse, deine Antworten, ob du teilgenommen hast, und deine Chatnachrichten. Er kann diese Liste herunterladen, wie bei jeder Veranstaltung, die er durchführt.
+- **Alle im Raum** können dich sehen und hören, wenn der Gastgeber dich auf Sendung holt und du deine Kamera oder dein Mikrofon einschaltest. Andernfalls werden deine Kamera und dein Mikrofon nicht verwendet.
 
-## Die E-Mails, die Sie erhalten
+## Die E-Mails, die du erhältst
 
-Ihre E-Mail-Adresse wird verwendet, um Ihnen die Bestätigung, die Erinnerungen und die Nachbereitung zu dem Webinar zu schicken, für das Sie sich angemeldet haben, sofern der Gastgeber diese nicht abgeschaltet hat. Zu diesem Zweck wird sie an den E-Mail-Versanddienst weitergegeben.
+Deine E-Mail-Adresse wird verwendet, um dir die Bestätigung, die Erinnerungen und die Nachbereitung zu dem Webinar zu schicken, für das du dich angemeldet hast, sofern der Gastgeber diese nicht abgeschaltet hat. Zu diesem Zweck wird sie an den E-Mail-Versanddienst weitergegeben.
 
 ## Live-Video und -Audio
 
-Video und Audio werden über verschlüsselte Verbindungen übertragen, wie bei allen WebRTC-Verbindungen. Auf dem Weg zu allen im Raum laufen sie über die Server des Videodienstes, sie sind also nicht Ende-zu-Ende-verschlüsselt. Universal Webinar zeichnet die Sitzung nicht auf; ein Gastgeber kann sie mit anderen Werkzeugen aufzeichnen und sollte Ihnen das mitteilen, wenn er es tut.
+Video und Audio werden über verschlüsselte Verbindungen übertragen, wie bei allen WebRTC-Verbindungen. Auf dem Weg zu allen im Raum laufen sie über die Server des Videodienstes, sie sind also nicht Ende-zu-Ende-verschlüsselt. Universal Webinar zeichnet die Sitzung nicht auf; ein Gastgeber kann sie mit anderen Werkzeugen aufzeichnen und sollte dir das mitteilen, wenn er es tut.
 
 ## Wie lange es aufbewahrt wird
 
-Ihre Anmeldung bleibt beim Webinar. Wenn ein Gastgeber im kostenlosen Tarif ein Webinar schließt, werden es und alle Anmeldungen 30 Tage später gelöscht. Ein Gastgeber, der ein Webinar behalten möchte oder einen kostenpflichtigen Tarif nutzt, kann sie länger aufbewahren. Für jede Liste, die der Gastgeber heruntergeladen hat, ist er selbst verantwortlich.
+Deine Anmeldung bleibt beim Webinar. Wenn ein Gastgeber im kostenlosen Tarif ein Webinar schließt, werden es und alle Anmeldungen 30 Tage später gelöscht. Ein Gastgeber, der ein Webinar behalten möchte oder einen kostenpflichtigen Tarif nutzt, kann sie länger aufbewahren. Für jede Liste, die der Gastgeber heruntergeladen hat, ist er selbst verantwortlich.
 
-## Was Ihr Browser sich merkt
+## Was dein Browser sich merkt
 
-Ihr Browser merkt sich den Namen und die E-Mail-Adresse, mit denen Sie teilgenommen haben, damit Sie sie beim nächsten Mal nicht erneut eingeben müssen.`,
+Dein Browser merkt sich den Namen und die E-Mail-Adresse, mit denen du teilgenommen hast, damit du sie beim nächsten Mal nicht erneut eingeben musst.`,
   },
   {
     id: 'privacy-for-hosts',
     title: 'Sicherheit für Gastgeber',
-    summary: 'Ihren Verwaltungslink schützen, und was öffentlich ist.',
+    summary: 'Deinen Verwaltungslink schützen, und was öffentlich ist.',
     group: 'Datenschutz und Sicherheit',
-    body: `## Ihr Verwaltungslink ist der Schlüssel
+    body: `## Dein Verwaltungslink ist der Schlüssel
 
-Wer Ihren Verwaltungslink hat, kann Ihr Webinar leiten: die Einstellungen ändern, die Angaben jeder angemeldeten Person sehen, Leute auf Sendung holen und es schließen. Behandeln Sie ihn wie ein Passwort. Fügen Sie ihn nicht in den Chat des Raums ein und schicken Sie ihn nicht an Teilnehmende; geben Sie ihnen stattdessen den Teilnahme- oder Anmeldelink.
+Wer deinen Verwaltungslink hat, kann dein Webinar leiten: die Einstellungen ändern, die Angaben jeder angemeldeten Person sehen, Leute auf Sendung holen und es schließen. Behandle ihn wie ein Passwort. Füge ihn nicht in den Chat des Raums ein und schicke ihn nicht an Teilnehmende; gib ihnen stattdessen den Teilnahme- oder Anmeldelink.
 
 ## Was öffentlich ist und was nicht
 
-- **Öffentlich** — die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen. Die E-Mail-Adresse, mit der Sie veranstalten, und ein etwaiger Aufzeichnungslink, den Sie hinzufügen, werden zusammen mit diesen Details gespeichert. Verwenden Sie also eine Adresse, die Teilnehmende ruhig sehen dürfen.
-- **Öffentlich für alle, die den Link haben** — ein Dokument, das Sie auf der Bühne teilen, und Ihr Logo werden unter langen, zufälligen Webadressen gespeichert. Wer eine dieser Adressen hat, kann die Datei öffnen. Genau das ermöglicht es allen im Raum, sie zu sehen. Wenn Sie ein geteiltes Dokument entfernen, wird es gelöscht.
-- **Privat** — die E-Mail-Adressen und Antworten der Angemeldeten sowie die PIN des Raums werden nie auf öffentlichen Seiten angezeigt. Sie werden nur an jemanden herausgegeben, der Ihren Verwaltungslink vorlegt.
+- **Öffentlich** — die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen. Die E-Mail-Adresse, mit der du veranstaltest, und ein etwaiger Aufzeichnungslink, den du hinzufügst, werden zusammen mit diesen Details gespeichert. Verwende also eine Adresse, die Teilnehmende ruhig sehen dürfen.
+- **Öffentlich für alle, die den Link haben** — ein Dokument, das du auf der Bühne teilst, und dein Logo werden unter langen, zufälligen Webadressen gespeichert. Wer eine dieser Adressen hat, kann die Datei öffnen. Genau das ermöglicht es allen im Raum, sie zu sehen. Wenn du ein geteiltes Dokument entfernst, wird es gelöscht.
+- **Privat** — die E-Mail-Adressen und Antworten der Angemeldeten sowie die PIN des Raums werden nie auf öffentlichen Seiten angezeigt. Sie werden nur an jemanden herausgegeben, der deinen Verwaltungslink vorlegt.
 
 ## Zur PIN des Raums
 
-Eine PIN hält zufällige Besucher fern. Sie wird vom Dienst geprüft, nicht nur von der Seite, und der Dienst begrenzt, wie viele falsche Versuche möglich sind. Trotzdem ist eine PIN eine kurze Zahl. Sie eignet sich daher eher dafür, eine Veranstaltung geordnet zu halten, als etwas wirklich Sensibles zu schützen. Verwenden Sie eine längere PIN, wenn es darauf ankommt, und ändern Sie sie für jede Sitzung.
+Eine PIN hält zufällige Besucher fern. Sie wird vom Dienst geprüft, nicht nur von der Seite, und der Dienst begrenzt, wie viele falsche Versuche möglich sind. Trotzdem ist eine PIN eine kurze Zahl. Sie eignet sich daher eher dafür, eine Veranstaltung geordnet zu halten, als etwas wirklich Sensibles zu schützen. Verwende eine längere PIN, wenn es darauf ankommt, und ändere sie für jede Sitzung.
 
-## Die Daten Ihrer Angemeldeten
+## Die Daten deiner Angemeldeten
 
-Sie sind dafür verantwortlich, wie Sie die heruntergeladene Liste verwenden. Schreiben Sie den Leuten nur zu dem, wofür sie sich angemeldet haben, und löschen Sie Kopien, die Sie nicht mehr brauchen. Im kostenlosen Tarif werden ein Webinar und seine Anmeldungen 30 Tage nach dem Schließen gelöscht; wenn Sie es in der Cloud speichern, bleiben sie erhalten, bis Sie es schließen.
+Du bist dafür verantwortlich, wie du die heruntergeladene Liste verwendest. Schreibe den Leuten nur zu dem, wofür sie sich angemeldet haben, und lösche Kopien, die du nicht mehr brauchst. Im kostenlosen Tarif werden ein Webinar und seine Anmeldungen 30 Tage nach dem Schließen gelöscht; wenn du es in der Cloud speicherst, bleiben sie erhalten, bis du es schließt.
 
-## Ihr Konto
+## Dein Konto
 
-Zum Veranstalten wird Ihre Universal ID verwendet, dasselbe Konto wie in allen UNI·SIM-Apps. Ihre E-Mail-Adresse wird mit einem Einmalcode bestätigt, bevor Sie live gehen können.`,
+Zum Veranstalten wird deine Universal ID verwendet, dasselbe Konto wie in allen UNI·SIM-Apps. Deine E-Mail-Adresse wird mit einem Einmalcode bestätigt, bevor du live gehen kannst.`,
   },
 ]
 

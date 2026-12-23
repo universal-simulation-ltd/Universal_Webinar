@@ -43,34 +43,34 @@ Universal Webinar utiliza WebRTC, el estándar integrado en los navegadores mode
 
 ## Cuando la imagen falla
 
-El vídeo en directo se adapta a la conexión disponible. Si su conexión se ralentiza, la imagen puede perder nitidez o detenerse brevemente mientras el sonido continúa, porque la señal prioriza seguir en directo frente a mantenerse nítida. Algunos consejos prácticos:
+El vídeo en directo se adapta a la conexión disponible. Si tu conexión se ralentiza, la imagen puede perder nitidez o detenerse brevemente mientras el sonido continúa, porque la señal prioriza seguir en directo frente a mantenerse nítida. Algunos consejos prácticos:
 
 - Para los anfitriones y cualquier persona que salga en antena, una conexión por cable o un lugar cerca del router wifi es lo que más se nota.
 - Cerrar otras aplicaciones que usen mucho internet, como descargas grandes u otras videollamadas, libera capacidad.
-- Si el vídeo se queda congelado definitivamente, recargar la página suele volver a conectarle a la sala.
+- Si el vídeo se queda congelado definitivamente, recargar la página suele volver a conectarte a la sala.
 
-## Su cámara y su micrófono
+## Tu cámara y tu micrófono
 
-Los asistentes solo reciben vídeo. Su cámara y su micrófono nunca se utilizan, salvo que el anfitrión le saque en antena y usted los active después. La primera vez, su navegador le pedirá permiso.`,
+Los asistentes solo reciben vídeo. Tu cámara y tu micrófono nunca se utilizan, salvo que el anfitrión te saque en antena y tú los actives después. La primera vez, tu navegador te pedirá permiso.`,
   },
   {
     id: 'registering-and-joining',
     title: 'Inscribirse y unirse',
-    summary: 'La confirmación, los recordatorios y el enlace de acceso, y lo que un anfitrión puede exigir antes de dejarle entrar.',
+    summary: 'La confirmación, los recordatorios y el enlace de acceso, y lo que un anfitrión puede exigir antes de dejarte entrar.',
     group: 'Cómo funciona',
     body: `## Inscribirse
 
-Para inscribirse solo se piden su nombre y su dirección de correo electrónico, además de las respuestas a las preguntas que el anfitrión haya añadido. No necesita una cuenta.
+Para inscribirte solo se piden tu nombre y tu dirección de correo electrónico, además de las respuestas a las preguntas que el anfitrión haya añadido. No necesitas una cuenta.
 
-Una vez inscrito, recibe un correo de confirmación con los detalles de la sesión, una invitación que puede añadir a su calendario y su propio enlace de acceso personal. Ese enlace le lleva directamente a la sesión desde cualquier dispositivo sin volver a escribir sus datos, así que conviene guardarlo.
+Una vez inscrito, recibes un correo de confirmación con los detalles de la sesión, una invitación que puedes añadir a tu calendario y tu propio enlace de acceso personal. Ese enlace te lleva directamente a la sesión desde cualquier dispositivo sin volver a escribir tus datos, así que conviene guardarlo.
 
 ## Recordatorios y seguimiento
 
-Salvo que el anfitrión los haya desactivado, también recibe:
+Salvo que el anfitrión los haya desactivado, también recibes:
 
 - un recordatorio en las 24 horas anteriores al inicio de la sesión;
 - un segundo recordatorio aproximadamente una hora antes del inicio;
-- un mensaje de seguimiento cuando termine, para agradecerle su asistencia o, si no pudo asistir, para indicárselo. Si el anfitrión añade un enlace a una grabación, se incluye. El mensaje de seguimiento se envía en cuanto el anfitrión ha añadido una grabación, o un día después de que termine el webinar si no lo ha hecho.
+- un mensaje de seguimiento cuando termine, para agradecerte tu asistencia o, si no pudiste asistir, para indicártelo. Si el anfitrión añade un enlace a una grabación, se incluye. El mensaje de seguimiento se envía en cuanto el anfitrión ha añadido una grabación, o un día después de que termine el webinar si no lo ha hecho.
 
 Cada correo incluye el mismo enlace de acceso personal. Los anfitriones pueden activar o desactivar por separado la confirmación, los recordatorios y el seguimiento.
 
@@ -78,100 +78,100 @@ Cada correo incluye el mismo enlace de acceso personal. Los anfitriones pueden a
 
 Los anfitriones pueden configurar el acceso de distintas maneras:
 
-- **Aprobación** — su inscripción queda en espera hasta que el anfitrión la apruebe. El correo de confirmación con su enlace de acceso solo se envía una vez que ha sido aprobado.
+- **Aprobación** — tu inscripción queda en espera hasta que el anfitrión la apruebe. El correo de confirmación con tu enlace de acceso solo se envía una vez que has sido aprobado.
 - **Límite de plazas** — cuando el webinar está completo, las nuevas inscripciones pasan a una lista de espera, y las personas avanzan automáticamente cuando se libera una plaza.
 - **Enlace de acceso abierto** — el anfitrión puede permitir que la gente se una el mismo día sin inscribirse antes, y puede cerrar esa puerta en cualquier momento. Las personas que ya se inscribieron y fueron aprobadas pueden seguir entrando.
 - **PIN** — el anfitrión puede proteger la sala con un PIN. Todo el mundo lo necesita para entrar, incluidas las personas inscritas.
 
-Estas reglas las comprueba el servicio, no solo la página que usted ve.
+Estas reglas las comprueba el servicio, no solo la página que tú ves.
 
 ## Unirse el día de la sesión
 
-Abra su enlace de acceso, o el enlace que haya compartido el anfitrión, e introduzca su nombre y su correo electrónico si se le piden. Su navegador los recuerda para la próxima vez. En la sala puede mirar, escribir en el chat, enviar reacciones y levantar la mano para pedir la palabra.`,
+Abre tu enlace de acceso, o el enlace que haya compartido el anfitrión, e introduce tu nombre y tu correo electrónico si se te piden. Tu navegador los recuerda para la próxima vez. En la sala puedes mirar, escribir en el chat, enviar reacciones y levantar la mano para pedir la palabra.`,
   },
   {
     id: 'hosting-a-webinar',
     title: 'Organizar un webinar',
-    summary: 'Su enlace de gestión, salir en directo, atender preguntas y cerrar la sesión.',
+    summary: 'Tu enlace de gestión, salir en directo, atender preguntas y cerrar la sesión.',
     group: 'Cómo funciona',
     body: `## Preparación
 
-Puede rellenar los detalles de un nuevo webinar sin iniciar sesión. Para salir en directo o programarlo, necesita un Universal ID gratuito: si no tiene uno, la aplicación le envía por correo un código de seis dígitos, y al introducirlo se crea su cuenta. Organizar webinars es gratis con un Universal ID. Las cuentas gratuitas tienen un límite generoso y, si alguna vez lo alcanza, cerrar un webinar que haya guardado deja sitio para el siguiente. Un webinar gratuito admite hasta 25 personas y dura como máximo 90 minutos; en los diez últimos minutos, el anfitrión ve cuánto tiempo queda.
+Puedes rellenar los detalles de un nuevo webinar sin iniciar sesión. Para salir en directo o programarlo, necesitas un Universal ID gratuito: si no tienes uno, la aplicación te envía por correo un código de seis dígitos, y al introducirlo se crea tu cuenta. Organizar webinars es gratis con un Universal ID. Las cuentas gratuitas tienen un límite generoso y, si alguna vez lo alcanzas, cerrar un webinar que hayas guardado deja sitio para el siguiente. Un webinar gratuito admite hasta 25 personas y dura como máximo 90 minutos; en los diez últimos minutos, el anfitrión ve cuánto tiempo queda.
 
-Al crear un webinar obtiene un **enlace de gestión**. Es la llave de su webinar: quien lo tenga puede cambiar la configuración, ver las inscripciones y dirigir la sala. Este navegador lo recuerda por usted, pero guarde una copia en un lugar seguro para poder gestionar el webinar desde otro dispositivo, y no lo comparta.
+Al crear un webinar obtienes un **enlace de gestión**. Es la llave de tu webinar: quien lo tenga puede cambiar la configuración, ver las inscripciones y dirigir la sala. Este navegador lo recuerda por ti, pero guarda una copia en un lugar seguro para poder gestionar el webinar desde otro dispositivo, y no lo compartas.
 
 ## En la sala
 
-- **Su escenario** — su cámara y su micrófono se emiten a todas las personas de la sala.
-- **Compartir un documento** — puede mostrar un PDF o una imagen en el escenario para que los asistentes lo lean. Cada persona se desplaza por él por su cuenta; las páginas no se sincronizan con las suyas.
-- **Preguntas** — los asistentes levantan la mano. Puede sacar a alguien en antena, volver a retirarlo, rechazar una petición o impedir que una persona vuelva a pedir la palabra sin dejar de permitirle mirar y escribir en el chat.
-- **Inscripciones** — puede ver quién se ha inscrito, aprobar o rechazar a personas si exige aprobación, y gestionar una lista de espera.
+- **Tu escenario** — tu cámara y tu micrófono se emiten a todas las personas de la sala.
+- **Compartir un documento** — puedes mostrar un PDF o una imagen en el escenario para que los asistentes lo lean. Cada persona se desplaza por él por su cuenta; las páginas no se sincronizan con las tuyas.
+- **Preguntas** — los asistentes levantan la mano. Puedes sacar a alguien en antena, volver a retirarlo, rechazar una petición o impedir que una persona vuelva a pedir la palabra sin dejar de permitirle mirar y escribir en el chat.
+- **Inscripciones** — puedes ver quién se ha inscrito, aprobar o rechazar a personas si exiges aprobación, y gestionar una lista de espera.
 
 ## Cierre
 
 Cuando termina la sesión, la página de cierre reúne lo que queda por hacer.
 
-1. **Grabación** — Universal Webinar no graba la sesión por sí mismo. Si la ha grabado de otra forma, pegue aquí el enlace y se enviará en el correo de seguimiento a todas las personas inscritas.
-2. **Su lista** — descargue un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
-3. **Guardar o cerrar** — elija **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quiera. O elija **Cerrar webinar** para dejar sitio a su próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descargue antes su lista.`,
+1. **Grabación** — Universal Webinar no graba la sesión por sí mismo. Si la has grabado de otra forma, pega aquí el enlace y se enviará en el correo de seguimiento a todas las personas inscritas.
+2. **Tu lista** — descarga un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
+3. **Guardar o cerrar** — elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista.`,
   },
   {
     id: 'privacy-for-attendees',
-    title: 'Su privacidad como asistente',
-    summary: 'Qué comparte, quién puede verlo y durante cuánto tiempo se conserva.',
+    title: 'Tu privacidad como asistente',
+    summary: 'Qué compartes, quién puede verlo y durante cuánto tiempo se conserva.',
     group: 'Privacidad y seguridad',
-    body: `## Lo que usted aporta
+    body: `## Lo que aportas tú
 
-Cuando se inscribe o se une, aporta su nombre y su dirección de correo electrónico, además de las respuestas a las preguntas que el anfitrión haya añadido. La aplicación también registra si entró en la sala, lo que escribe en el chat, las reacciones que envía y cualquier petición de palabra.
+Cuando te inscribes o te unes, aportas tu nombre y tu dirección de correo electrónico, además de las respuestas a las preguntas que el anfitrión haya añadido. La aplicación también registra si entraste en la sala, lo que escribes en el chat, las reacciones que envías y cualquier petición de palabra.
 
 ## Quién puede ver qué
 
-- **Los demás asistentes** ven su nombre junto a sus mensajes del chat. No ven su dirección de correo electrónico.
-- **El anfitrión** ve su nombre, su dirección de correo, sus respuestas, si asistió y sus mensajes del chat. Puede descargar esa lista, como en cualquier evento que organice.
-- **Todas las personas de la sala** pueden verle y oírle si el anfitrión le saca en antena y usted activa su cámara o su micrófono. De lo contrario, su cámara y su micrófono no se utilizan.
+- **Los demás asistentes** ven tu nombre junto a tus mensajes del chat. No ven tu dirección de correo electrónico.
+- **El anfitrión** ve tu nombre, tu dirección de correo, tus respuestas, si asististe y tus mensajes del chat. Puede descargar esa lista, como en cualquier evento que organice.
+- **Todas las personas de la sala** pueden verte y oírte si el anfitrión te saca en antena y tú activas tu cámara o tu micrófono. De lo contrario, tu cámara y tu micrófono no se utilizan.
 
-## Los correos que recibe
+## Los correos que recibes
 
-Su dirección de correo se utiliza para enviarle la confirmación, los recordatorios y el seguimiento del webinar en el que se inscribió, salvo que el anfitrión los haya desactivado. Se facilita al servicio de envío de correo con ese fin.
+Tu dirección de correo se utiliza para enviarte la confirmación, los recordatorios y el seguimiento del webinar en el que te inscribiste, salvo que el anfitrión los haya desactivado. Se facilita al servicio de envío de correo con ese fin.
 
 ## Vídeo y audio en directo
 
-El vídeo y el audio viajan por conexiones cifradas, como todas las conexiones WebRTC. Pasan por los servidores del servicio de vídeo de camino a todas las personas de la sala, así que no están cifrados de extremo a extremo. Universal Webinar no graba la sesión; un anfitrión puede grabarla con otras herramientas, y debería informarle si lo hace.
+El vídeo y el audio viajan por conexiones cifradas, como todas las conexiones WebRTC. Pasan por los servidores del servicio de vídeo de camino a todas las personas de la sala, así que no están cifrados de extremo a extremo. Universal Webinar no graba la sesión; un anfitrión puede grabarla con otras herramientas, y debería informarte si lo hace.
 
 ## Cuánto tiempo se conserva
 
-Su inscripción permanece con el webinar. Cuando un anfitrión con el plan gratuito cierra un webinar, este y todas las inscripciones se eliminan 30 días después. Un anfitrión que decida conservar un webinar, o que tenga un plan de pago, puede conservarlos durante más tiempo. Cualquier lista que el anfitrión haya descargado queda bajo su responsabilidad.
+Tu inscripción permanece con el webinar. Cuando un anfitrión con el plan gratuito cierra un webinar, este y todas las inscripciones se eliminan 30 días después. Un anfitrión que decida conservar un webinar, o que tenga un plan de pago, puede conservarlos durante más tiempo. Cualquier lista que el anfitrión haya descargado queda bajo su responsabilidad.
 
-## Lo que recuerda su navegador
+## Lo que recuerda tu navegador
 
-Su navegador recuerda el nombre y el correo con los que se unió, para que no tenga que volver a escribirlos la próxima vez.`,
+Tu navegador recuerda el nombre y el correo con los que te uniste, para que no tengas que volver a escribirlos la próxima vez.`,
   },
   {
     id: 'privacy-for-hosts',
     title: 'Seguridad para anfitriones',
-    summary: 'Cómo proteger su enlace de gestión, y qué es público.',
+    summary: 'Cómo proteger tu enlace de gestión, y qué es público.',
     group: 'Privacidad y seguridad',
-    body: `## Su enlace de gestión es la llave
+    body: `## Tu enlace de gestión es la llave
 
-Cualquiera que tenga su enlace de gestión puede dirigir su webinar: cambiar su configuración, ver los datos de cada inscrito, sacar a personas en antena y cerrarlo. Trátelo como una contraseña. No lo pegue en el chat de la sala ni lo envíe a los asistentes; deles en su lugar el enlace de acceso o de inscripción.
+Cualquiera que tenga tu enlace de gestión puede dirigir tu webinar: cambiar su configuración, ver los datos de cada inscrito, sacar a personas en antena y cerrarlo. Trátalo como una contraseña. No lo pegues en el chat de la sala ni lo envíes a los asistentes; dales en su lugar el enlace de acceso o de inscripción.
 
 ## Qué es público y qué no
 
-- **Público** — los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste. La dirección de correo con la que organiza y cualquier enlace de grabación que añada se guardan junto a esos detalles, así que utilice una dirección que no le importe que vean los asistentes.
-- **Público para cualquiera que tenga el enlace** — un documento que comparta en el escenario y su logotipo se guardan en direcciones web largas y aleatorias. Cualquiera que tenga una de esas direcciones puede abrir el archivo, que es lo que permite que toda la sala lo vea. Retirar un documento compartido lo elimina.
-- **Privado** — las direcciones de correo y las respuestas de los inscritos, así como el PIN de la sala, nunca se muestran en páginas públicas. Solo se devuelven a quien presente su enlace de gestión.
+- **Público** — los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste. La dirección de correo con la que organizas y cualquier enlace de grabación que añadas se guardan junto a esos detalles, así que utiliza una dirección que no te importe que vean los asistentes.
+- **Público para cualquiera que tenga el enlace** — un documento que compartas en el escenario y tu logotipo se guardan en direcciones web largas y aleatorias. Cualquiera que tenga una de esas direcciones puede abrir el archivo, que es lo que permite que toda la sala lo vea. Retirar un documento compartido lo elimina.
+- **Privado** — las direcciones de correo y las respuestas de los inscritos, así como el PIN de la sala, nunca se muestran en páginas públicas. Solo se devuelven a quien presente tu enlace de gestión.
 
 ## Sobre el PIN de la sala
 
-Un PIN impide la entrada de curiosos. Lo comprueba el servicio, no solo la página, y el servicio limita el número de intentos fallidos. Aun así, un PIN es un número corto, por lo que sirve más para mantener un evento ordenado que para proteger algo realmente delicado. Use un PIN más largo si es importante, y cámbielo en cada sesión.
+Un PIN impide la entrada de curiosos. Lo comprueba el servicio, no solo la página, y el servicio limita el número de intentos fallidos. Aun así, un PIN es un número corto, por lo que sirve más para mantener un evento ordenado que para proteger algo realmente delicado. Usa un PIN más largo si es importante, y cámbialo en cada sesión.
 
-## Los datos de sus inscritos
+## Los datos de tus inscritos
 
-Usted es responsable del uso que haga de la lista que descarga. Escriba a las personas solo sobre aquello para lo que se inscribieron, y elimine las copias que ya no necesite. En el plan gratuito, cerrar un webinar hace que este y sus inscripciones se eliminen 30 días después; guardarlo en la nube los conserva hasta que lo cierre.
+Tú eres responsable del uso que hagas de la lista que descargas. Escribe a las personas solo sobre aquello para lo que se inscribieron, y elimina las copias que ya no necesites. En el plan gratuito, cerrar un webinar hace que este y sus inscripciones se eliminen 30 días después; guardarlo en la nube los conserva hasta que lo cierres.
 
-## Su cuenta
+## Tu cuenta
 
-Para organizar se utiliza su Universal ID, la misma cuenta que se usa en todas las aplicaciones de UNI·SIM. Su dirección de correo se verifica con un código de un solo uso antes de que pueda salir en directo.`,
+Para organizar se utiliza tu Universal ID, la misma cuenta que se usa en todas las aplicaciones de UNI·SIM. Tu dirección de correo se verifica con un código de un solo uso antes de que puedas salir en directo.`,
   },
 ]
 
