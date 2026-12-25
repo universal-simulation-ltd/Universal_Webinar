@@ -15,6 +15,7 @@ import {
 import { markWebinarVerified, sendHostOtp, verifyHostOtp } from '@/lib/host'
 import { getErrorMessage } from '@/lib/errors'
 import type { WebinarRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
 
 interface Props {
   open: boolean
@@ -29,6 +30,7 @@ export function OtpVerifyDialog({
   webinar,
   onVerified,
 }: Props) {
+  const t = useT()
   const [step, setStep] = useState<'send' | 'verify'>('send')
   const [code, setCode] = useState('')
   const [sending, setSending] = useState(false)
@@ -46,7 +48,7 @@ export function OtpVerifyDialog({
 
   async function handleSend() {
     if (!webinar.host_email) {
-      setError('This webinar has no host email on file.')
+      setError(t('otp.no_email'))
       return
     }
     setSending(true)
@@ -55,7 +57,7 @@ export function OtpVerifyDialog({
       await sendHostOtp(webinar.host_email)
       setStep('verify')
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not send the code. Try again.'))
+      setError(getErrorMessage(err, t('otp.send_failed')))
     } finally {
       setSending(false)
     }
@@ -72,7 +74,7 @@ export function OtpVerifyDialog({
       onVerified(updated)
       onOpenChange(false)
     } catch (err) {
-      setError(getErrorMessage(err, 'That code didn\'t work.'))
+      setError(getErrorMessage(err, t('otp.wrong')))
     } finally {
       setVerifying(false)
     }
@@ -84,11 +86,10 @@ export function OtpVerifyDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-brand-600 dark:text-brand-400" />
-            Verify your email
+            {t('otp.title')}
           </DialogTitle>
           <DialogDescription>
-            We send a 6-digit code to <strong>{webinar.host_email}</strong> so we
-            know it's really you before you broadcast.
+            {t.rich('otp.body', { email: <strong>{webinar.host_email}</strong> })}
           </DialogDescription>
         </DialogHeader>
 
@@ -98,8 +99,7 @@ export function OtpVerifyDialog({
               <div className="flex items-start gap-3 rounded-lg border border-brand-200 dark:border-brand-900 bg-brand-50 dark:bg-brand-950/40 p-3 text-sm text-brand-900 dark:text-brand-200">
                 <MailCheck className="mt-0.5 h-4 w-4 flex-shrink-0" />
                 <p>
-                  Click below to send the code. It usually arrives in under a
-                  minute.
+                  {t('otp.click')}
                 </p>
               </div>
               {error && (
@@ -115,16 +115,16 @@ export function OtpVerifyDialog({
                 onClick={() => onOpenChange(false)}
                 disabled={sending}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button type="button" onClick={handleSend} disabled={sending}>
                 {sending ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Sending…
+                    {t('common.sending')}
                   </>
                 ) : (
-                  'Send the code'
+                  t('otp.send')
                 )}
               </Button>
             </DialogFooter>
@@ -133,7 +133,7 @@ export function OtpVerifyDialog({
           <form className="flex min-h-0 flex-1 flex-col gap-4" onSubmit={handleVerify}>
             <DialogBody className="space-y-4 py-1">
               <div className="space-y-1.5">
-                <Label htmlFor="otp">6-digit code</Label>
+                <Label htmlFor="otp">{t('otp.code')}</Label>
                 <Input
                   id="otp"
                   value={code}
@@ -150,7 +150,7 @@ export function OtpVerifyDialog({
                   required
                 />
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Didn't get it?{' '}
+                  {t('otp.not_got')}{' '}
                   <button
                     type="button"
                     onClick={() => {
@@ -159,7 +159,7 @@ export function OtpVerifyDialog({
                     }}
                     className="font-medium text-brand-700 dark:text-brand-400 hover:underline"
                   >
-                    Send again
+                    {t('otp.again')}
                   </button>
                 </p>
               </div>
@@ -176,16 +176,16 @@ export function OtpVerifyDialog({
                 onClick={() => onOpenChange(false)}
                 disabled={verifying}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button type="submit" disabled={verifying || code.length !== 6}>
                 {verifying ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    Verifying…
+                    {t('common.verifying')}
                   </>
                 ) : (
-                  'Verify & continue'
+                  t('otp.continue')
                 )}
               </Button>
             </DialogFooter>

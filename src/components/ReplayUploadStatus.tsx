@@ -1,9 +1,11 @@
+import { useT } from '@/i18n'
 import { Loader2, RotateCw, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { UPLOAD_EN, progressText, type useReplayUpload } from '@/lib/useReplayUpload'
+import { progressText, type useReplayUpload } from '@/lib/useReplayUpload'
 
 /** Progress bar while a replay uploads; Resume / Cancel once one has paused. */
 export function ReplayUploadStatus({ upload }: { upload: ReturnType<typeof useReplayUpload> }) {
+  const t = useT()
   const { busy, progress, paused, message } = upload
   if (busy && progress) {
     const pct = progress.total > 0 ? Math.min(100, (progress.stored / progress.total) * 100) : 0
@@ -26,7 +28,7 @@ export function ReplayUploadStatus({ upload }: { upload: ReturnType<typeof useRe
           {progress.total > 50 * 1024 * 1024 && (
             <Button size="sm" variant="ghost" onClick={() => void upload.cancel()}>
               <X className="h-4 w-4" />
-              {UPLOAD_EN.cancel}
+              {t('stage.up_cancel')}
             </Button>
           )}
         </div>
@@ -40,11 +42,11 @@ export function ReplayUploadStatus({ upload }: { upload: ReturnType<typeof useRe
         <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="outline" onClick={upload.resume}>
             <RotateCw className="h-4 w-4" />
-            {UPLOAD_EN.resume}
+            {t('stage.up_resume')}
           </Button>
           <Button size="sm" variant="ghost" onClick={() => void upload.cancel()}>
             <X className="h-4 w-4" />
-            {UPLOAD_EN.cancel}
+            {t('stage.up_cancel')}
           </Button>
         </div>
       </div>

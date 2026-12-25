@@ -86,6 +86,7 @@ function entry(text, lang) {
 
 const sources = (lang) => [
   [`src/knowledge/${lang}.ts`, read(`src/knowledge/${lang}.ts`)],
+  [`src/i18n/${lang}.ts`, read(`src/i18n/${lang}.ts`)],
   ...['joinCopy', 'noCompanyCopy', 'recordingCopy'].map((f) => [`src/lib/${f}.ts`, entry(read(`src/lib/${f}.ts`), lang)]),
 ]
 

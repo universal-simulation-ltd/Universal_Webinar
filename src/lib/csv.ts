@@ -5,6 +5,7 @@ import type {
   RegistrationRow,
   WebinarRow,
 } from './database.types'
+import { getT } from '../i18n/runtime.ts'
 
 // Escape a single CSV cell per RFC 4180: wrap in double quotes and double any
 // embedded quotes. We always quote so commas, newlines and leading =/+/-/@
@@ -35,6 +36,7 @@ export function buildRegistrationsCsv(
   questions: CustomQuestion[] = [],
   attendance: AttendanceRow[] = [],
 ): string {
+  const t = getT()
   const attendedByEmail = new Map(
     attendance.map((a) => [a.email.toLowerCase(), a]),
   )
@@ -56,15 +58,15 @@ export function buildRegistrationsCsv(
   // the same email to the host's eye, and two mostly-blank columns cost more
   // than they tell them.
   const header = [
-    'Name',
-    'Email',
-    ...(withSource ? ['Source'] : []),
-    'Registered at',
-    'Joined at',
-    'Left at',
-    'Confirmation emailed',
-    'Reminder emailed',
-    'Follow-up emailed',
+    t('csv.name'),
+    t('csv.email'),
+    ...(withSource ? [t('csv.source')] : []),
+    t('csv.registered_at'),
+    t('csv.joined_at'),
+    t('csv.left_at'),
+    t('csv.confirmed'),
+    t('csv.reminded'),
+    t('csv.followed'),
     ...questions.map((q) => q.label),
   ]
 
@@ -74,7 +76,7 @@ export function buildRegistrationsCsv(
     return [
       r.name ?? '',
       r.email ?? '',
-      ...(withSource ? ['Registered'] : []),
+      ...(withSource ? [t('csv.registered')] : []),
       iso(r.registered_at),
       iso(attended?.first_joined_at),
       iso(attended?.last_left_at),
@@ -94,7 +96,7 @@ export function buildRegistrationsCsv(
     [
       a.name ?? '',
       a.email ?? '',
-      'Walk-up',
+      t('csv.walkup'),
       '',
       iso(a.first_joined_at),
       iso(a.last_left_at),
@@ -123,7 +125,7 @@ export function buildChatCsv(messages: ChatLine[]): string {
   const rows = messages.map((m) =>
     [iso(m.created_at), m.author_name ?? '', m.content].map(csvCell).join(','),
   )
-  return '\uFEFF' + [['Time', 'Name', 'Message'].map(csvCell).join(','), ...rows].join('\r\n')
+  return '\uFEFF' + [[getT()('csv.time'), getT()('csv.name'), getT()('csv.message')].map(csvCell).join(','), ...rows].join('\r\n')
 }
 
 export function chatCsvFilename(webinar: Pick<WebinarRow, 'slug'>): string {

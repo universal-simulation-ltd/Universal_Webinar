@@ -1,5 +1,6 @@
 import { downscaleImage } from '@unisim/sdk'
 import { supabase, SUPABASE_URL } from './supabase'
+import { getT } from '../i18n/runtime.ts'
 
 /**
  * The document a host puts on the stage — upload, replace and remove.
@@ -73,7 +74,7 @@ async function callDocFunction(body: Record<string, unknown>): Promise<SignRespo
     const detail = await readFunctionError(error)
     throw new Error(detail ?? error.message)
   }
-  if (!data?.ok) throw new Error(data?.error ?? 'That did not work.')
+  if (!data?.ok) throw new Error(data?.error ?? getT()('common.went_wrong'))
   return data
 }
 
@@ -160,7 +161,7 @@ export async function uploadSharedDoc(
   file: File,
 ): Promise<SharedDocUpload> {
   if (!isSharedDocType(file.type)) {
-    throw new Error('Share a PDF, PNG, JPG or WebP.')
+    throw new Error(getT()('manage.doc_type'))
   }
 
   const upload = await prepare(file)
@@ -171,8 +172,8 @@ export async function uploadSharedDoc(
     const mb = Math.round(MAX_DOC_BYTES / 1024 / 1024)
     throw new Error(
       file.type === 'application/pdf'
-        ? `That PDF is ${(upload.size / 1024 / 1024).toFixed(1)} MB and the limit is ${mb} MB. PDFs can't be compressed in the browser without wrecking the text — export it at a lower quality, or split it.`
-        : `That file is too big — the limit is ${mb} MB.`,
+        ? getT()('manage.pdf_big', { size: (upload.size / 1024 / 1024).toFixed(1), max: mb })
+        : getT()('manage.doc_big', { max: mb }),
     )
   }
 
@@ -185,7 +186,7 @@ export async function uploadSharedDoc(
     contentType: upload.type,
   })
   if (!signed.path || !signed.token || !signed.publicUrl) {
-    throw new Error('Could not start the upload.')
+    throw new Error(getT()('manage.upload_failed'))
   }
 
   const { error } = await supabase.storage

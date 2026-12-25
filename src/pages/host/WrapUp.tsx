@@ -53,6 +53,8 @@ import type {
   RegistrationRow,
   WebinarRow,
 } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 /**
  * Where a host lands after ending a webinar.
@@ -65,6 +67,7 @@ import type {
  * ones that destroy data or tie up a token.
  */
 export function HostWrapUp() {
+  const t = useT()
   const { slug = '' } = useParams()
   const [params] = useSearchParams()
   // Storage first, but honour ?token= as well: a host who opens this on a
@@ -95,14 +98,14 @@ export function HostWrapUp() {
       try {
         if (!token) {
           setLoadError(
-            'We need your manage link to show this. Open the webinar from the link you were given, then come back.',
+            getT()('wrap.need_link'),
           )
           return
         }
         const w = await getWebinarByManageToken(slug, token)
         if (!active) return
         if (!w) {
-          setLoadError(`No webinar found for "${slug}".`)
+          setLoadError(getT()('common.not_found_slug', { slug }))
           return
         }
         setWebinar(w)
@@ -122,7 +125,7 @@ export function HostWrapUp() {
           if (active && c) setChat(c)
         } catch { /* no chat to download */ }
       } catch (err) {
-        if (active) setLoadError(getErrorMessage(err, 'Could not load the wrap-up.'))
+        if (active) setLoadError(getErrorMessage(err, getT()('wrap.load_failed')))
       } finally {
         if (active) setLoading(false)
       }
@@ -138,7 +141,7 @@ export function HostWrapUp() {
     try {
       setWebinar(await updateWebinarByToken(webinar.slug, token, update))
     } catch (err) {
-      setError(getErrorMessage(err, 'That did not save.'))
+      setError(getErrorMessage(err, t('wrap.save_failed')))
     } finally {
       setSaving(null)
     }
@@ -164,7 +167,7 @@ export function HostWrapUp() {
       setWebinar(await archiveWebinarByToken(webinar.slug, token))
       setConfirmClose(false)
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not close the webinar.'))
+      setError(getErrorMessage(err, t('wrap.close_failed')))
     } finally {
       setSaving(null)
     }
@@ -185,7 +188,7 @@ export function HostWrapUp() {
           <CardContent className="p-6">
             <p className="text-sm text-red-700 dark:text-red-400">{loadError}</p>
             <Button asChild className="mt-4" variant="outline">
-              <Link to={`/host/w/${slug}`}>Back to the webinar</Link>
+              <Link to={`/host/w/${slug}`}>{t('wrap.back')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -201,20 +204,20 @@ export function HostWrapUp() {
       <ActionError message={error} onDismiss={() => setError(null)} />
       <div className="mb-6">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-          {webinar.company_name ?? 'Wrap-up'}
+          {webinar.company_name ?? t('wrap.title')}
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           {webinar.title}
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           {webinar.ended_at
-            ? `Ended ${formatWithZone(new Date(webinar.ended_at), localTimezone())}.`
-            : 'That’s a wrap.'}{' '}
+            ? t('wrap.ended', { when: formatWithZone(new Date(webinar.ended_at), localTimezone()) })
+            : t('wrap.thats_a_wrap')}{' '}
           <Link
             to={`/host/w/${webinar.slug}`}
             className="underline underline-offset-2"
           >
-            Back to the webinar
+            {t('wrap.back')}
           </Link>
         </p>
       </div>
@@ -225,19 +228,19 @@ export function HostWrapUp() {
           // The session's figures: a record carrying values, so the suite's
           // Key box (BRANDING.md → Boxes, C), its tab naming what they count.
           <Card className="u-box u-box--key rounded-[10px] p-0">
-            <span className="u-box__key">Attendance</span>
+            <span className="u-box__key">{t('wrap.attendance')}</span>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                How it went
+                {t('wrap.how')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <dl className="grid grid-cols-3 gap-3 text-center">
                 {[
-                  { k: 'Registered', v: stats.registered },
-                  { k: 'Turned up', v: stats.attended },
-                  { k: 'No-shows', v: stats.no_show },
+                  { k: t('wrap.registered'), v: stats.registered },
+                  { k: t('wrap.turned_up'), v: stats.attended },
+                  { k: t('wrap.no_shows'), v: stats.no_show },
                 ].map(({ k, v }) => (
                   <div key={k} className="rounded-lg bg-slate-50 dark:bg-slate-950 py-3">
                     <dt className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -249,10 +252,9 @@ export function HostWrapUp() {
               </dl>
               {stats.registered > 0 && (
                 <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
-                  {Math.round((stats.attended / stats.registered) * 100)}% of
-                  registrants attended
+                  {t('wrap.percent', { pct: Math.round((stats.attended / stats.registered) * 100) })}
                   {stats.waitlisted > 0 &&
-                    ` · ${stats.waitlisted} never got a seat`}
+                    ` · ${t.plural('wrap.no_seat', stats.waitlisted)}`}
                 </p>
               )}
             </CardContent>
@@ -264,12 +266,10 @@ export function HostWrapUp() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Video className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-              Recording
+              {t('wrap.recording')}
             </CardTitle>
             <CardDescription>
-              Paste the link and it goes out in the follow-up email to everyone
-              who registered — including the people who missed it, which is
-              usually who wants it most.
+              {t('wrap.recording_hint')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -283,7 +283,7 @@ export function HostWrapUp() {
                 placeholder="https://…"
                 defaultValue={webinar.recording_url ?? ''}
                 disabled={saving === 'recording_url'}
-                aria-label="Recording link"
+                aria-label={t('wrap.recording_link')}
                 onBlur={(e) => {
                   const next = e.target.value.trim() || null
                   if (next === (webinar.recording_url ?? null)) return
@@ -296,8 +296,7 @@ export function HostWrapUp() {
             </div>
             {!webinar.send_followup && (
               <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                Follow-up emails are switched off, so this link won't reach
-                anyone. Turn them back on under Communication.
+                {t('wrap.followups_off')}
               </p>
             )}
           </CardContent>
@@ -308,11 +307,10 @@ export function HostWrapUp() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Download className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-              Take your list
+              {t('wrap.take_list')}
             </CardTitle>
             <CardDescription>
-              Names, emails, answers, who turned up and anyone who walked in
-              without registering.
+              {t('wrap.take_hint')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -327,7 +325,7 @@ export function HostWrapUp() {
               ) : (
                 <Download className="h-4 w-4" />
               )}
-              {exported ? 'Exported' : 'Export CSV'}
+              {exported ? t('wrap.exported') : t('common.export_csv')}
             </Button>
             {chat.length > 0 && (
               <Button
@@ -336,7 +334,7 @@ export function HostWrapUp() {
                 onClick={() => downloadCsv(buildChatCsv(chat), chatCsvFilename(webinar))}
               >
                 <Download className="h-4 w-4" />
-                Download the chat
+                {t('wrap.chat')}
               </Button>
             )}
           </CardContent>
@@ -347,15 +345,15 @@ export function HostWrapUp() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Repeat className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-              Running it again?
+              {t('wrap.again_title')}
             </CardTitle>
             <CardDescription>
-              Start a new webinar with the same details, questions and settings.
+              {t('wrap.again_hint')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild variant="outline" className="w-full">
-              <Link to={hostAgainPath(webinar.slug)}>Host again</Link>
+              <Link to={hostAgainPath(webinar.slug)}>{t('wrap.host_again')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -365,29 +363,20 @@ export function HostWrapUp() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Archive className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-              Finished with this webinar?
+              {t('wrap.finished')}
             </CardTitle>
             <CardDescription>
               {closed ? (
                 webinar.purge_after ? (
                   <>
-                    Closed, which makes room for your next webinar. This webinar and its
-                    registrations are deleted on{' '}
-                    <strong>
-                      {formatWithZone(
-                        new Date(webinar.purge_after),
-                        localTimezone(),
-                      )}
-                    </strong>
-                    . Upgrade before then to keep the history.
+                    {t.rich('wrap.closed_purge', { when: <strong>{formatWithZone(new Date(webinar.purge_after), localTimezone())}</strong> })}
                   </>
                 ) : (
-                  <>Closed, which makes room for your next webinar. Your history is kept.</>
+                  <>{t('wrap.closed_kept')}</>
                 )
               ) : (
                 <>
-                  Two ways to go. Keep it and everything stays saved; close it
-                  to make room for your next webinar.
+                  {t('wrap.two_ways')}
                 </>
               )}
             </CardDescription>
@@ -400,15 +389,10 @@ export function HostWrapUp() {
                   <CloudUpload className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                   <div className="text-xs text-emerald-900 dark:text-emerald-200">
                     <p className="font-medium">
-                      Saved to the cloud
-                      {webinar.kept_at &&
-                        ` on ${formatWithZone(new Date(webinar.kept_at), localTimezone())}`}
-                      .
+                      {webinar.kept_at ? t('wrap.saved_on', { when: formatWithZone(new Date(webinar.kept_at), localTimezone()) }) : t('wrap.saved')}
                     </p>
                     <p className="mt-0.5">
-                      This webinar and everyone in it are kept for as long as you
-                      want them. Close it below whenever you want to make room
-                      for your next webinar.
+                      {t('wrap.saved_hint')}
                     </p>
                   </div>
                 </div>
@@ -426,14 +410,13 @@ export function HostWrapUp() {
                   ) : (
                     <CloudUpload className="h-4 w-4" />
                   )}
-                  Save to cloud — keep it all
+                  {t('wrap.save_cloud')}
                 </Button>
               )}
 
               {!kept && (
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Nothing is deleted while it's saved. You can close it later to
-                  make room for your next webinar.
+                  {t('wrap.save_hint')}
                 </p>
               )}
 
@@ -441,10 +424,7 @@ export function HostWrapUp() {
                 <div className="flex items-start gap-2 rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-900 dark:text-amber-200">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   <span>
-                    You haven't exported your {registrations.length}{' '}
-                    {registrations.length === 1 ? 'registrant' : 'registrants'}{' '}
-                    yet. Closing starts the 30-day clock on the free plan — take
-                    the CSV above first.
+                    {t.plural('wrap.not_exported', registrations.length)}
                   </span>
                 </div>
               )}
@@ -452,12 +432,10 @@ export function HostWrapUp() {
               {confirmClose ? (
                 <div ref={confirmCloseRef} className="space-y-2 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 p-3">
                   <p className="text-sm font-medium text-red-900 dark:text-red-200">
-                    Close “{webinar.title}”?
+                    {t('wrap.close_q', { title: webinar.title })}
                   </p>
                   <p className="text-xs text-red-800 dark:text-red-200">
-                    This makes room for your next webinar straight away. On the free plan this
-                    webinar and everyone in it are deleted 30 days later. This
-                    can't be undone.
+                    {t('wrap.close_body')}
                   </p>
                   <div className="flex gap-2 pt-1">
                     <Button
@@ -468,10 +446,10 @@ export function HostWrapUp() {
                     >
                       {saving === 'close' ? (
                         <>
-                          <Loader2 className="h-4 w-4 animate-spin" /> Closing…
+                          <Loader2 className="h-4 w-4 animate-spin" /> {t('wrap.closing')}
                         </>
                       ) : (
-                        'Yes, close it'
+                        t('wrap.close_yes')
                       )}
                     </Button>
                     <Button
@@ -480,7 +458,7 @@ export function HostWrapUp() {
                       disabled={saving === 'close'}
                       onClick={() => setConfirmClose(false)}
                     >
-                      Keep it open
+                      {t('wrap.keep_open')}
                     </Button>
                   </div>
                 </div>
@@ -492,7 +470,7 @@ export function HostWrapUp() {
                   onClick={() => setConfirmClose(true)}
                 >
                   <Archive className="h-4 w-4" />
-                  Close webinar
+                  {t('wrap.close')}
                 </Button>
               )}
             </CardContent>

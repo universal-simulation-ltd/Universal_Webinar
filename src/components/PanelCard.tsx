@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import { useT } from '@/i18n'
 
 export interface PanelCardProps {
   icon?: ReactNode
@@ -47,6 +48,7 @@ export function PanelCard({
   onGripUp,
   children,
 }: PanelCardProps) {
+  const t = useT()
   const panelId = useId()
   return (
     <Card {...dragProps}>
@@ -62,7 +64,7 @@ export function PanelCard({
               onMouseUp={onGripUp}
               onMouseLeave={onGripUp}
               className="-ml-1.5 shrink-0 cursor-grab text-slate-300 transition-colors hover:text-slate-500 dark:hover:text-slate-400 active:cursor-grabbing"
-              title="Drag to reorder"
+              title={t('manage.drag')}
             >
               <GripVertical className="h-4 w-4" />
             </span>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { filterTimezones, listTimezones, tzAbbrev } from '@/lib/time'
+import { useT } from '@/i18n'
 
 /** Ported from Universal Date Polling (2026-07-24), which built and tested this
  *  same control. Kept byte-similar so a future extraction into @unisim/sdk is a
@@ -24,6 +25,7 @@ export default function TimezonePicker({
   at?: Date
   label?: string
 }) {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
@@ -83,13 +85,13 @@ export default function TimezonePicker({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search time zones…"
+              placeholder={t('register.search_zones')}
               className="w-full h-9 rounded-md border border-slate-300 dark:border-slate-700 px-2.5 text-sm text-slate-900 dark:text-slate-100 focus:border-[var(--accent)] outline-none"
             />
           </div>
           <ul role="listbox" className="max-h-64 overflow-y-auto py-1">
             {matches.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-slate-400">No matching time zones.</li>
+              <li className="px-3 py-2 text-sm text-slate-400">{t('register.no_zones')}</li>
             ) : (
               matches.map((z) => {
                 const selected = z === value

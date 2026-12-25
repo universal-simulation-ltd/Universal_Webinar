@@ -52,6 +52,8 @@ import type {
   SpeakRequestRow,
   WebinarRow,
 } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 const FLOATING_EMOJIS = ['❤️', '👏', '🎉', '🔥'] as const
 
@@ -83,6 +85,7 @@ function HostStage({
 }
 
 function HostStageInner() {
+  const t = useT()
   const connectionState = useConnectionState()
   const videoTracks = useTracks([Track.Source.Camera, Track.Source.ScreenShare], {
     onlySubscribed: true,
@@ -106,7 +109,7 @@ function HostStageInner() {
       <div className="absolute inset-0 grid place-items-center text-slate-300">
         <div className="text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-slate-500 dark:text-slate-400" />
-          <p className="mt-2 text-sm">Connecting to live video…</p>
+          <p className="mt-2 text-sm">{t('room.connecting')}</p>
         </div>
       </div>
     )
@@ -115,7 +118,7 @@ function HostStageInner() {
   if (!hostVideoTrack) {
     return (
       <div className="absolute inset-0 grid place-items-center text-slate-300">
-        <p className="text-sm">Host hasn't started the camera yet.</p>
+        <p className="text-sm">{t('room.no_camera')}</p>
       </div>
     )
   }
@@ -138,7 +141,7 @@ function HostStageInner() {
         <CameraBubble
           trackRef={hostBubbleTrack}
           storageKey={CAMERA_BUBBLE_GUEST_KEY}
-          label="Presenter camera"
+          label={t('room.presenter_camera')}
         />
       )}
     </>
@@ -172,6 +175,7 @@ function SpeakerConferenceStage({
 
 // ── Main page ────────────────────────────────────────────────────────────────
 export function Live() {
+  const t = useT()
   const { slug = '' } = useParams()
   const navigate = useNavigate()
 
@@ -219,7 +223,7 @@ export function Live() {
         const w = await getWebinarBySlug(slug)
         if (!active) return
         if (!w) {
-          setLoadError(`No webinar found for "${slug}".`)
+          setLoadError(getT()('common.not_found_slug', { slug }))
           return
         }
         setWebinar(w)
@@ -249,7 +253,7 @@ export function Live() {
         if (myRequest) setSpeakRequest(myRequest)
         knownMessageIds.current = new Set(initialMessages.map((m) => m.id))
       } catch (err) {
-        if (active) setLoadError(getErrorMessage(err, 'Could not load the room.'))
+        if (active) setLoadError(getErrorMessage(err, getT()('room.load_failed')))
       } finally {
         if (active) setLoading(false)
       }
@@ -510,7 +514,7 @@ export function Live() {
       })
       setSpeakRequest(req)
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not send request.'))
+      setError(getErrorMessage(err, getT()('room.request_failed')))
     } finally {
       setRaisingHand(false)
     }
@@ -529,9 +533,9 @@ export function Live() {
     return (
       <div className="container py-12">
         <div className="mx-auto max-w-md text-center">
-          <h1 className="text-xl font-semibold">{loadError ?? 'Room unavailable'}</h1>
+          <h1 className="text-xl font-semibold">{loadError ?? t('room.unavailable')}</h1>
           <Button asChild className="mt-6" variant="outline">
-            <Link to="/">Go home</Link>
+            <Link to="/">{t('common.go_home')}</Link>
           </Button>
         </div>
       </div>
@@ -543,7 +547,7 @@ export function Live() {
   // Only a document in this project's own bucket reaches the page — see
   // trustedSharedDocUrl for why the column alone can't be trusted.
   const sharedDocUrl = trustedSharedDocUrl(sharedDoc?.url ?? null)
-  const sharedDocName = sharedDoc?.name ?? 'Shared document'
+  const sharedDocName = sharedDoc?.name ?? t('room.shared_document')
 
   return (
     <div className="container py-6">
@@ -562,24 +566,22 @@ export function Live() {
               {webinar.title}
             </h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              {webinar.company_name ? `${webinar.company_name} · ` : ''}
-              Welcome{attendee ? `, ${attendee.name.split(' ')[0]}` : ''} —
-              enjoy the show.
+              {<>{webinar.company_name ? `${webinar.company_name} · ` : ''}{attendee ? t('room.welcome_name', { name: attendee.name.split(' ')[0] }) : t('room.welcome')}</>}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
           {webinar.show_guest_count && viewerCount > 0 && (
-            <ValueChip label={<Users />}>{viewerCount} watching</ValueChip>
+            <ValueChip label={<Users />}>{t('room.watching', { count: t.num(viewerCount) })}</ValueChip>
           )}
           {recording && <RecordingChip />}
           {webinar.status === 'live' ? (
             <ValueChip tone="crit">
               <span className="mr-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-red-600" />
-              LIVE
+              {t('room.live')}
             </ValueChip>
           ) : (
-            <Chip size="sm">Waiting to start</Chip>
+            <Chip size="sm">{t('room.waiting')}</Chip>
           )}
         </div>
       </div>
@@ -598,7 +600,7 @@ export function Live() {
       {attendee?.muted_by_admin && (
         <div className="mb-4 flex items-center gap-2 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 px-4 py-2.5 text-sm text-amber-900 dark:text-amber-200">
           <MicOff className="h-4 w-4 shrink-0" />
-          The host has muted you. You can still read the chat.
+          {t('room.muted')}
         </div>
       )}
 
@@ -609,17 +611,14 @@ export function Live() {
       {isSpeaker && (
         <div className="mb-4 flex items-center gap-2 rounded-lg border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950/40 px-4 py-2.5 text-sm text-green-900 dark:text-green-200">
           <Mic className="h-4 w-4 shrink-0" />
-          The host has put you on air. Use the camera and microphone buttons
-          under the video to join in — everyone in the room can see and hear
-          you.
+          {t('room.on_air_body')}
         </div>
       )}
 
       {offAirNotice && (
         <div className="mb-4 flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-sm text-slate-700 dark:text-slate-300">
           <MicOff className="h-4 w-4 shrink-0" />
-          You're off air now — your camera and microphone are off. You can carry
-          on watching and chatting, and raise your hand again any time.
+          {t('room.off_air_body')}
         </div>
       )}
 
@@ -642,13 +641,13 @@ export function Live() {
                         {lkLimit
                           ? lkLimit
                           : isLiveKitConfigured()
-                            ? 'Could not connect to video stream.'
-                            : 'Live video coming soon.'}
+                            ? t('room.video_failed')
+                            : t('room.video_soon')}
                       </p>
                     </>
                   ) : (
                     <p className="text-sm">
-                      Video will appear when the host goes live.
+                      {t('room.video_later')}
                     </p>
                   )}
                 </div>
@@ -678,7 +677,7 @@ export function Live() {
                   rel="noreferrer"
                   className="shrink-0 text-xs text-brand-700 dark:text-brand-400 underline underline-offset-2"
                 >
-                  Open ↗
+                  {t('common.open_new')}
                 </a>
               </div>
               <SharedDocViewer
@@ -703,7 +702,7 @@ export function Live() {
                 />
               )}
             {isSpeaker && (
-              <ValueChip tone="good">You're on air</ValueChip>
+              <ValueChip tone="good">{t('room.on_air')}</ValueChip>
             )}
             <div className="flex items-center gap-1 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 shadow-soft">
               <Heart className="h-3.5 w-3.5 text-brand-500" />
@@ -713,7 +712,7 @@ export function Live() {
                   type="button"
                   onClick={() => handleFloating(emoji)}
                   className="text-base leading-none p-1 hover:scale-125 transition-transform"
-                  aria-label={`Send ${emoji}`}
+                  aria-label={t('room.send_emoji', { emoji })}
                 >
                   {emoji}
                 </button>
@@ -724,10 +723,10 @@ export function Live() {
 
         <aside className="flex h-[600px] flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft">
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-4 py-3">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">Chat</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('room.chat')}</h2>
             {attendee?.muted_by_admin && (
               <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
-                muted by host
+                {t('room.muted_by_host')}
               </span>
             )}
           </div>
@@ -758,11 +757,12 @@ function SpeakRequestButton({
   loading: boolean
   onRaise: () => void
 }) {
+  const t = useT()
   if (speakRequest?.status === 'pending') {
     return (
       <Button variant="secondary" disabled>
         <Hand className="h-4 w-4" />
-        Request sent — waiting…
+        {t('room.request_sent')}
       </Button>
     )
   }
@@ -777,7 +777,7 @@ function SpeakRequestButton({
     return (
       <Button variant="outline" disabled>
         <Hand className="h-4 w-4" />
-        Request denied by host
+        {t('room.request_denied')}
       </Button>
     )
   }
@@ -788,7 +788,7 @@ function SpeakRequestButton({
       ) : (
         <Hand className="h-4 w-4" />
       )}
-      Request to speak
+      {t('room.request')}
     </Button>
   )
 }

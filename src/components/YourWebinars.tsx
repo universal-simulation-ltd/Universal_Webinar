@@ -7,6 +7,7 @@ import { getWebinarByManageToken, rememberedManageTokens } from '@/lib/host'
 import { hostAgainPath } from '@/lib/hostAgain'
 import { formatWithZone, localTimezone } from '@/lib/time'
 import type { WebinarRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
 
 /**
  * The webinars this browser holds a manage link for. Without this the only way
@@ -15,6 +16,7 @@ import type { WebinarRow } from '@/lib/database.types'
  * can't be read just now) is left out.
  */
 export function YourWebinars() {
+  const t = useT()
   const [webinars, setWebinars] = useState<WebinarRow[]>([])
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export function YourWebinars() {
   return (
     <Card className="mt-6 text-left" data-testid="your-webinars">
       <CardHeader>
-        <CardTitle>Your webinars on this device</CardTitle>
+        <CardTitle>{t('home.your_webinars')}</CardTitle>
       </CardHeader>
       <CardContent>
         <ul className="max-h-96 divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto">
@@ -65,12 +67,12 @@ export function YourWebinars() {
                 </div>
                 {over ? (
                   <Button asChild size="sm" variant="outline">
-                    <Link to={hostAgainPath(w.slug)}>Host again</Link>
+                    <Link to={hostAgainPath(w.slug)}>{t('wrap.host_again')}</Link>
                   </Button>
                 ) : w.status === 'live' ? (
-                  <ValueChip size="sm" tone="crit">Live now</ValueChip>
+                  <ValueChip size="sm" tone="crit">{t('home.live_now')}</ValueChip>
                 ) : (
-                  <Chip size="sm">Not started</Chip>
+                  <Chip size="sm">{t('home.not_started')}</Chip>
                 )}
               </li>
             )

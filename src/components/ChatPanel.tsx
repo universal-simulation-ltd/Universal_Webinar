@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import type { MessageRow, ReactionRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
 
 const REACTION_EMOJIS = ['👍', '❤️', '😂', '🎉', '😮', '😢'] as const
 
@@ -32,6 +33,7 @@ export function ChatPanel({
   onRemoveReaction,
   onDeleteMessage,
 }: Props) {
+  const t = useT()
   const [draft, setDraft] = useState('')
   const [sending, setSending] = useState(false)
   const [sendFailed, setSendFailed] = useState(false)
@@ -121,7 +123,7 @@ export function ChatPanel({
         ref={listRef}
         onScroll={handleScroll}
         role="log"
-        aria-label="Chat messages"
+        aria-label={t('chat.messages')}
         className="flex-1 space-y-2 overflow-y-auto px-3 py-3 text-sm"
       >
         {loading && messages.length === 0 ? (
@@ -130,7 +132,7 @@ export function ChatPanel({
           </div>
         ) : messages.length === 0 ? (
           <p className="py-8 text-center text-xs text-slate-400">
-            No messages yet. Say hi.
+            {t('chat.empty')}
           </p>
         ) : (
           messages.map((m) => (
@@ -163,7 +165,7 @@ export function ChatPanel({
             onClick={jumpToLatest}
             className="pointer-events-auto rounded-full bg-brand-600 px-3 py-1 text-xs font-medium text-white shadow-md hover:bg-brand-700"
           >
-            {unseen === 1 ? '1 new message' : `${unseen} new messages`} ↓
+            {t.plural('chat.new', unseen)} ↓
           </button>
         </div>
       )}
@@ -171,7 +173,7 @@ export function ChatPanel({
         <form className="border-t border-slate-200 dark:border-slate-800 p-2.5" onSubmit={handleSend}>
           {sendFailed && (
             <p role="alert" className="mb-2 text-xs text-red-700 dark:text-red-400">
-              That message didn't send. Check your connection and try again.
+              {t('chat.send_failed')}
             </p>
           )}
           <div className="flex gap-2">
@@ -181,8 +183,8 @@ export function ChatPanel({
                 setDraft(e.target.value)
                 if (sendFailed) setSendFailed(false)
               }}
-              placeholder="Say something kind…"
-              aria-label="Chat message"
+              placeholder={t('chat.placeholder')}
+              aria-label={t('chat.message')}
               maxLength={1000}
               disabled={sending}
             />
@@ -190,8 +192,8 @@ export function ChatPanel({
               type="submit"
               disabled={sending || draft.trim().length === 0}
               size="icon"
-              title="Send"
-              aria-label="Send"
+              title={t('chat.send')}
+              aria-label={t('chat.send')}
             >
               {sending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -229,6 +231,7 @@ function ChatBubble({
   onRemoveReaction,
   onDeleteMessage,
 }: ChatBubbleProps) {
+  const t = useT()
   const mine =
     currentAttendeeId !== null && message.attendee_id === currentAttendeeId
   const deleted = message.deleted_at !== null
@@ -264,7 +267,7 @@ function ChatBubble({
     return (
       <div className={mine ? 'text-right' : ''}>
         <span className="inline-block max-w-[85%] rounded-xl bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs italic text-slate-400">
-          message removed
+          {t('chat.removed')}
         </span>
       </div>
     )
@@ -279,7 +282,7 @@ function ChatBubble({
         )}
       >
         <span className="truncate max-w-[180px]">
-          {message.author_name ?? 'Guest'}
+          {message.author_name ?? t('chat.guest')}
         </span>
       </div>
       <div className={cn('inline-flex items-end gap-1', mine && 'flex-row-reverse')}>
@@ -299,8 +302,8 @@ function ChatBubble({
             type="button"
             onClick={onTogglePicker}
             className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300"
-            title="React"
-            aria-label="React to this message"
+            title={t('chat.react')}
+            aria-label={t('chat.react_to')}
             aria-expanded={pickerOpen}
           >
             <Smile className="h-3.5 w-3.5" />
@@ -310,8 +313,8 @@ function ChatBubble({
               type="button"
               onClick={() => onDeleteMessage(message.id)}
               className="rounded-full p-1 text-slate-400 hover:bg-red-50 dark:hover:bg-red-900/50 hover:text-red-600 dark:hover:text-red-400"
-              title="Delete (admin)"
-              aria-label="Delete this message"
+              title={t('chat.delete_admin')}
+              aria-label={t('chat.delete')}
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -330,7 +333,7 @@ function ChatBubble({
                   type="button"
                   onClick={() => handlePickEmoji(emoji)}
                   className="hover:scale-125 transition-transform text-base leading-none p-0.5"
-                  aria-label={`React with ${emoji}`}
+                  aria-label={t('chat.react_with', { emoji })}
                 >
                   {emoji}
                 </button>
@@ -352,7 +355,7 @@ function ChatBubble({
               type="button"
               onClick={() => handlePickEmoji(emoji)}
               aria-pressed={isMine}
-              aria-label={`${emoji} ${count}${isMine ? ', including yours' : ''}`}
+              aria-label={isMine ? t('chat.count_yours', { emoji, count }) : `${emoji} ${count}`}
               className={cn(
                 'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 transition',
                 isMine

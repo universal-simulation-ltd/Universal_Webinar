@@ -7,6 +7,7 @@ import { UniversalProvider, installBoxStyles, installButtonStyles } from '@unisi
 import App from './App'
 import { UsageTracker } from '@unisim/sdk'
 import { AuthProvider } from './lib/auth'
+import { I18nRoot } from './i18n'
 import './index.css'
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
@@ -36,12 +37,14 @@ installBoxStyles()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <UniversalProvider config={universalConfig}>
+      <I18nRoot>
       <UsageTracker />
       <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
         <AuthProvider>
           <App />
         </AuthProvider>
       </BrowserRouter>
+      </I18nRoot>
     </UniversalProvider>
   </StrictMode>,
 )

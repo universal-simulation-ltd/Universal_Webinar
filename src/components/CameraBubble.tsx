@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { VideoTrack } from '@livekit/components-react'
 import type { TrackReference } from '@livekit/components-react'
 import { RESET_PREFS_EVENT } from '@/lib/resetPrefs'
+import { useT } from '@/i18n'
 
 /**
  * The presenter's face, on top of what they're sharing, draggable out of the way.
@@ -54,6 +55,7 @@ export function CameraBubble({
   storageKey: string
   label?: string
 }) {
+  const t = useT()
   const [pos, setPos] = useState<Position>(() => load(storageKey) ?? DEFAULT_POSITION)
   const [dragging, setDragging] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
@@ -134,7 +136,7 @@ export function CameraBubble({
     <div
       ref={boxRef}
       role="group"
-      aria-label={`${label} — drag, or use the arrow keys, to move it`}
+      aria-label={t('room.bubble', { label })}
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

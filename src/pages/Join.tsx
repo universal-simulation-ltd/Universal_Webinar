@@ -28,6 +28,8 @@ import { readLocal, writeLocal } from '@/lib/localPrefs'
 import { useJoinCopy } from '@/lib/joinCopy'
 import { formatJoinWhen, joinState, type JoinState } from '@/lib/joinStatus'
 import type { WebinarRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 const STATE_ICON: Record<JoinState, React.ReactNode> = {
   live: <Radio />,
@@ -41,6 +43,7 @@ const NAME_KEY = 'uw:lastName'
 const EMAIL_KEY = 'uw:lastEmail'
 
 export function Join() {
+  const t = useT()
   const { slug = '' } = useParams()
   const navigate = useNavigate()
   const { user, loading: authLoading, signInAnonymously, configured } = useAuth()
@@ -76,7 +79,7 @@ export function Join() {
         if (!active) return
         setWebinar(w)
       } catch (err) {
-        if (active) setError(getErrorMessage(err, 'Load failed.'))
+        if (active) setError(getErrorMessage(err, getT()('common.load_failed')))
       } finally {
         if (active) setWebinarLoading(false)
       }
@@ -126,7 +129,7 @@ export function Join() {
       )
       const userId = userResult.user?.id
       if (!userId) {
-        setError('Could not start a session. Try again.')
+        setError(t('common.session_failed'))
         return
       }
       // Check the PIN BEFORE writing anything. Registering first is deliberate
@@ -134,7 +137,7 @@ export function Join() {
       // a person who never got into the room on the host's list and in the
       // follow-up mailing.
       if (webinar.pin_required && !(await webinarPinMatches(slug, pin.trim()))) {
-        setError("That PIN isn't right. Check with whoever invited you.")
+        setError(t('join.pin_wrong'))
         return
       }
 
@@ -174,7 +177,7 @@ export function Join() {
       // Phase 6: the attendee trigger rejects anyone the host hasn't approved.
       // Translate its coded message into something a guest can act on rather
       // than surfacing a raw Postgres error.
-      const raw = getErrorMessage(err, 'Could not join.')
+      const raw = getErrorMessage(err, t('join.failed'))
       if (raw.includes('pin_throttled')) {
         // Migration 0108. Checked before the PIN is compared, so this says
         // nothing about whether the one just typed was right — and it is a
@@ -183,34 +186,32 @@ export function Join() {
         // pre-check throws it, and so does the join RPC.
         const mins = raw.match(/retry in (\d+)/)?.[1]
         setError(
-          `Too many failed PIN attempts. Wait ${
-            mins ? `about ${mins} minute${mins === '1' ? '' : 's'}` : 'a few minutes'
-          } and try again — and check the PIN with whoever invited you before you do.`,
+          mins ? t.plural('join.throttled_mins', Number(mins)) : t('join.throttled'),
         )
       } else if (raw.includes('pin_incorrect')) {
-        setError("That PIN isn't right. Check with whoever invited you.")
+        setError(t('join.pin_wrong'))
       } else if (raw.includes('pin_required')) {
         // The flag said no PIN but the door disagreed — the host locked the
         // room after this page loaded. Re-read so the field appears.
-        setError('The host has just locked this room. Enter the PIN to join.')
+        setError(t('join.locked'))
         void getWebinarBySlug(slug).then((w) => w && setWebinar(w))
       } else if (raw.includes('open_join_disabled')) {
         setError(
-          "The host has closed walk-up joining for this session. If you registered earlier, use the join link in your confirmation email.",
+          t('join.open_closed'),
         )
       } else if (raw.includes('webinar_full')) {
         setError(
-          "This session is full. Register on the sign-up page to join the waitlist — we'll email you if a place opens up.",
+          t('join.full'),
         )
       } else if (raw.includes('registration is waitlisted')) {
         setError(
-          "You're on the waitlist for this session. We'll email you if a place opens up.",
+          t('join.waitlisted'),
         )
       } else if (raw.includes('approval_required')) {
         setError(
           raw.includes('no registration found')
-            ? "This webinar is invite-only — you'll need to register first, and the host approves each request."
-            : "You've registered, but the host hasn't approved your place yet. We'll email you when they do.",
+            ? t('join.invite_only')
+            : t('join.not_approved_yet'),
         )
       } else {
         setError(raw)
@@ -232,12 +233,12 @@ export function Join() {
     return (
       <div className="container py-16">
         <div className="mx-auto max-w-md text-center">
-          <h1 className="text-2xl font-semibold">We couldn't find that webinar.</h1>
+          <h1 className="text-2xl font-semibold">{t('common.not_found_title')}</h1>
           <p className="mt-2 text-slate-500 dark:text-slate-400">
-            The link might be wrong or the room may have ended.
+            {t('join.not_found_body')}
           </p>
           <Button asChild className="mt-6">
-            <Link to="/">Go home</Link>
+            <Link to="/">{t('common.go_home')}</Link>
           </Button>
         </div>
       </div>
@@ -282,10 +283,10 @@ export function Join() {
               {ended
                 ? copy.endedBody
                 : webinar.require_approval
-                ? 'The host approves everyone who joins this room. Ask for a place first and they’ll let you in.'
+                ? t('join.approval_intro')
                 : !webinar.open_join
-                  ? 'Walk-up joining is closed for this session. Registered guests can still join with the link from their confirmation email.'
-                  : 'Tell us who you are so the host can welcome you in. No account or app needed — you watch in your browser.'}
+                  ? t('join.closed_intro')
+                  : `${t('join.intro')} ${t('common.no_account')}`}
             </CardDescription>
             {/* This room only lets in people the host has approved, and
                 approval starts on the sign-up page — which nothing here
@@ -295,7 +296,7 @@ export function Join() {
                 to={`/w/${webinar.slug}/register`}
                 className="pt-1 text-sm font-medium text-brand-700 dark:text-brand-400 hover:underline"
               >
-                Ask for a place →
+                {t('join.ask_link')}
               </Link>
             )}
           </CardHeader>
@@ -305,17 +306,17 @@ export function Join() {
             <CardContent>
               {!configured && (
                 <div className="mb-4 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
-                  Supabase isn't connected yet. The host needs to finish setup.
+                  {t('common.no_supabase')}
                 </div>
               )}
               <form className="space-y-4" onSubmit={handleSubmit}>
                 <div className="space-y-1.5">
-                  <Label htmlFor="name">Your name</Label>
+                  <Label htmlFor="name">{t('common.your_name')}</Label>
                   <Input
                     id="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Jane Cooper"
+                    placeholder={t('common.name_placeholder')}
                     autoComplete="name"
                     required
                     maxLength={80}
@@ -323,7 +324,7 @@ export function Join() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t('common.email')}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -336,14 +337,14 @@ export function Join() {
                     disabled={submitting || !configured}
                   />
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    We share this only with the host.
+                    {t('join.share_host')}
                   </p>
                 </div>
 
                 {requiresPin && (
                   <div className="space-y-1.5">
                     <Label htmlFor="pin" className="flex items-center gap-1.5">
-                      <Lock className="h-3.5 w-3.5" /> Webinar PIN
+                      <Lock className="h-3.5 w-3.5" /> {t('join.pin_label')}
                     </Label>
                     <Input
                       id="pin"
@@ -358,7 +359,7 @@ export function Join() {
                       disabled={submitting || !configured}
                     />
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      The host will have shared this with you separately.
+                      {t('join.pin_hint')}
                     </p>
                   </div>
                 )}
@@ -378,12 +379,12 @@ export function Join() {
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Joining…
+                      {t('join.joining')}
                     </>
                   ) : !webinar.open_join ? (
-                    'Walk-up joining is closed'
+                    t('join.closed_button')
                   ) : (
-                    'Join now'
+                    t('join.join_now')
                   )}
                 </Button>
               </form>
@@ -394,8 +395,7 @@ export function Join() {
         {!ended && (
           <>
             <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-              By joining, you agree to be visible to the host and may be invited to
-              speak.
+              {t('join.agree')}
             </p>
             <RecordingNotice />
           </>

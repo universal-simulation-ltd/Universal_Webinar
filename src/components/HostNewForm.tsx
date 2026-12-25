@@ -50,13 +50,13 @@ import { slugifyTitle } from '@/lib/slug'
 import CustomQuestionsEditor from '@/components/CustomQuestionsEditor'
 import { type CustomQuestion, parseQuestions } from '@/lib/customQuestions'
 import type { WebinarRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 // The host hears about the free limit only once they reach it. Nothing is for
 // sale for the everyday apps (2026-10-03): the at-limit note says how to make
 // room, and one quiet link asks hosts who need more to tell us — that is the
 // signal for when a paid tier is worth building.
-const LIMIT_COPY =
-  "You've used your free webinar hosting. Close a webinar you've kept to make room."
 const NEED_MORE_URL = 'https://www.unisim.co.uk/support'
 
 // Turn the backend RPC's coded errors into host-friendly copy. Tokens are
@@ -64,36 +64,39 @@ const NEED_MORE_URL = 'https://www.unisim.co.uk/support'
 // only ever names this app's own live webinar, never another app. The copy
 // never says "token" or states a number: the free limits are about to rise.
 function friendlyTokenError(msg: string): string {
+  const t = getT()
   if (msg.includes('token_in_use:')) {
     const what = msg.split('token_in_use:')[1]?.trim()
     return what
-      ? `You've used your free webinar hosting (held by ${what}). Close a webinar you've kept to make room.`
-      : LIMIT_COPY
+      ? t('form.limit_held', { what })
+      : t('form.limit')
   }
   if (msg.includes('no_credits')) {
-    return LIMIT_COPY
+    return t('form.limit')
   }
   return msg
 }
 
 // create_webinar's other refusals (platform 0263).
 function createErrorCopy(code: string): string {
+  const t = getT()
   switch (code) {
     case 'not_authenticated':
-      return 'Your sign-in has expired. Sign in again, then press Go live.'
+      return t('form.err_signin')
     case 'multi_org_ambiguous':
     case 'not_a_member':
-      return 'Choose which company is hosting from the company menu, then try again.'
+      return t('form.err_company')
     case 'slug_taken':
-      return 'That link was just taken. Press Go live again for a fresh one.'
+      return t('form.err_slug')
     case 'bad_title':
-      return 'Give the webinar a title (up to 200 characters).'
+      return t('form.err_title')
     default:
-      return 'The webinar could not be created. Please try again.'
+      return t('form.err_other')
   }
 }
 
 export function HostNewForm() {
+  const t = useT()
   const navigate = useNavigate()
   // Button-driven picker, SDK mechanics. Before this, a logo rejected for being
   // over 1 MB could not be re-picked after shrinking it — same filename, same
@@ -218,7 +221,7 @@ export function HostNewForm() {
 
   // "Go live" now, or "Schedule webinar" when a future date/time is set.
   const isScheduled = !!scheduledAt && new Date(scheduledAt).getTime() > Date.now()
-  const goLabel = isScheduled ? 'Schedule webinar' : 'Go live'
+  const goLabel = isScheduled ? t('form.schedule_webinar') : t('common.go_live')
 
   function pickLogo(file: File | null) {
     if (!file) {
@@ -227,11 +230,11 @@ export function HostNewForm() {
       return
     }
     if (!file.type.startsWith('image/')) {
-      setError('Logo must be an image (PNG, JPG, SVG).')
+      setError(t('form.logo_type'))
       return
     }
     if (file.size > 1024 * 1024) {
-      setError('Logo must be under 1 MB.')
+      setError(t('form.logo_big'))
       return
     }
     setError(null)
@@ -316,7 +319,7 @@ export function HostNewForm() {
         try {
           await updateWebinarByToken(created.slug, created.manage_token, { entry_pin: randomPin() })
         } catch {
-          notice = 'This webinar has no PIN yet. Turn the PIN lock on under Fine-tune the room.'
+          notice = getT()('form.no_pin_yet')
         }
       }
       navigate(`/host/w/${created.slug}?token=${created.manage_token}`, {
@@ -350,7 +353,7 @@ export function HostNewForm() {
     // Otherwise, sign them up on the spot: send a verification code to their email
     // (creating their Universal ID account), which they enter below.
     if (!hostEmail.trim()) {
-      setError('Enter your email so we can send your verification code.')
+      setError(t('form.need_email'))
       return
     }
     setSubmitting(true)
@@ -384,24 +387,24 @@ export function HostNewForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>About the session</CardTitle>
+        <CardTitle>{t('form.about')}</CardTitle>
         {/* The date lives in Optional details, folded away — so a host
             planning ahead has to be told that "Go live" isn't the only way. */}
         <CardDescription>
           {copiedFrom
-            ? `Everything is copied from “${copiedFrom.title}” except its date and its people.`
-            : 'Give it a name and go live now, or set a date under Optional details to schedule it for later.'}
+            ? t('form.copied_from', { title: copiedFrom.title })
+            : t('form.about_hint')}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div className="space-y-1.5">
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">{t('form.title')}</Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Product walkthrough — Q4"
+              placeholder={t('form.title_placeholder')}
               required
             />
           </div>
@@ -411,22 +414,22 @@ export function HostNewForm() {
             // code (which creates their Universal ID) when they go live.
             <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
               <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                About you
+                {t('form.about_you')}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="hostName">Your name</Label>
+                  <Label htmlFor="hostName">{t('common.your_name')}</Label>
                   <Input
                     id="hostName"
                     value={hostName}
                     onChange={(e) => setHostName(e.target.value)}
-                    placeholder="Jane Cooper"
+                    placeholder={t('common.name_placeholder')}
                     autoComplete="name"
                     required
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="hostEmail">Your email</Label>
+                  <Label htmlFor="hostEmail">{t('form.your_email')}</Label>
                   <Input
                     id="hostEmail"
                     type="email"
@@ -439,9 +442,7 @@ export function HostNewForm() {
                 </div>
               </div>
               <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                Create a Universal ID to host webinars for FREE. We'll send a
-                6-digit code here when you click <strong>Go live</strong>, and
-                entering it creates your account.
+                {t.rich('form.create_id', { go: <strong>{t('common.go_live')}</strong> })}
               </p>
             </div>
           ) : (
@@ -449,14 +450,18 @@ export function HostNewForm() {
             !suiteLoading && (
               <div className="border-t border-slate-100 dark:border-slate-800 pt-4">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Hosting as{' '}
-                  <strong className="text-slate-700 dark:text-slate-300">
-                    {signedInName || signedInEmail}
-                  </strong>
-                  {signedInName && signedInEmail && (
-                    <span className="text-slate-400"> · {signedInEmail}</span>
-                  )}
-                  .
+                  {t.rich('form.hosting_as', {
+                    name: (
+                      <>
+                        <strong className="text-slate-700 dark:text-slate-300">
+                          {signedInName || signedInEmail}
+                        </strong>
+                        {signedInName && signedInEmail && (
+                          <span className="text-slate-400"> · {signedInEmail}</span>
+                        )}
+                      </>
+                    ),
+                  })}
                 </p>
               </div>
             )
@@ -471,7 +476,7 @@ export function HostNewForm() {
               className="flex w-full items-center justify-between rounded-md py-1 text-left transition-colors hover:text-slate-900 dark:hover:text-slate-100"
             >
               <span className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                Optional details
+                {t('form.optional')}
               </span>
               <ChevronDown
                 className={cn(
@@ -483,16 +488,16 @@ export function HostNewForm() {
             {optionalOpen && (
               <div id="optional-details" className="mt-4 space-y-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">{t('form.description')}</Label>
                   <Input
                     id="description"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="A short blurb shown on the join page."
+                    placeholder={t('form.description_placeholder')}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="scheduledAt">Scheduled for</Label>
+                  <Label htmlFor="scheduledAt">{t('form.scheduled')}</Label>
                   <Input
                     id="scheduledAt"
                     type="datetime-local"
@@ -502,18 +507,17 @@ export function HostNewForm() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="capacity">Seat limit</Label>
+                  <Label htmlFor="capacity">{t('form.seat_limit')}</Label>
                   <Input
                     id="capacity"
                     type="number"
                     min={1}
                     value={capacity}
                     onChange={(e) => setCapacity(e.target.value)}
-                    placeholder="Unlimited"
+                    placeholder={t('form.unlimited')}
                   />
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Leave blank for unlimited. Once it's full, new sign-ups join
-                    a waitlist and are let in automatically if someone drops out.
+                    {t('form.seat_hint')}
                   </p>
                 </div>
 
@@ -527,7 +531,7 @@ export function HostNewForm() {
 
                 <div className="pt-2">
                   <p className="mb-3 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                    Branding
+                    {t('form.branding')}
                   </p>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
@@ -536,7 +540,7 @@ export function HostNewForm() {
                         className="flex items-center gap-1.5"
                       >
                         <Building2 className="h-3.5 w-3.5" />
-                        Company name
+                        {t('form.company')}
                       </Label>
                       <Input
                         id="companyName"
@@ -546,12 +550,12 @@ export function HostNewForm() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label>Logo</Label>
+                      <Label>{t('form.logo')}</Label>
                       {logoPreview ? (
                         <div className="flex items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-800 p-2">
                           <img
                             src={logoPreview}
-                            alt="logo preview"
+                            alt={t('form.logo_preview')}
                             className="h-10 w-10 rounded object-contain"
                           />
                           <span className="flex-1 truncate text-xs text-slate-500 dark:text-slate-400">
@@ -561,7 +565,7 @@ export function HostNewForm() {
                             type="button"
                             onClick={() => pickLogo(null)}
                             className="rounded-md p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300"
-                            aria-label="Remove logo"
+                            aria-label={t('form.logo_remove')}
                           >
                             <X className="h-4 w-4" />
                           </button>
@@ -574,12 +578,12 @@ export function HostNewForm() {
                           onClick={logoPicker.open}
                           icon={<ImagePlus />}
                         >
-                          Upload logo
+                          {t('form.logo_upload')}
                         </Button>
                       )}
                       <input {...logoPicker.inputProps} hidden />
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        PNG / JPG / SVG, under 1 MB.
+                        {t('form.logo_hint')}
                       </p>
                     </div>
                   </div>
@@ -587,7 +591,7 @@ export function HostNewForm() {
 
                 <fieldset className="rounded-lg border border-slate-200 dark:border-slate-800 p-3">
                   <legend className="px-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Room defaults (you can fine-tune them later)
+                    {t('form.room_defaults')}
                   </legend>
                   <label className="flex items-start gap-3 py-1.5">
                     <input
@@ -598,7 +602,7 @@ export function HostNewForm() {
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        Show attendee count to guests
+                        {t('form.show_count')}
                       </span>
                     </span>
                   </label>
@@ -613,7 +617,7 @@ export function HostNewForm() {
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        Allow guests to request to speak
+                        {t('form.allow_speak')}
                       </span>
                     </span>
                   </label>
@@ -626,11 +630,10 @@ export function HostNewForm() {
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        Email registrants a confirmation
+                        {t('form.send_confirm')}
                       </span>
                       <span className="block text-xs text-slate-500 dark:text-slate-400">
-                        Their own join link, plus a calendar invite when the
-                        session has a date.
+                        {t('form.send_confirm_hint')}
                       </span>
                     </span>
                   </label>
@@ -643,11 +646,10 @@ export function HostNewForm() {
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        Remind registrants before it starts
+                        {t('form.send_remind')}
                       </span>
                       <span className="block text-xs text-slate-500 dark:text-slate-400">
-                        A nudge the day before and again an hour ahead. Needs a
-                        scheduled date.
+                        {t('form.send_remind_hint')}
                       </span>
                     </span>
                   </label>
@@ -660,11 +662,10 @@ export function HostNewForm() {
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        Email a follow-up afterwards
+                        {t('form.send_follow')}
                       </span>
                       <span className="block text-xs text-slate-500 dark:text-slate-400">
-                        Thanks to those who came, a catch-up link to those who
-                        missed it.
+                        {t('form.send_follow_hint')}
                       </span>
                     </span>
                   </label>
@@ -678,9 +679,9 @@ export function HostNewForm() {
               have bought tokens. */}
           {atFreeLimit && (
             <div className="rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 px-3 py-2.5 text-sm text-amber-800 dark:text-amber-200">
-              <p>{LIMIT_COPY}</p>
+              <p>{t('form.limit')}</p>
               <a href={NEED_MORE_URL} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs underline underline-offset-2 hover:text-amber-950 dark:hover:text-amber-50">
-                Need more? Tell us
+                {t('form.need_more')}
               </a>
             </div>
           )}
@@ -699,7 +700,7 @@ export function HostNewForm() {
           )}
           {freeTier && tokenCount > 0 && (
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              {tokenCount} purchased token{tokenCount === 1 ? '' : 's'}
+              {t.plural('form.tokens', tokenCount)}
             </p>
           )}
 
@@ -711,10 +712,9 @@ export function HostNewForm() {
 
           {otpStep ? (
             <div ref={otpRef} className="space-y-2 rounded-lg border border-brand-200 dark:border-brand-900 bg-brand-50 dark:bg-brand-950/40 p-4">
-              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">Check your email</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('form.check_email')}</p>
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                We sent a 6-digit code to <strong>{hostEmail.trim().toLowerCase()}</strong>. Enter it to create your
-                account and {isScheduled ? 'schedule' : 'start'} your webinar.
+                {t.rich(isScheduled ? 'form.code_sent_schedule' : 'form.code_sent_start', { email: <strong>{hostEmail.trim().toLowerCase()}</strong> })}
               </p>
               <div className="flex gap-2 pt-1">
                 <Input
@@ -723,15 +723,15 @@ export function HostNewForm() {
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   placeholder="123456"
-                  aria-label="6-digit verification code"
+                  aria-label={t('form.code_label')}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void handleVerify() } }}
                 />
                 <Button type="button" variant="outline" onClick={() => void handleVerify()} disabled={verifying || otpCode.trim().length < 6}>
-                  {verifying ? <><Loader2 className="h-4 w-4 animate-spin" /> Verifying…</> : <>Verify &amp; {isScheduled ? 'schedule' : 'go live'}</>}
+                  {verifying ? <><Loader2 className="h-4 w-4 animate-spin" /> {t('common.verifying')}</> : <>{isScheduled ? t('form.verify_schedule') : t('form.verify_live')}</>}
                 </Button>
               </div>
               <button type="button" onClick={() => { setOtpStep(false); setError(null) }} className="text-xs text-slate-500 dark:text-slate-400 underline-offset-2 hover:underline">
-                Use a different email
+                {t('form.other_email')}
               </button>
             </div>
           ) : (
@@ -739,7 +739,7 @@ export function HostNewForm() {
               {submitting ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  {needsAccount ? 'Sending code…' : 'Creating…'}
+                  {needsAccount ? t('form.sending_code') : t('form.creating')}
                 </>
               ) : (
                 <>

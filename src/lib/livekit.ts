@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { getT } from '../i18n/runtime.ts'
 
 export type LiveKitRole = 'host' | 'speaker' | 'viewer'
 
@@ -50,17 +51,17 @@ export async function getLiveKitToken(
     } catch { /* not JSON */ }
     if (body?.error === 'free_room_full') {
       throw new LiveKitLimitError(
-        `This free webinar is full — free webinars can have up to ${body.max_people ?? 25} people.`,
+        getT()('room.free_full', { count: body.max_people ?? 25 }),
         'free_room_full',
       )
     }
     if (body?.error === 'free_time_limit') {
       throw new LiveKitLimitError(
-        `This free webinar has reached its ${body.max_minutes ?? 90}-minute limit.`,
+        getT()('room.free_time', { count: body.max_minutes ?? 90 }),
         'free_time_limit',
       )
     }
-    throw new Error(error.message ?? 'Could not get LiveKit token')
+    throw new Error(error.message ?? getT()('room.video_failed'))
   }
   return data as LiveKitTokenResult
 }

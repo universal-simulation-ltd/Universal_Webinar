@@ -1,3 +1,4 @@
+import { useT } from '@/i18n'
 // Self-contained SVG mockup of the live room used on the landing page.
 // Uses SVG SMIL (<animate>, <animateTransform>) so animations ship inline
 // without any extra CSS plumbing. Three things move:
@@ -5,6 +6,7 @@
 //   - the LIVE dot pulses
 //   - hearts / claps / confetti rise and fade out of the video panel
 export function WebinarPreview() {
+  const t = useT()
   return (
     <div className="relative mx-auto w-full max-w-4xl">
       <div
@@ -15,7 +17,7 @@ export function WebinarPreview() {
         viewBox="0 0 800 480"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Preview of the live webinar room with a host on camera waving, a chat panel, and floating reactions"
+        aria-label={t('preview.alt')}
         className="block w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft"
       >
         <defs>
@@ -72,7 +74,7 @@ export function WebinarPreview() {
           fontWeight="600"
           fill="#0f172a"
         >
-          Q4 welcome session
+          {t('preview.title')}
         </text>
         <text
           className="wp-muted"
@@ -101,19 +103,8 @@ export function WebinarPreview() {
           fontWeight="700"
           fill="#7f1d1d"
         >
-          LIVE
+          {t('room.live')}
         </text>
-        <text
-          className="wp-muted"
-          x="748"
-          y="38"
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="11"
-          fill="#64748b"
-        >
-          · 42 watching
-        </text>
-
         {/* Video panel */}
         <rect x="24" y="80" width="500" height="320" rx="16" fill="url(#videoBg)" />
 
@@ -230,7 +221,7 @@ export function WebinarPreview() {
           fontWeight="600"
           fill="#0f172a"
         >
-          Chat
+          {t('room.chat')}
         </text>
         <text
           className="wp-muted"
@@ -241,13 +232,13 @@ export function WebinarPreview() {
           fill="#94a3b8"
           textAnchor="end"
         >
-          live
+          {t('preview.live')}
         </text>
 
         {/* Sara */}
-        <ChatRow x={560} y={140} author="Sara" body="Hello! 👋" />
+        <ChatRow x={560} y={140} author="Sara" body={t('preview.hello')} />
         {/* Marco */}
-        <ChatRow x={560} y={190} author="Marco" body="Excited for this!" />
+        <ChatRow x={560} y={190} author="Marco" body={t('preview.excited')} />
         {/* Reaction chip under Marco */}
         <g transform="translate(560, 222)">
           <rect className="wp-chip" width="42" height="16" rx="8" fill="white" stroke="#fbd0a8" />
@@ -274,7 +265,7 @@ export function WebinarPreview() {
           fontWeight="500"
           fill="#64748b"
         >
-          You
+          {t('preview.you')}
         </text>
         <rect x="612" y="272" width="146" height="22" rx="8" fill="#e05504" />
         <text
@@ -284,11 +275,11 @@ export function WebinarPreview() {
           fontSize="11"
           fill="#ffffff"
         >
-          Loving the chat 💬
+          {t('preview.loving')}
         </text>
 
         {/* Alex */}
-        <ChatRow x={560} y={320} author="Alex" body="When does Q&A start?" />
+        <ChatRow x={560} y={320} author="Alex" body={t('preview.question')} />
 
         {/* Chat input */}
         <rect
@@ -309,7 +300,7 @@ export function WebinarPreview() {
           fontSize="10"
           fill="#94a3b8"
         >
-          Say something kind…
+          {t('chat.placeholder')}
         </text>
 
         {/* Footer strip under the room */}
@@ -321,17 +312,7 @@ export function WebinarPreview() {
           fontSize="11"
           fill="#64748b"
         >
-          42 watching
-        </text>
-        <text
-          className="wp-faint"
-          x="120"
-          y="438"
-          fontFamily="Inter, system-ui, sans-serif"
-          fontSize="11"
-          fill="#94a3b8"
-        >
-          · speaker requests off
+          {t('room.watching', { count: 42 })} {t('preview.requests_off')}
         </text>
         <g transform="translate(620, 422)">
           <rect width="148" height="22" rx="11" fill="#e05504" />
@@ -344,7 +325,7 @@ export function WebinarPreview() {
             fontWeight="600"
             fill="#ffffff"
           >
-            ✋ Request to speak
+            {`✋ ${t('room.request')}`}
           </text>
         </g>
       </svg>

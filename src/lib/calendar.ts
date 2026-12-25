@@ -1,4 +1,5 @@
 import type { WebinarRow } from './database.types'
+import { getT } from '../i18n/runtime.ts'
 
 // Build a minimal RFC 5545 calendar entry the user can save to Google /
 // Apple / Outlook. We default the event to one hour because we don't track a
@@ -46,9 +47,9 @@ export function buildIcsString({ webinar, joinUrl }: IcsOptions): string {
   )
   const dtstamp = toIcsDate(new Date())
   const description = [
-    webinar.description?.trim() || `Join ${webinar.title} on Universal Webinar.`,
+    webinar.description?.trim() || getT()('register.calendar_join', { title: webinar.title }),
     '',
-    `Join link: ${joinUrl}`,
+    getT()('register.calendar_link', { url: joinUrl }),
   ].join('\n')
 
   const lines = [
@@ -96,7 +97,7 @@ export function buildGoogleCalendarUrl({ webinar, joinUrl }: IcsOptions): string
     action: 'TEMPLATE',
     text: webinar.title,
     dates: `${toIcsDate(start)}/${toIcsDate(end)}`,
-    details: `${webinar.description?.trim() ?? ''}\n\nJoin link: ${joinUrl}`,
+    details: `${webinar.description?.trim() ?? ''}\n\n${getT()('register.calendar_link', { url: joinUrl })}`,
     location: joinUrl,
   })
   return `https://www.google.com/calendar/render?${params.toString()}`

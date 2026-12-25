@@ -104,6 +104,8 @@ import type {
   WebinarRow,
   WebinarUpdate,
 } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Right-column layout
@@ -139,10 +141,6 @@ const PANEL_STORAGE_KEY = HOST_PANELS_KEY
 /** How often the speaker queue re-reads itself while a session is live. */
 const SPEAK_QUEUE_POLL_MS = 10_000
 
-// A name ending in s takes the apostrophe alone: "James' request", not
-// "James's request" (James, 2026-11-03, suite-wide).
-const whose = (n: string) => (/s$/i.test(n.trim()) ? `${n}'` : `${n}'s`)
-
 function formatBytes(bytes: number): string {
   return bytes >= 1024 * 1024
     ? `${(bytes / 1024 / 1024).toFixed(1)} MB`
@@ -150,6 +148,9 @@ function formatBytes(bytes: number): string {
 }
 
 export function HostManage() {
+  const t = useT()
+  /** A row's hover text: when something happened, in the reader's format. */
+  const stamp = (iso: string) => new Date(iso).toLocaleString(t.locale)
   const { slug = '' } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -297,7 +298,7 @@ export function HostManage() {
           const publicRow = await getWebinarBySlug(slug)
           if (!active) return
           if (!publicRow) {
-            setLoadError(`No webinar found for "${slug}".`)
+            setLoadError(getT()('common.not_found_slug', { slug }))
             return
           }
           setTokenInvalid(true)
@@ -340,7 +341,7 @@ export function HostManage() {
           // already on air would read as "nobody is speaking".
         }
       } catch (err) {
-        if (active) setLoadError(getErrorMessage(err, 'Load failed.'))
+        if (active) setLoadError(getErrorMessage(err, getT()('common.load_failed')))
       } finally {
         if (active) setLoading(false)
       }
@@ -390,7 +391,7 @@ export function HostManage() {
       setSpeakQueue(q)
       setSpeakers(s)
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not refresh the speaker queue.'))
+      setError(getErrorMessage(err, getT()('manage.queue_failed')))
     }
   }
 
@@ -415,7 +416,7 @@ export function HostManage() {
       // Worth surfacing verbatim: the RPC refuses loudly when the request has
       // already been dealt with, or the person is blocked, banned or gone, and
       // each of those sentences tells the host something they can act on.
-      setError(getErrorMessage(err, 'Could not put that person on air.'))
+      setError(getErrorMessage(err, t('manage.air_failed')))
       // Whatever the reason, this page's idea of the queue is now stale.
       void refreshSpeakQueue()
     } finally {
@@ -432,7 +433,7 @@ export function HostManage() {
       await revokeSpeakerByToken(webinar.slug, token, person.id)
       setSpeakers((prev) => prev.filter((s) => s.id !== person.id))
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not take that person off air.'))
+      setError(getErrorMessage(err, t('manage.off_failed')))
       void refreshSpeakQueue()
     } finally {
       setSpeakBusy(null)
@@ -447,7 +448,7 @@ export function HostManage() {
       await denySpeakRequestByToken(webinar.slug, token, row.request_id)
       setSpeakQueue((prev) => prev.filter((r) => r.request_id !== row.request_id))
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not cancel that request.'))
+      setError(getErrorMessage(err, t('manage.cancel_failed')))
     } finally {
       setSpeakBusy(null)
     }
@@ -464,7 +465,7 @@ export function HostManage() {
       // person rather than just this one.
       setSpeakQueue((prev) => prev.filter((r) => r.attendee_id !== row.attendee_id))
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not stop that person asking.'))
+      setError(getErrorMessage(err, t('manage.block_failed')))
     } finally {
       setSpeakBusy(null)
     }
@@ -492,7 +493,7 @@ export function HostManage() {
         'host',
         token,
       )
-      if (!url) throw new Error('Live video is not configured on the server.')
+      if (!url) throw new Error(t('manage.no_video_server'))
       setFreeLimits(free_limits ?? null)
       setStageNote(null)
       setBroadcast({ url, token: lkToken })
@@ -501,7 +502,7 @@ export function HostManage() {
         setStageNote(err.message)
         return
       }
-      setError(getErrorMessage(err, 'Could not connect you to the stage.'))
+      setError(getErrorMessage(err, t('manage.stage_failed')))
     } finally {
       setGoingOnAir(false)
     }
@@ -542,12 +543,12 @@ export function HostManage() {
       if (previous) await removeSharedDoc(webinar.slug, token, previous)
       if (uploaded.size < uploaded.originalSize) {
         setDocNote(
-          `Shrunk from ${formatBytes(uploaded.originalSize)} to ${formatBytes(uploaded.size)} before uploading.`,
+          t('manage.shrunk', { from: formatBytes(uploaded.originalSize), to: formatBytes(uploaded.size) }),
         )
       }
     } catch (err) {
       setDocError(
-        getErrorMessage(err, "That didn't upload. Try again, or use a smaller file."),
+        getErrorMessage(err, t('manage.upload_failed')),
       )
     } finally {
       setDocBusy(false)
@@ -567,7 +568,7 @@ export function HostManage() {
       await patchStrict({ shared_doc_url: null, shared_doc_name: null }, 'shared_doc')
       if (url) await removeSharedDoc(webinar.slug, token, url)
     } catch (err) {
-      setDocError(getErrorMessage(err, 'Could not take that down.'))
+      setDocError(getErrorMessage(err, t('manage.down_failed')))
     } finally {
       setDocBusy(false)
     }
@@ -576,7 +577,7 @@ export function HostManage() {
   /** Like `patch`, but lets the failure through so a caller can undo its own
    *  half-finished work (the shared-document upload is the reason this exists). */
   async function patchStrict(update: WebinarUpdate, label: string) {
-    if (!webinar || !token) throw new Error('Not signed in to this webinar.')
+    if (!webinar || !token) throw new Error(t('manage.not_signed_in'))
     setSaving(label)
     try {
       const next = await updateWebinarByToken(webinar.slug, token, update)
@@ -595,7 +596,7 @@ export function HostManage() {
         setRescheduled(true)
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Update failed.'))
+      setError(getErrorMessage(err, t('manage.update_failed')))
     }
   }
 
@@ -613,7 +614,7 @@ export function HostManage() {
       setWebinar(next)
       setEntryPin(next.entry_pin)
     } catch (err) {
-      setError(getErrorMessage(err, 'Update failed.'))
+      setError(getErrorMessage(err, t('manage.update_failed')))
     } finally {
       setSaving(null)
     }
@@ -649,7 +650,7 @@ export function HostManage() {
         }
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not update that registration.'))
+      setError(getErrorMessage(err, t('manage.reg_failed')))
     } finally {
       setStatusSaving(null)
     }
@@ -670,7 +671,7 @@ export function HostManage() {
         // Non-fatal, same reasoning as the initial load.
       }
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not refresh registrations.'))
+      setError(getErrorMessage(err, t('manage.regs_failed')))
     } finally {
       setRefreshingRegs(false)
     }
@@ -755,12 +756,10 @@ export function HostManage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
                 <AlertTriangle className="h-5 w-5" />
-                We need your manage link
+                {t('manage.need_link')}
               </CardTitle>
               <CardDescription>
-                The URL must include your management token. Paste the link from
-                the address bar after you created the webinar (or from the
-                confirmation email), or enter the token below.
+                {t('manage.need_link_body')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -783,7 +782,7 @@ export function HostManage() {
                   className="w-full rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm font-mono"
                 />
                 <Button type="submit" className="w-full">
-                  Open management view
+                  {t('manage.open_view')}
                 </Button>
               </form>
             </CardContent>
@@ -800,7 +799,7 @@ export function HostManage() {
           <CardContent className="p-6">
             <p className="text-sm text-red-700 dark:text-red-400">{loadError}</p>
             <Button asChild className="mt-4" variant="outline">
-              <Link to="/">Back home</Link>
+              <Link to="/">{t('manage.back_home')}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -897,7 +896,7 @@ export function HostManage() {
           )}
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              {webinar.company_name ?? 'Host control'}
+              {webinar.company_name ?? t('manage.host_control')}
             </p>
             <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
               {webinar.title}{' '}
@@ -924,7 +923,7 @@ export function HostManage() {
           ) : (
             <Power className="h-4 w-4" />
           )}
-          {webinar.status === 'live' ? 'End webinar' : 'Go live'}
+          {webinar.status === 'live' ? t('manage.end') : t('common.go_live')}
         </Button>
       </div>
 
@@ -942,17 +941,16 @@ export function HostManage() {
           <CalendarClock className="mt-0.5 h-4 w-4 flex-shrink-0" />
           <div className="flex-1 space-y-2">
             <p>
-              The new time is saved. People who already registered haven't been
-              told, so let them know. Their join links still work.
+              {t('manage.time_saved')}
               {registrations.some((r) => r.reminder_24h_sent_at || r.reminder_1h_sent_at) &&
-                " Anyone who has already had a reminder won't get that one again."}
+                ' ' + t('manage.time_reminded')}
             </p>
             <Button size="sm" variant="outline" onClick={() => void copyEmails()}>
               {emailsCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {emailsCopied ? 'Copied!' : 'Copy their email addresses'}
+              {emailsCopied ? t('common.copied') : t('manage.copy_emails')}
             </Button>
           </div>
-          <button type="button" aria-label="Dismiss" onClick={() => setRescheduled(false)} className="shrink-0 rounded p-0.5 hover:bg-amber-100 dark:hover:bg-amber-900">
+          <button type="button" aria-label={t('common.dismiss')} onClick={() => setRescheduled(false)} className="shrink-0 rounded p-0.5 hover:bg-amber-100 dark:hover:bg-amber-900">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -962,10 +960,7 @@ export function HostManage() {
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
           <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0" />
           <p>
-            Your email isn't verified yet. You can edit the webinar and share
-            the registration link freely; you just need a 6-digit code (sent
-            to <strong>{webinar.host_email}</strong>) the first time you go
-            live.
+            {t.rich('manage.unverified', { email: <strong>{webinar.host_email}</strong> })}
           </p>
         </div>
       )}
@@ -977,11 +972,11 @@ export function HostManage() {
           ) : (
             <Copy className="h-4 w-4" />
           )}
-          {copied ? 'Copied!' : 'Copy registration link'}
+          {copied ? t('common.copied') : t('manage.copy_link')}
         </Button>
         <Button asChild variant="ghost" size="sm">
           <Link to={`/w/${webinar.slug}/register`} target="_blank">
-            Open registration page ↗
+            {t('manage.open_registration')}
           </Link>
         </Button>
         <Button
@@ -991,7 +986,7 @@ export function HostManage() {
           aria-expanded={editingDetails}
         >
           <SlidersHorizontal className="h-4 w-4" />
-          Title and time
+          {t('manage.title_time')}
         </Button>
       </div>
 
@@ -999,9 +994,9 @@ export function HostManage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Your stage</CardTitle>
+              <CardTitle>{t('manage.your_stage')}</CardTitle>
               <CardDescription>
-                Check your camera here first, then go live when you're ready.
+                {t('manage.stage_hint')}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -1023,7 +1018,7 @@ export function HostManage() {
                         rel="noreferrer"
                         className="shrink-0 text-xs text-brand-700 dark:text-brand-400 underline underline-offset-2"
                       >
-                        Open ↗
+                        {t('common.open_new')}
                       </a>
                     )}
                   </div>
@@ -1056,8 +1051,8 @@ export function HostManage() {
                     <Camera className="mx-auto h-10 w-10 text-slate-500 dark:text-slate-400" />
                     <p className="mt-2">
                       {isLiveKitConfigured()
-                        ? 'Go on air to turn your camera on or share your screen.'
-                        : 'Live video isn’t switched on for this deployment.'}
+                        ? t('manage.go_on_air_hint')
+                        : t('manage.video_off')}
                     </p>
                   </div>
                 </div>
@@ -1074,8 +1069,8 @@ export function HostManage() {
               {broadcast && freeMinutesLeft !== null && freeMinutesLeft <= 10 && (
                 <p className="mt-3 text-sm text-amber-800 dark:text-amber-300">
                   {freeMinutesLeft === 0
-                    ? `This free webinar has reached its ${freeLimits?.max_minutes ?? 90}-minute limit and is ending now.`
-                    : `This free webinar ends in ${freeMinutesLeft} minute${freeMinutesLeft === 1 ? '' : 's'} — free webinars run for up to ${freeLimits?.max_minutes ?? 90} minutes.`}
+                    ? t('manage.time_up', { max: freeLimits?.max_minutes ?? 90 })
+                    : t.plural('manage.time_left', freeMinutesLeft, { max: freeLimits?.max_minutes ?? 90 })}
                 </p>
               )}
               <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -1083,7 +1078,7 @@ export function HostManage() {
                   broadcast ? (
                     <Button variant="outline" onClick={() => setBroadcast(null)}>
                       <Power className="h-4 w-4" />
-                      Leave the stage
+                      {t('manage.leave_stage')}
                     </Button>
                   ) : (
                     <Button
@@ -1096,7 +1091,7 @@ export function HostManage() {
                       ) : (
                         <Camera className="h-4 w-4" />
                       )}
-                      Go on air
+                      {t('manage.go_on_air')}
                     </Button>
                   )
                 )}
@@ -1107,18 +1102,18 @@ export function HostManage() {
                   title={
                     webinar.host_verified
                       ? undefined
-                      : 'Verify your email first — the same code you need to go live'
+                      : t('manage.verify_first')
                   }
                 >
                   {docBusy ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Uploading…
+                      {t('manage.uploading')}
                     </>
                   ) : (
                     <>
                       <FileUp className="h-4 w-4" />
-                      {webinar.shared_doc_url ? 'Replace document' : 'Share document'}
+                      {webinar.shared_doc_url ? t('manage.replace_doc') : t('manage.share_doc')}
                     </>
                   )}
                 </Button>
@@ -1131,7 +1126,7 @@ export function HostManage() {
                     onClick={() => void stopSharingDocument()}
                   >
                     <X className="h-4 w-4" />
-                    Take it down
+                    {t('manage.take_down')}
                   </Button>
                 )}
               </div>
@@ -1142,9 +1137,7 @@ export function HostManage() {
                   but it has to be said, or you're presenting to nobody. */}
               {broadcast && webinar.status !== 'live' && (
                 <p className="mt-2 rounded-md bg-amber-50 dark:bg-amber-950/40 px-2.5 py-2 text-xs text-amber-900 dark:text-amber-200">
-                  Nobody can see this yet — the webinar itself hasn't started.
-                  Good for checking your camera; press <strong>Go live</strong>{' '}
-                  at the top when you're ready for an audience.
+                  {t.rich('manage.nobody_yet', { go: <strong>{t('common.go_live')}</strong> })}
                 </p>
               )}
               {docNote && (
@@ -1155,9 +1148,7 @@ export function HostManage() {
               )}
               {!webinar.shared_doc_url && !docError && (
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                  PDF, PNG, JPG or WebP, up to 25 MB — everyone in the room sees
-                  it. Photos and screenshots are shrunk automatically. Anyone
-                  with the link can open it, so don't share anything private.
+                  {t('manage.doc_hint')}
                 </p>
               )}
             </CardContent>
@@ -1176,7 +1167,7 @@ export function HostManage() {
                   <div>
                     <CardTitle className="flex items-center gap-2">
                       <Hand className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-                      Speaker queue
+                      {t('manage.queue')}
                       {speakQueue.length > 0 && (
                         <span className="rounded-full bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 text-xs font-medium text-brand-700 dark:text-brand-400">
                           {speakQueue.length}
@@ -1185,14 +1176,14 @@ export function HostManage() {
                     </CardTitle>
                     <CardDescription>
                       {webinar.allow_speak_requests
-                        ? 'Guests raising a hand to join the conversation. Put one on air and they can turn their own camera and mic on; take them off again when they’re done.'
-                        : 'Requests are switched off — these came in beforehand.'}
+                        ? t('manage.queue_hint')
+                        : t('manage.queue_off')}
                     </CardDescription>
                   </div>
                   <button
                     type="button"
                     onClick={() => void refreshSpeakQueue()}
-                    title="Refresh"
+                    title={t('common.refresh')}
                     className="mt-0.5 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-300"
                   >
                     <RefreshCw className="h-4 w-4" />
@@ -1202,7 +1193,7 @@ export function HostManage() {
               <CardContent>
                 {speakQueue.length === 0 ? (
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    No one is waiting.
+                    {t('manage.queue_empty')}
                   </p>
                 ) : (
                   <ul className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
@@ -1219,11 +1210,7 @@ export function HostManage() {
                             {r.email}
                           </p>
                           <p className="text-xs text-slate-400">
-                            Asked{' '}
-                            {formatWithZone(
-                              new Date(r.requested_at),
-                              localTimezone(),
-                            )}
+                            {t('manage.asked', { when: formatWithZone(new Date(r.requested_at), localTimezone()) })}
                           </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-1">
@@ -1235,21 +1222,21 @@ export function HostManage() {
                             variant="outline"
                             disabled={speakBusy === r.request_id}
                             onClick={() => void approveSpeaker(r)}
-                            title={`Put ${r.name} on air — they can turn their camera and mic on`}
+                            title={t('manage.put_on_air', { name: r.name })}
                           >
                             {speakBusy === r.request_id ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
                             ) : (
                               <Mic className="h-3 w-3" />
                             )}
-                            On air
+                            {t('stage.on_air')}
                           </Button>
                           <button
                             type="button"
                             disabled={speakBusy === r.request_id}
                             onClick={() => void cancelSpeakRequest(r)}
-                            title={`Turn down ${whose(r.name)} request — they can ask again`}
-                            aria-label={`Turn down ${whose(r.name)} request`}
+                            title={t('manage.turn_down_long', { name: r.name })}
+                            aria-label={t('manage.turn_down', { name: r.name })}
                             className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300 disabled:opacity-50"
                           >
                             <X className="h-4 w-4" />
@@ -1258,8 +1245,8 @@ export function HostManage() {
                             type="button"
                             disabled={speakBusy === r.request_id}
                             onClick={() => void blockSpeaker(r)}
-                            title={`Stop ${r.name} asking for the rest of the session — they stay in the room`}
-                            aria-label={`Stop ${r.name} asking to speak`}
+                            title={t('manage.stop_long', { name: r.name })}
+                            aria-label={t('manage.stop', { name: r.name })}
                             className="rounded-md p-1.5 text-slate-400 transition hover:bg-red-50 dark:hover:bg-red-900/50 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-50"
                           >
                             <Ban className="h-4 w-4" />
@@ -1279,7 +1266,7 @@ export function HostManage() {
                 {speakers.length > 0 && (
                   <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
                     <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                      On air · {speakers.length}
+                      {t('manage.on_air_count', { count: speakers.length })} {speakers.length}
                     </p>
                     <ul className="mt-1 divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                       {speakers.map((s) => (
@@ -1301,22 +1288,21 @@ export function HostManage() {
                             className="shrink-0"
                             disabled={speakBusy === s.id}
                             onClick={() => void revokeSpeaker(s)}
-                            title={`Take ${s.name} off air — they stay in the room and can ask again`}
+                            title={t('manage.take_off_long', { name: s.name })}
                           >
                             {speakBusy === s.id ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
                             ) : (
                               <MicOff className="h-3 w-3" />
                             )}
-                            Take off air
+                            {t('manage.take_off')}
                           </Button>
                         </li>
                       ))}
                     </ul>
                     {webinar.status !== 'live' && (
                       <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                        They go on air for real when the webinar does — nobody
-                        is connected to the stage yet.
+                        {t('manage.air_when_live')}
                       </p>
                     )}
                   </div>
@@ -1332,7 +1318,7 @@ export function HostManage() {
               key="room"
               {...panelProps('room')}
               icon={<Settings2 className="h-4 w-4 text-slate-500 dark:text-slate-400" />}
-              title="Fine-tune the room"
+              title={t('manage.tune')}
             >
               <div className="space-y-1">
               <ToggleRow
@@ -1343,8 +1329,8 @@ export function HostManage() {
                     <EyeOff className="h-4 w-4" />
                   )
                 }
-                label="Show attendee count"
-                hint="Guests see how many people are watching."
+                label={t('manage.show_count')}
+                hint={t('manage.show_count_hint')}
                 checked={webinar.show_guest_count}
                 disabled={saving === 'show_guest_count'}
                 onChange={(next) =>
@@ -1353,8 +1339,8 @@ export function HostManage() {
               />
               <ToggleRow
                 icon={<Hand className="h-4 w-4" />}
-                label="Allow speaker requests"
-                hint="Guests can request to join the conversation."
+                label={t('manage.allow_speak')}
+                hint={t('manage.allow_speak_hint')}
                 checked={webinar.allow_speak_requests}
                 disabled={saving === 'allow_speak_requests'}
                 onChange={(next) =>
@@ -1366,8 +1352,8 @@ export function HostManage() {
               />
               <ToggleRow
                 icon={<UserCheck className="h-4 w-4" />}
-                label="Approve registrants yourself"
-                hint="New sign-ups wait for your OK before they get a join link."
+                label={t('manage.approve_self')}
+                hint={t('manage.approve_self_hint')}
                 checked={webinar.require_approval}
                 disabled={saving === 'require_approval'}
                 onChange={(next) =>
@@ -1376,11 +1362,11 @@ export function HostManage() {
               />
               <ToggleRow
                 icon={<Lock className="h-4 w-4" />}
-                label="PIN-lock the webinar"
+                label={t('manage.pin_lock')}
                 hint={
                   webinar.pin_required
-                    ? 'Everyone needs the PIN to get in — including people you approved.'
-                    : 'Ask everyone for a PIN at the door.'
+                    ? t('manage.pin_on_hint')
+                    : t('manage.pin_off_hint')
                 }
                 checked={webinar.pin_required}
                 disabled={saving === 'entry_pin'}
@@ -1398,7 +1384,7 @@ export function HostManage() {
                     htmlFor="entry-pin"
                     className="text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    Room PIN
+                    {t('manage.room_pin')}
                   </label>
                   <div className="mt-1 flex items-center gap-2">
                     <Input
@@ -1415,7 +1401,7 @@ export function HostManage() {
                         if (next === (entryPin ?? '')) return
                         if (next.length < 4 || next.length > 16) {
                           e.target.value = entryPin ?? ''
-                          setError('A PIN needs to be 4 to 16 characters.')
+                          setError(t('manage.pin_length'))
                           return
                         }
                         void patch({ entry_pin: next }, 'entry_pin')
@@ -1429,13 +1415,11 @@ export function HostManage() {
                       onClick={() => void patch({ entry_pin: randomPin() }, 'entry_pin')}
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
-                      New PIN
+                      {t('manage.new_pin')}
                     </Button>
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    Tell your guests this separately — anyone with the join link
-                    still needs it. Changing it locks out anyone who hasn't
-                    joined yet, which is the point of a fresh one per session.
+                    {t('manage.pin_share')}
                   </p>
                 </div>
               )}
@@ -1450,13 +1434,13 @@ export function HostManage() {
                       <Users className="h-4 w-4" />
                     </span>
                     <div>
-                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100">Seat limit</p>
+                      <p className="text-sm font-medium text-slate-900 dark:text-slate-100">{t('form.seat_limit')}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
                         {seatsLeft === null
-                          ? 'Unlimited. Set a number to start a waitlist once it fills.'
+                          ? t('manage.seat_unlimited')
                           : seatsLeft > 0
-                            ? `${seatsLeft} of ${webinar.capacity} seat${webinar.capacity === 1 ? '' : 's'} left.`
-                            : `Full — new sign-ups join the waitlist${waitlistedCount > 0 ? ` (${waitlistedCount} waiting)` : ''}.`}
+                            ? t.plural('manage.seats_left', webinar.capacity ?? 0, { left: seatsLeft, max: webinar.capacity ?? 0 })
+                            : waitlistedCount > 0 ? t('manage.full_waiting', { count: waitlistedCount }) : t('manage.full')}
                       </p>
                     </div>
                   </div>
@@ -1467,7 +1451,7 @@ export function HostManage() {
                       placeholder="∞"
                       defaultValue={webinar.capacity ?? ''}
                       disabled={saving === 'capacity'}
-                      aria-label="Seat limit"
+                      aria-label={t('form.seat_limit')}
                       onBlur={(e) => {
                         const raw = e.target.value.trim()
                         const next = raw === '' ? null : Number(raw)
@@ -1486,9 +1470,7 @@ export function HostManage() {
                   </div>
                 </div>
                 <p className="px-2.5 text-xs text-slate-500 dark:text-slate-400">
-                  Only approved registrants take a seat. When one frees up, the
-                  longest-waiting person is let in automatically
-                  {webinar.require_approval ? ' — back into your approval queue' : ''}.
+                  {t(webinar.require_approval ? 'manage.seats_approval' : 'manage.seats_auto')}
                 </p>
               </div>
               </div>
@@ -1504,14 +1486,14 @@ export function HostManage() {
               key="communication"
               {...panelProps('communication')}
               icon={<Mail className="h-4 w-4 text-slate-500 dark:text-slate-400" />}
-              title="Communication"
-              description="What we send your registrants, and when."
+              title={t('manage.communication')}
+              description={t('manage.communication_hint')}
             >
               <div className="space-y-1">
                 <ToggleRow
                   icon={<Mail className="h-4 w-4" />}
-                  label="Email registrants a confirmation"
-                  hint="Their own join link, plus a calendar invite when the session has a date."
+                  label={t('form.send_confirm')}
+                  hint={t('form.send_confirm_hint')}
                   checked={webinar.send_confirmation}
                   disabled={saving === 'send_confirmation'}
                   onChange={(next) =>
@@ -1520,11 +1502,11 @@ export function HostManage() {
                 />
                 <ToggleRow
                   icon={<BellRing className="h-4 w-4" />}
-                  label="Remind registrants before it starts"
+                  label={t('form.send_remind')}
                   hint={
                     webinar.scheduled_at
-                      ? 'A nudge the day before and again an hour ahead.'
-                      : 'Reminders need a date. Set one under Title and time.'
+                      ? t('manage.remind_hint')
+                      : t('manage.remind_no_date')
                   }
                   checked={webinar.send_reminders}
                   disabled={saving === 'send_reminders'}
@@ -1534,8 +1516,8 @@ export function HostManage() {
                 />
                 <ToggleRow
                   icon={<MailCheck className="h-4 w-4" />}
-                  label="Email a follow-up afterwards"
-                  hint="Thanks to those who came, and a catch-up to those who missed it."
+                  label={t('form.send_follow')}
+                  hint={t('form.send_follow_hint')}
                   checked={webinar.send_followup}
                   disabled={saving === 'send_followup'}
                   onChange={(next) =>
@@ -1551,8 +1533,8 @@ export function HostManage() {
               key="openJoin"
               {...panelProps('openJoin')}
               icon={<DoorOpen className="h-4 w-4 text-slate-500 dark:text-slate-400" />}
-              title="Open join link"
-              description="Share this anywhere — a newsletter beforehand, or drop it in chat during the session for people who never signed up. They give a name and email at the door."
+              title={t('manage.open_link')}
+              description={t('manage.open_hint')}
             >
             <div className="space-y-3">
               <div className="flex items-center gap-2">
@@ -1570,7 +1552,7 @@ export function HostManage() {
                   ) : (
                     <Copy className="h-4 w-4" />
                   )}
-                  {openCopied ? 'Copied!' : 'Copy'}
+                  {openCopied ? t('common.copied') : t('manage.copy')}
                 </Button>
               </div>
               <ToggleRow
@@ -1581,11 +1563,11 @@ export function HostManage() {
                     <DoorClosed className="h-4 w-4" />
                   )
                 }
-                label={webinar.open_join ? 'Link is live' : 'Link is switched off'}
+                label={webinar.open_join ? t('manage.link_on') : t('manage.link_off')}
                 hint={
                   webinar.open_join
-                    ? 'Anyone with the link can walk in.'
-                    : 'Walk-ups are blocked. People who already registered can still join with their own link.'
+                    ? t('manage.link_on_hint')
+                    : t('manage.link_off_hint')
                 }
                 checked={webinar.open_join}
                 disabled={saving === 'open_join'}
@@ -1593,8 +1575,7 @@ export function HostManage() {
               />
               {webinar.require_approval && webinar.open_join && (
                 <p className="rounded-md bg-amber-50 dark:bg-amber-950/40 px-2.5 py-2 text-xs text-amber-800 dark:text-amber-200">
-                  You're approving registrants, so walk-ups are turned away
-                  regardless — they'll be asked to register first.
+                  {t('manage.link_approval')}
                 </p>
               )}
             </div>
@@ -1611,8 +1592,8 @@ export function HostManage() {
               key="questions"
               {...panelProps('questions')}
               icon={<Settings2 className="h-4 w-4 text-slate-500 dark:text-slate-400" />}
-              title="Registration questions"
-              description="Asked when someone signs up. Set these before you go live."
+              title={t('questions.title')}
+              description={t('manage.questions_hint')}
             >
             <div className="space-y-3">
               <CustomQuestionsEditor
@@ -1631,9 +1612,9 @@ export function HostManage() {
                     }
                   >
                     {saving === 'custom_questions' ? (
-                      <><Loader2 className="h-4 w-4 animate-spin" /> Saving…</>
+                      <><Loader2 className="h-4 w-4 animate-spin" /> {t('common.saving')}</>
                     ) : (
-                      'Save questions'
+                      t('manage.save_questions')
                     )}
                   </Button>
                   <Button
@@ -1642,7 +1623,7 @@ export function HostManage() {
                     disabled={saving === 'custom_questions'}
                     onClick={() => setQuestionsDraft(savedQuestions)}
                   >
-                    Discard
+                    {t('manage.discard')}
                   </Button>
                 </div>
               )}
@@ -1655,27 +1636,19 @@ export function HostManage() {
               key="registrations"
               {...panelProps('registrations')}
               icon={<Users className="h-4 w-4 text-slate-500 dark:text-slate-400" />}
-              title="Registrations"
+              title={t('manage.registrations')}
               description={
                 <>
-                  {registrations.length}{' '}
-                  {registrations.length === 1 ? 'person' : 'people'}{' '}
-                  pre-registered
+                  {t.plural('manage.registered', registrations.length)}
                   {pendingCount > 0 && (
                     <span className="font-medium text-amber-700 dark:text-amber-400">
-                      {' '}· {pendingCount} awaiting you
+                      {' · '}
+                      {t('manage.n_pending', { count: pendingCount })}
                     </span>
                   )}
-                  {waitlistedCount > 0 && (
-                    <span className="text-slate-500 dark:text-slate-400">
-                      {' '}· {waitlistedCount} waitlisted
-                    </span>
-                  )}
-                  {walkUps.length > 0 && (
-                    <span className="text-slate-500 dark:text-slate-400">
-                      {' '}· {walkUps.length} walked up
-                    </span>
-                  )}
+                  {waitlistedCount > 0 &&
+                    ` · ${t('manage.n_waitlisted', { count: waitlistedCount })}`}
+                  {walkUps.length > 0 && ` · ${t.plural('manage.walked', walkUps.length)}`}
                 </>
               }
               actions={
@@ -1683,7 +1656,7 @@ export function HostManage() {
                   type="button"
                   onClick={reloadRegistrations}
                   disabled={refreshingRegs}
-                  title="Refresh"
+                  title={t('common.refresh')}
                   className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-300 disabled:opacity-50"
                 >
                   <RefreshCw
@@ -1695,8 +1668,7 @@ export function HostManage() {
             <>
               {registrations.length === 0 ? (
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  No one has registered yet. Share the registration link
-                  above.
+                  {t('manage.none_yet')}
                 </p>
               ) : (
                 <>
@@ -1723,10 +1695,10 @@ export function HostManage() {
                             {r.confirmation_sent_at && (
                               <span
                                 className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400"
-                                title={`Confirmation emailed ${new Date(r.confirmation_sent_at).toLocaleString()}`}
+                                title={t('manage.emailed_at', { when: stamp(r.confirmation_sent_at) })}
                               >
                                 <Mail className="h-3 w-3" />
-                                emailed
+                                {t('manage.emailed')}
                               </span>
                             )}
                             {(r.reminder_24h_sent_at || r.reminder_1h_sent_at) && (
@@ -1734,24 +1706,24 @@ export function HostManage() {
                                 className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400"
                                 title={[
                                   r.reminder_24h_sent_at &&
-                                    `Day-before reminder ${new Date(r.reminder_24h_sent_at).toLocaleString()}`,
+                                    t('manage.reminded_day', { when: stamp(r.reminder_24h_sent_at) }),
                                   r.reminder_1h_sent_at &&
-                                    `Hour-before reminder ${new Date(r.reminder_1h_sent_at).toLocaleString()}`,
+                                    t('manage.reminded_hour', { when: stamp(r.reminder_1h_sent_at) }),
                                 ]
                                   .filter(Boolean)
                                   .join('\n')}
                               >
                                 <BellRing className="h-3 w-3" />
-                                reminded
+                                {t('manage.reminded')}
                               </span>
                             )}
                             {r.followup_sent_at && (
                               <span
                                 className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400"
-                                title={`Post-session follow-up emailed ${new Date(r.followup_sent_at).toLocaleString()}`}
+                                title={t('manage.followed_at', { when: stamp(r.followup_sent_at) })}
                               >
                                 <MailCheck className="h-3 w-3" />
-                                followed up
+                                {t('manage.followed')}
                               </span>
                             )}
                           </span>
@@ -1763,21 +1735,17 @@ export function HostManage() {
                               className="mt-1 inline-flex w-fit"
                               title={
                                 attended
-                                  ? `Joined ${new Date(attended.first_joined_at).toLocaleString()}${
-                                      attended.last_left_at
-                                        ? `, left ${new Date(attended.last_left_at).toLocaleString()}`
-                                        : ''
-                                    }`
-                                  : 'Approved to attend, but never joined the room'
+                                  ? attended.last_left_at ? t('manage.joined_left', { when: stamp(attended.first_joined_at), left: stamp(attended.last_left_at) }) : t('manage.joined', { when: stamp(attended.first_joined_at) })
+                                  : t('manage.never_joined')
                               }
                             >
                               {attended ? (
                                 <ValueChip size="sm" tone="good" label={<UserCheck />}>
-                                  Attended
+                                  {t('manage.attended')}
                                 </ValueChip>
                               ) : (
                                 <ValueChip size="sm" label={<UserX />}>
-                                  Didn't attend
+                                  {t('manage.absent')}
                                 </ValueChip>
                               )}
                             </span>
@@ -1785,10 +1753,10 @@ export function HostManage() {
                           {r.status !== 'approved' && (
                             <span className="mt-1 inline-flex w-fit">
                               {r.status === 'waitlisted' ? (
-                                <Chip size="sm">Waitlisted</Chip>
+                                <Chip size="sm">{t('manage.waitlisted')}</Chip>
                               ) : (
                                 <ValueChip size="sm" tone={r.status === 'pending' ? 'warn' : 'crit'}>
-                                  {r.status === 'pending' ? 'Awaiting your approval' : 'Declined'}
+                                  {r.status === 'pending' ? t('manage.awaiting') : t('manage.declined')}
                                 </ValueChip>
                               )}
                             </span>
@@ -1807,7 +1775,7 @@ export function HostManage() {
                                   ) : (
                                     <Check className="h-3 w-3" />
                                   )}
-                                  Approve
+                                  {t('manage.approve')}
                                 </Button>
                               )}
                               {r.status !== 'waitlisted' && r.status !== 'declined' && (
@@ -1817,7 +1785,7 @@ export function HostManage() {
                                   disabled={statusSaving === r.id}
                                   onClick={() => void changeStatus(r, 'waitlisted')}
                                 >
-                                  Waitlist
+                                  {t('manage.waitlist')}
                                 </Button>
                               )}
                               {r.status !== 'declined' && (
@@ -1828,7 +1796,7 @@ export function HostManage() {
                                   onClick={() => void changeStatus(r, 'declined')}
                                 >
                                   <X className="h-3 w-3" />
-                                  Decline
+                                  {t('manage.decline')}
                                 </Button>
                               )}
                             </div>
@@ -1861,11 +1829,10 @@ export function HostManage() {
               {walkUps.length > 0 && (
                 <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
                   <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                    Walk-ups · {walkUps.length}
+                    {t('manage.walkups', { count: walkUps.length })} {walkUps.length}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                    Joined without registering — a forwarded link or your
-                    newsletter, rather than the registration form.
+                    {t('manage.walkups_hint')}
                   </p>
                   <ul className="mt-2 max-h-48 divide-y divide-slate-100 dark:divide-slate-800 overflow-y-auto text-sm">
                     {walkUps.map((a) => (
@@ -1873,11 +1840,7 @@ export function HostManage() {
                         <span className="font-medium text-slate-900 dark:text-slate-100">{a.name}</span>
                         <span className="text-xs text-slate-500 dark:text-slate-400">{a.email}</span>
                         <span className="text-xs text-slate-400">
-                          Joined{' '}
-                          {formatWithZone(
-                            new Date(a.first_joined_at),
-                            localTimezone(),
-                          )}
+                          {t('manage.joined', { when: formatWithZone(new Date(a.first_joined_at), localTimezone()) })}
                         </span>
                       </li>
                     ))}
@@ -1893,7 +1856,7 @@ export function HostManage() {
                   onClick={exportRegistrationsCsv}
                   icon={<Download />}
                 >
-                  Export CSV
+                  {t('common.export_csv')}
                 </Button>
               )}
             </>
@@ -1914,7 +1877,7 @@ export function HostManage() {
             <Button asChild variant="outline" size="sm" className="w-full">
               <Link to={`/host/w/${webinar.slug}/wrap`}>
                 <Archive className="h-4 w-4" />
-                Wrap-up: recording, numbers &amp; closing
+                {t('manage.wrap_link')}
               </Link>
             </Button>
           )}
@@ -1924,7 +1887,7 @@ export function HostManage() {
             onClick={resetLayout}
             className="w-full pt-1 text-center text-xs text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-300"
           >
-            Reset card order
+            {t('manage.reset_cards')}
           </button>
         </aside>
       </div>

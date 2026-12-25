@@ -25,6 +25,7 @@ import { MAX_REPLAY_BYTES } from '@/lib/replay'
 import { useReplayUpload } from '@/lib/useReplayUpload'
 import { ReplayUploadStatus } from '@/components/ReplayUploadStatus'
 import type { WebinarRow } from '@/lib/database.types'
+import { getT } from '@/i18n/runtime.ts'
 import {
   cloudStatus,
   startCloudRecording,
@@ -33,14 +34,6 @@ import {
 } from '@/lib/replay'
 
 type Phase = 'idle' | 'starting' | 'recording' | 'stopping'
-
-/** English-only (Webinar's hosting pages are English; 2026-10-10). */
-const STOP_EN = {
-  /** {size} */
-  ready: 'Recording stopped ({size}). Download it, or upload it as the replay.',
-  download: 'Download',
-  discardConfirm: 'Your last recording hasn’t been downloaded or uploaded. Start a new one anyway?',
-}
 
 interface Active {
   rec: SessionRecorder
@@ -228,7 +221,7 @@ export function RecordControl({
         setTake({ file, fileName: a.fileName, saved: !!a.device || endedByLeaving })
         if (endedByLeaving) setNote(text.savedAfterLeaving)
         else if (a.device) setNote(fill(text.saved, { size: formatMegabytes(file.size || res.bytes) }))
-        else setNote(fill(STOP_EN.ready, { size: formatMegabytes(file.size || res.bytes) }))
+        else setNote(getT()('stage.rec_ready', { size: formatMegabytes(file.size || res.bytes) }))
       } catch (err) {
         console.error('Recording could not be saved', err)
         setError(text.saveFailed)
@@ -273,7 +266,7 @@ export function RecordControl({
   async function start() {
     setError(null)
     setNote(null)
-    if (unsavedTake && !window.confirm(STOP_EN.discardConfirm)) return
+    if (unsavedTake && !window.confirm(getT()('stage.rec_discard'))) return
     setTake(null)
     upload.setMessage(null)
     if (!supportsSessionRecording()) {
@@ -425,7 +418,7 @@ export function RecordControl({
                 }}
               >
                 <Download className="h-4 w-4" />
-                {STOP_EN.download}
+                {getT()('stage.rec_download')}
               </Button>
             )}
             {canUpload && !uploaded && !upload.paused && take.file.size <= MAX_REPLAY_BYTES && (

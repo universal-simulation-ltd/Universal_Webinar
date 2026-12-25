@@ -7,6 +7,7 @@ import { Join } from '@/pages/Join'
 import { Register } from '@/pages/Register'
 import { HostNew } from '@/pages/host/New'
 import { NotFound } from '@/pages/NotFound'
+import { useT } from '@/i18n'
 
 // The pages that carry the video stack (livekit-client and its React
 // components) or are host-only are split out of the first download. A
@@ -55,10 +56,11 @@ const HostWrapUp = lazyPage(() => import('@/pages/host/WrapUp'), (m) => m.HostWr
 const Replay = lazyPage(() => import('@/pages/Replay'), (m) => m.Replay)
 
 function Page({ children }: { children: ReactNode }) {
+  const t = useT()
   return (
     <Suspense
       fallback={
-        <div className="flex justify-center py-24 text-slate-400" role="status" aria-label="Loading">
+        <div className="flex justify-center py-24 text-slate-400" role="status" aria-label={t('common.loading')}>
           <Loader2 className="h-6 w-6 animate-spin" />
         </div>
       }

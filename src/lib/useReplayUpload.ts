@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useOrg, useUniversal } from '@unisim/sdk'
 import { updateWebinarByToken } from './host'
@@ -37,21 +38,10 @@ export function replayUploadError(
     case 'no_credits':
       return copy.noCredits
     case 'cancelled':
-      return UPLOAD_EN.cancelled
+      return getT()('stage.up_cancelled')
     default:
       return copy.uploadFailed
   }
-}
-
-/** English-only (Webinar's hosting pages are English; 2026-10-10). */
-export const UPLOAD_EN = {
-  /** {stored} {total} {pct} */
-  progress: 'Uploading… {stored} of {total} ({pct}%)',
-  paused: 'The upload stopped at {pct}% — the connection dropped. Nothing is lost: resume to carry on from there.',
-  resume: 'Resume upload',
-  cancel: 'Cancel upload',
-  cancelled: 'Upload cancelled. Nothing was charged.',
-  leaveWarning: 'Your replay is still uploading.',
 }
 
 export interface ReplayProgress {
@@ -61,7 +51,7 @@ export interface ReplayProgress {
 
 export function progressText(p: ReplayProgress): string {
   const pct = p.total > 0 ? Math.floor((p.stored / p.total) * 100) : 0
-  return fill(UPLOAD_EN.progress, { stored: formatMegabytes(p.stored), total: formatMegabytes(p.total), pct })
+  return getT()('stage.up_progress', { stored: formatMegabytes(p.stored), total: formatMegabytes(p.total), pct })
 }
 
 export function useReplayUpload({
@@ -94,7 +84,7 @@ export function useReplayUpload({
     if (!busy && !paused) return
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault()
-      e.returnValue = UPLOAD_EN.leaveWarning
+      e.returnValue = getT()('stage.up_leave')
     }
     window.addEventListener('beforeunload', onBeforeUnload)
     return () => window.removeEventListener('beforeunload', onBeforeUnload)
@@ -129,7 +119,7 @@ export function useReplayUpload({
             const pct = res.resume.parts.size > 0
               ? Math.floor((storedBytes(res.resume.parts) / res.resume.parts.size) * 100)
               : 0
-            setMessage(fill(UPLOAD_EN.paused, { pct }))
+            setMessage(getT()('stage.up_paused', { pct }))
           } else {
             setMessage(replayUploadError(copy, res, file.size))
           }
@@ -166,7 +156,7 @@ export function useReplayUpload({
     const job = paused
     setPaused(null)
     await cancelReplayUpload(client, job)
-    setMessage(UPLOAD_EN.cancelled)
+    setMessage(getT()('stage.up_cancelled'))
   }, [client, paused])
 
   return { busy, progress, paused, message, setMessage, start, resume, cancel, signedIn }

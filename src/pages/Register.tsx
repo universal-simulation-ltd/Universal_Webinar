@@ -47,11 +47,14 @@ import { liveRoomLink } from '@/lib/links'
 import { supabase } from '@/lib/supabase'
 import { readLocal, removeLocal, writeLocal } from '@/lib/localPrefs'
 import type { RegistrationStatus, WebinarRow } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import { getT } from '@/i18n/runtime.ts'
 
 const NAME_KEY = 'uw:lastName'
 const EMAIL_KEY = 'uw:lastEmail'
 
 export function Register() {
+  const t = useT()
   const { slug = '' } = useParams()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -102,7 +105,7 @@ export function Register() {
         if (!active) return
         setWebinar(w)
       } catch (err) {
-        if (active) setError(getErrorMessage(err, 'Load failed.'))
+        if (active) setError(getErrorMessage(err, getT()('common.load_failed')))
       } finally {
         if (active) setLoading(false)
       }
@@ -192,7 +195,7 @@ export function Register() {
     const aErrors = validateAnswers(questions, answers)
     setAnswerErrors(aErrors)
     if (Object.keys(aErrors).length > 0) {
-      setError('Please answer the required questions.')
+      setError(t('register.answer_required'))
       return
     }
     setSubmitting(true)
@@ -208,7 +211,7 @@ export function Register() {
       const { data: userResult } = await supabase.auth.getUser()
       const userId = userResult.user?.id
       if (!userId) {
-        setError('Could not start a session. Try again.')
+        setError(t('common.session_failed'))
         return
       }
       const trimmedName = name.trim()
@@ -272,7 +275,7 @@ export function Register() {
       }
       setRegistered(true)
     } catch (err) {
-      setError(getErrorMessage(err, 'Could not register.'))
+      setError(getErrorMessage(err, t('register.failed')))
     } finally {
       setSubmitting(false)
     }
@@ -309,12 +312,12 @@ export function Register() {
     return (
       <div className="container py-16">
         <div className="mx-auto max-w-md text-center">
-          <h1 className="text-2xl font-semibold">We couldn't find that webinar.</h1>
+          <h1 className="text-2xl font-semibold">{t('common.not_found_title')}</h1>
           <p className="mt-2 text-slate-500 dark:text-slate-400">
-            The link might be wrong or the room may have been removed.
+            {t('register.not_found_body')}
           </p>
           <Button asChild className="mt-6">
-            <Link to="/">Go home</Link>
+            <Link to="/">{t('common.go_home')}</Link>
           </Button>
         </div>
       </div>
@@ -342,14 +345,14 @@ export function Register() {
             }
           >
             {!registered
-              ? 'Save your seat'
+              ? t('register.save_seat')
               : regStatus === 'approved'
-                ? "You're in"
+                ? t('register.in_chip')
                 : regStatus === 'declined'
-                  ? 'Not approved'
+                  ? t('register.not_approved')
                   : regStatus === 'waitlisted'
-                    ? 'On the waitlist'
-                    : 'Awaiting approval'}
+                    ? t('register.on_waitlist')
+                    : t('register.awaiting')}
           </Chip>
         </div>
 
@@ -363,34 +366,28 @@ export function Register() {
           // → Boxes, C): the tab names it and stays neutral; the amber stays
           // on the title, which says the status in words.
           <Card className="u-box u-box--key rounded-[10px] p-0">
-            <span className="u-box__key">Registration</span>
+            <span className="u-box__key">{t('register.registration')}</span>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
                 <ShieldCheck className="h-5 w-5" />
                 {regStatus === 'declined'
-                  ? 'Not approved this time'
+                  ? t('register.not_approved_title')
                   : regStatus === 'waitlisted'
-                    ? "You're on the waitlist"
-                    : 'Waiting for the host'}
+                    ? t('register.waitlist_title')
+                    : t('register.waiting_host')}
               </CardTitle>
               <CardDescription className="space-y-1.5">
                 {regStatus === 'declined' ? (
                   <p>
-                    The host isn't able to give you a place at{' '}
-                    <strong>{webinar.title}</strong>. If you think that's a
-                    mistake, get in touch with them directly.
+                    {t.rich('register.declined_body', { title: <strong>{webinar.title}</strong> })}
                   </p>
                 ) : regStatus === 'waitlisted' ? (
                   <p>
-                    <strong>{webinar.title}</strong> is full, so you're on the
-                    waitlist. We'll email <strong>{email}</strong> if a place
-                    opens up.
+                    {t.rich('register.waitlist_body', { title: <strong>{webinar.title}</strong>, email: <strong>{email}</strong> })}
                   </p>
                 ) : (
                   <p>
-                    Your request to join <strong>{webinar.title}</strong> has
-                    gone to the host. We'll email <strong>{email}</strong> with
-                    your join link as soon as they approve it.
+                    {t.rich('register.pending_body', { title: <strong>{webinar.title}</strong>, email: <strong>{email}</strong> })}
                   </p>
                 )}
                 {scheduleInfo?.isFuture && regStatus !== 'declined' && (
@@ -405,15 +402,15 @@ export function Register() {
         ) : registered ? (
           // The confirmed registration: a Key box, as above.
           <Card className="u-box u-box--key rounded-[10px] p-0">
-            <span className="u-box__key">Registration</span>
+            <span className="u-box__key">{t('register.registration')}</span>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 className="h-5 w-5" />
-                You're in.
+                {t('register.in_title')}
               </CardTitle>
               <CardDescription className="space-y-1.5">
                 <p>
-                  We saved your spot for <strong>{webinar.title}</strong>.
+                  {t.rich('register.saved_body', { title: <strong>{webinar.title}</strong> })}
                 </p>
                 {scheduleInfo?.isFuture && (
                   <p className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
@@ -424,16 +421,14 @@ export function Register() {
                 {webinar.status === 'live' && (
                   <p className="flex items-center gap-1.5 font-medium text-red-700 dark:text-red-400">
                     <Radio className="h-3.5 w-3.5" />
-                    Happening right now.
+                    {t('register.happening')}
                   </p>
                 )}
                 {confirmationSent && (
                   <p className="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
                     <Mail className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                     <span>
-                      We've emailed <strong>{email}</strong> your join link
-                      {scheduleInfo?.isFuture ? ' and a calendar invite' : ''} —
-                      keep it and use it to join from any device.
+                      {t.rich(scheduleInfo?.isFuture ? 'register.emailed_invite' : 'register.emailed', { email: <strong>{email}</strong> })}
                     </span>
                   </p>
                 )}
@@ -441,8 +436,7 @@ export function Register() {
                   <p className="flex items-start gap-1.5 text-slate-500 dark:text-slate-400">
                     <BellRing className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                     <span>
-                      We'll nudge you the day before and again an hour before it
-                      starts.
+                      {t('register.nudge')}
                     </span>
                   </p>
                 )}
@@ -458,10 +452,10 @@ export function Register() {
               <Button asChild className="w-full" size="lg">
                 <Link to={`/w/${webinar.slug}/live`}>
                   {webinar.status === 'live'
-                    ? 'Enter the room'
+                    ? t('register.enter_room')
                     : scheduleInfo?.isFuture
-                      ? 'Open the waiting room'
-                      : 'Enter the room'}
+                      ? t('register.waiting_room')
+                      : t('register.enter_room')}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -480,7 +474,7 @@ export function Register() {
                   removeLocal(EMAIL_KEY)
                 }}
               >
-                Register someone else
+                {t('register.someone_else')}
               </Button>
             </CardContent>
           </Card>
@@ -499,14 +493,14 @@ export function Register() {
                 {webinar.status === 'live' && (
                   <p className="flex items-center gap-1.5 font-medium text-red-700 dark:text-red-400">
                     <Radio className="h-3.5 w-3.5" />
-                    Happening right now — register to join in.
+                    {t('register.happening_register')}
                   </p>
                 )}
                 {/* Said before they fill the form in, not after: the button
                     asks rather than books, and an email follows. */}
                 {webinar.require_approval && (
                   <p className="text-slate-500 dark:text-slate-400">
-                    The host approves each place — we'll email you once they have.
+                    {t('register.host_approves')}
                   </p>
                 )}
               </CardDescription>
@@ -514,24 +508,22 @@ export function Register() {
             <CardContent>
               {roomFull && (
                 <div className="mb-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 text-sm text-slate-700 dark:text-slate-300">
-                  <strong>This session is full.</strong> You can still sign up —
-                  you'll join the waitlist, and we'll email you if a place opens
-                  up.
+                  {<><strong>{t('register.full_title')}</strong> {t('register.full_body')}</>}
                 </div>
               )}
               {!configured && (
                 <div className="mb-4 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
-                  Supabase isn't connected yet. The host needs to finish setup.
+                  {t('common.no_supabase')}
                 </div>
               )}
               <form className="space-y-4" onSubmit={handleSubmit}>
                 <div className="space-y-1.5">
-                  <Label htmlFor="name">Your name</Label>
+                  <Label htmlFor="name">{t('common.your_name')}</Label>
                   <Input
                     id="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Jane Cooper"
+                    placeholder={t('common.name_placeholder')}
                     autoComplete="name"
                     required
                     maxLength={80}
@@ -539,7 +531,7 @@ export function Register() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">{t('common.email')}</Label>
                   <Input
                     id="email"
                     type="email"
@@ -552,11 +544,7 @@ export function Register() {
                     disabled={submitting || !configured}
                   />
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {webinar.send_confirmation
-                      ? 'We email your join link here, and share it only with the host.'
-                      : 'We share this only with the host.'}{' '}
-                    {/* A guest sent a link wonders whether this is a sign-up. */}
-                    No account or app needed — you watch in your browser.
+                    {<>{webinar.send_confirmation ? t('register.email_link_here') : t('join.share_host')} {t('common.no_account')}</>}
                   </p>
                 </div>
 
@@ -591,7 +579,7 @@ export function Register() {
                           disabled={submitting || !configured}
                           className="flex h-11 w-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-base text-slate-900 dark:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 disabled:opacity-50"
                         >
-                          <option value="">Choose…</option>
+                          <option value="">{t('register.choose')}</option>
                           {(q.options ?? []).map((o) => (
                             <option key={o} value={o}>{o}</option>
                           ))}
@@ -624,14 +612,14 @@ export function Register() {
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Saving…
+                      {t('common.saving')}
                     </>
                   ) : webinar.require_approval ? (
-                    'Ask for a place'
+                    t('register.ask_place')
                   ) : webinar.status === 'live' ? (
-                    'Join now'
+                    t('join.join_now')
                   ) : (
-                    'Save my seat'
+                    t('register.save_my_seat')
                   )}
                 </Button>
               </form>
@@ -645,19 +633,19 @@ export function Register() {
               value={displayTz}
               onChange={setDisplayTz}
               at={scheduleInfo.date}
-              label="Times shown in"
+              label={t('register.times_in')}
             />
           </div>
         )}
 
         <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
           {!registered
-            ? 'By joining, you agree to be visible to the host.'
+            ? t('register.agree')
             : regStatus === 'approved'
-              ? 'See you soon.'
+              ? t('register.see_you')
               : regStatus === 'declined'
                 ? ''
-                : "You don't need to do anything else — we'll be in touch."}
+                : t('register.nothing_else')}
         </p>
         <RecordingNotice />
       </div>

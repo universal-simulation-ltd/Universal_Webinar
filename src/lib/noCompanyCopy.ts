@@ -2,9 +2,8 @@ import type { Language } from '@unisim/sdk'
 
 // A Universal ID with no company may host ONE webinar in total (universal-
 // platform 0221). Since 2026-10-02 the hub no longer makes every new ID create
-// a company at sign-in, so this is a normal state, not a broken one. The rest
-// of the hosting form is English-only; these lines follow the suite language
-// because they are the ones that send the host somewhere else to act.
+// a company at sign-in, so this is a normal state, not a broken one. These
+// lines are older than src/i18n, where the rest of the app's text lives.
 
 // The hub's create-a-company form, as in Universal Signatures and Universal QR.
 export const SET_UP_COMPANY_URL = 'https://app.unisim.co.uk/branding'

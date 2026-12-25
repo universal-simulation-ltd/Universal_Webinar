@@ -2,9 +2,7 @@ import { pickTranslation, useLanguage } from '@unisim/sdk'
 import type { JoinState } from './joinStatus'
 
 // The join page's "when" and "is it on?" lines, in every language the suite
-// speaks. Like recordingCopy.ts, these follow the suite language although the
-// rest of the join form is still English: whether the room is open is the
-// first thing a guest needs to read.
+// speaks. Older than src/i18n, where the rest of the app's text lives.
 
 export interface JoinCopy {
   state: Record<JoinState, string>

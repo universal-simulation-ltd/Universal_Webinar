@@ -1,10 +1,8 @@
 import { pickTranslation, useLanguage } from '@unisim/sdk'
 
 // Every line the recording feature shows, in every language the suite speaks.
-// Like noCompanyCopy.ts, these follow the suite language even though most of
-// the hosting pages are still English-only: the Recording badge and the
-// "may be recorded" notice are about consent, and a guest has to be able to
-// read them.
+// Older than src/i18n, where the rest of the app's text lives. The Recording
+// badge and the "may be recorded" notice are about consent.
 
 export interface RecordingCopy {
   // Host stage

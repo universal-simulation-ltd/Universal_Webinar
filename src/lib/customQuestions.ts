@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 // Custom registration questions — a host-defined question set attached to a
 // webinar (webinars.custom_questions), answered by registrants on the register
 // form (registrations.custom_answers). Kept deliberately simple: three input
@@ -68,7 +69,7 @@ export function validateAnswers(questions: CustomQuestion[], answers: CustomAnsw
   const errors: Record<string, string> = {};
   for (const q of questions) {
     if (q.required && !(answers[q.id] ?? "").trim()) {
-      errors[q.id] = "This answer is required.";
+      errors[q.id] = getT()('register.answer_needed');
     }
   }
   return errors;

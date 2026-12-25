@@ -17,6 +17,7 @@ import { RecordingChip } from '@/components/RecordingBadge'
 import { useRoomRecording } from '@/lib/recordingSignal'
 import { CAMERA_BUBBLE_HOST_KEY } from '@/lib/resetPrefs'
 import { cn } from '@/lib/utils'
+import { useT } from '@/i18n'
 
 /**
  * The host's end of the stage: connect, publish, and see what the room sees.
@@ -79,6 +80,7 @@ function HostBroadcastInner({
   webinarId?: string
   onReplay?: (next: WebinarRow) => void
 }) {
+  const t = useT()
   const connectionState = useConnectionState()
   const recording = useRoomRecording()
   const { localParticipant, isCameraEnabled, isMicrophoneEnabled, isScreenShareEnabled } =
@@ -116,9 +118,9 @@ function HostBroadcastInner({
       const msg = err instanceof Error ? err.message : String(err)
       setDeviceError(
         /permission|denied|notallowed/i.test(msg)
-          ? `Your browser blocked access to the ${what === 'mic' ? 'microphone' : what}. Allow it in the address bar and try again.`
+          ? t(what === 'mic' ? 'stage.blocked_mic' : what === 'camera' ? 'stage.blocked_camera' : 'stage.blocked_screen')
           : /notfound|no device/i.test(msg)
-            ? `No ${what === 'mic' ? 'microphone' : 'camera'} found on this device.`
+            ? t(what === 'mic' ? 'stage.no_mic' : 'stage.no_camera')
             : msg,
       )
     } finally {
@@ -148,7 +150,7 @@ function HostBroadcastInner({
               <CameraBubble
                 trackRef={bubble}
                 storageKey={CAMERA_BUBBLE_HOST_KEY}
-                label="Your camera"
+                label={t('stage.your_camera')}
               />
             )}
           </>
@@ -158,16 +160,16 @@ function HostBroadcastInner({
               {connecting ? (
                 <>
                   <Loader2 className="mx-auto h-8 w-8 animate-spin text-slate-500 dark:text-slate-400" />
-                  <p className="mt-2">Connecting…</p>
+                  <p className="mt-2">{t('stage.connecting')}</p>
                 </>
               ) : (
                 <>
                   <Camera className="mx-auto h-8 w-8 text-slate-500 dark:text-slate-400" />
                   <p className="mt-2">
-                    You're on air. Turn your camera on, or share your screen.
+                    {t('stage.on_air_hint')}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Nobody sees or hears anything until you do.
+                    {t('stage.nobody_yet')}
                   </p>
                 </>
               )}
@@ -178,7 +180,7 @@ function HostBroadcastInner({
           <span className="absolute left-3 top-3 flex gap-2">
             <ValueChip tone="crit">
               <span className="mr-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-red-600" />
-              On air
+              {t('stage.on_air')}
             </ValueChip>
             {recording && <RecordingChip />}
           </span>
@@ -202,7 +204,7 @@ function HostBroadcastInner({
           ) : (
             <CameraOff className="h-4 w-4" />
           )}
-          {isCameraEnabled ? 'Camera on' : 'Camera off'}
+          {isCameraEnabled ? t('stage.camera_on') : t('stage.camera_off')}
         </Button>
 
         <Button
@@ -220,7 +222,7 @@ function HostBroadcastInner({
           ) : (
             <MicOff className="h-4 w-4" />
           )}
-          {isMicrophoneEnabled ? 'Mic on' : 'Mic off'}
+          {isMicrophoneEnabled ? t('stage.mic_on') : t('stage.mic_off')}
         </Button>
 
         <Button
@@ -236,7 +238,7 @@ function HostBroadcastInner({
           ) : (
             <MonitorUp className="h-4 w-4" />
           )}
-          {isScreenShareEnabled ? 'Stop sharing' : 'Share screen'}
+          {isScreenShareEnabled ? t('stage.stop_sharing') : t('stage.share_screen')}
         </Button>
 
         <span
@@ -248,10 +250,10 @@ function HostBroadcastInner({
           )}
         >
           {connectionState === ConnectionState.Connected
-            ? 'Connected'
+            ? t('stage.connected')
             : connectionState === ConnectionState.Reconnecting
-              ? 'Reconnecting…'
-              : connectionState}
+              ? t('stage.reconnecting')
+              : t(connecting ? 'stage.connecting' : 'stage.offline')}
         </span>
       </div>
 

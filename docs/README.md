@@ -84,6 +84,14 @@ Universal ID's one webinar (0221) — or refuses and creates nothing. A
 self-hosted database without that function falls back to the old direct
 insert (`createWebinar` in `src/lib/db.ts`).
 
+## Languages
+
+The app follows the suite language (Tune this app), in all eight. Its text is in
+`src/i18n`: `en.ts` is the source, one file per other language, `useT()` in a
+component and `getT()` anywhere else. `npm run test:unit` fails when a language
+is missing a line. The recording, join-status and no-company lines are older and
+live in `src/lib/*Copy.ts`.
+
 ## Suite context
 
 This repo is one part of the **Universal Simulation suite** (the open-source

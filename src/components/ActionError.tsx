@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { useT } from '@/i18n'
 
 /**
  * Something the person just did failed. It sits over the foot of the page, so
@@ -13,6 +14,7 @@ export function ActionError({
   message: string | null
   onDismiss: () => void
 }) {
+  const t = useT()
   if (!message) return null
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 md:bottom-4 flex justify-center px-4">
@@ -24,7 +26,7 @@ export function ActionError({
         <button
           type="button"
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label={t('common.dismiss')}
           className="-mr-1 shrink-0 rounded p-0.5 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900"
         >
           <X className="h-4 w-4" />

@@ -9,6 +9,7 @@ import { useThemeStore } from '@/stores/themeStore'
 import credits from '../generated/credits.json'
 import { KNOWLEDGE_BASE } from '../knowledge'
 import { resetWebinarPrefs } from '@/lib/resetPrefs'
+import { useT } from '@/i18n'
 
 const REPO_URL = 'https://github.com/universal-simulation-ltd/Universal_Webinar'
 
@@ -35,6 +36,7 @@ function ProductLogo() {
 }
 
 export function PublicLayout() {
+  const t = useT()
   // The RESOLVED theme ('system' already turned into light or dark): the bar
   // and its dropdown are inline-styled and cannot answer the `.dark` class.
   const theme = useThemeStore((s) => s.effective)
@@ -47,7 +49,7 @@ export function PublicLayout() {
       <UniversalAppsNavBar
         // Signed in, the bar says whose it is: "Bradley’s Webinars" ("James’ Webinars",
         // "My Webinars" with no name), and Tune this app gets the account area (James, 2026-11-10 rollout).
-        personalTitle={(name) => (name ? `${/s$/i.test(name.trim()) ? `${name}’` : `${name}’s`} Webinars` : 'My Webinars')}
+        personalTitle={(name) => (name ? t(/s$/i.test(name.trim()) ? 'common.personal_s' : 'common.personal', { name }) : t('common.personal_mine'))}
         product="webinar"
         productLogo={<ProductLogo />}
         theme={theme}
@@ -88,6 +90,7 @@ export function PublicLayout() {
 }
 
 function Footer() {
+  const t = useT()
   return (
     <footer className="relative overflow-hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
       <div className="container flex flex-col items-center justify-between gap-2 py-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
@@ -99,25 +102,31 @@ function Footer() {
         </div>
         <div className="flex items-center gap-3">
           <p className="font-medium text-slate-600 dark:text-slate-300">
-            With{' '}
-            <span aria-hidden="true" className="text-orange-600 dark:text-orange-400">&hearts;</span>
-            <span className="sr-only">love</span>{' '}
-            from{' '}
-            <a
-              href="https://www.unisim.co.uk"
-              target="_blank"
-              rel="noreferrer"
-              className="underline-offset-2 transition-colors hover:text-brand-700 dark:hover:text-brand-400 hover:underline"
-            >
-              UNISIM.co.uk
-            </a>
+            {t.rich('common.made_with', {
+              heart: (
+                <>
+                  <span aria-hidden="true" className="text-orange-600 dark:text-orange-400">&hearts;</span>
+                  <span className="sr-only">{t('common.love')}</span>
+                </>
+              ),
+              link: (
+                <a
+                  href="https://www.unisim.co.uk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline-offset-2 transition-colors hover:text-brand-700 dark:hover:text-brand-400 hover:underline"
+                >
+                  UNISIM.co.uk
+                </a>
+              ),
+            })}
           </p>
           <a
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="Universal Webinar on GitHub"
-            title="View source on GitHub"
+            aria-label={t('common.on_github')}
+            title={t('common.view_source')}
             className="inline-flex shrink-0 items-center gap-1.5 text-slate-600 dark:text-slate-300 transition-colors hover:text-slate-900 dark:hover:text-slate-100"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">

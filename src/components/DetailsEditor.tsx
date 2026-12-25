@@ -8,10 +8,12 @@ import { Label } from '@/components/ui/label'
 import { detailsPatch, type DetailsProblem } from '@/lib/detailsPatch'
 import { localTimezone, toLocalInput, tzAbbrev } from '@/lib/time'
 import type { WebinarRow, WebinarUpdate } from '@/lib/database.types'
+import { useT } from '@/i18n'
+import type { MessageKey } from '@/i18n/runtime.ts'
 
-const PROBLEM: Record<DetailsProblem, string> = {
-  title: 'Give the webinar a title.',
-  past: 'Choose a time that hasn’t passed yet.',
+const PROBLEM: Record<DetailsProblem, MessageKey> = {
+  title: 'manage.need_title',
+  past: 'manage.need_future',
 }
 
 /**
@@ -30,6 +32,7 @@ export function DetailsEditor({
   onSave: (update: WebinarUpdate) => Promise<void>
   onClose: () => void
 }) {
+  const t = useT()
   const ref = useRevealOnOpen()
   const [title, setTitle] = useState(webinar.title)
   const [description, setDescription] = useState(webinar.description ?? '')
@@ -60,7 +63,7 @@ export function DetailsEditor({
         <CardContent className="p-5">
           <form className="space-y-4" onSubmit={submit} data-testid="details-editor">
             <div className="space-y-1.5">
-              <Label htmlFor="details-title">Title</Label>
+              <Label htmlFor="details-title">{t('form.title')}</Label>
               <Input
                 id="details-title"
                 value={title}
@@ -70,7 +73,7 @@ export function DetailsEditor({
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="details-description">Description</Label>
+              <Label htmlFor="details-description">{t('form.description')}</Label>
               <GrowingTextarea
                 id="details-description"
                 value={description}
@@ -84,7 +87,7 @@ export function DetailsEditor({
             {canReschedule && (
               <div className="space-y-1.5">
                 <Label htmlFor="details-when">
-                  Scheduled for ({tzAbbrev(localTimezone(), when ? new Date(when) : undefined)})
+                  {t('form.scheduled_zone', { zone: tzAbbrev(localTimezone(), when ? new Date(when) : undefined) })}
                 </Label>
                 <Input
                   id="details-when"
@@ -98,16 +101,16 @@ export function DetailsEditor({
             )}
             {problem && (
               <p role="alert" className="text-sm text-red-700 dark:text-red-400">
-                {PROBLEM[problem]}
+                {t(PROBLEM[problem])}
               </p>
             )}
             <div className="flex gap-2">
               <Button type="submit" size="sm" disabled={saving}>
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-                Save
+                {t('common.save')}
               </Button>
               <Button type="button" size="sm" variant="ghost" disabled={saving} onClick={onClose}>
-                Cancel
+                {t('common.cancel')}
               </Button>
             </div>
           </form>

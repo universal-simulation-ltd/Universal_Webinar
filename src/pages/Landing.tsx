@@ -3,6 +3,7 @@ import { installChipStyles } from '@unisim/sdk'
 import { HostNewForm } from '@/components/HostNewForm'
 import { YourWebinars } from '@/components/YourWebinars'
 import { WebinarPreview } from '@/components/WebinarPreview'
+import { useT } from '@/i18n'
 
 // No feature cards under the hero (removed 2026-11-20). Three of the four
 // restated the hero's own sentence (live, reactions, guests on stage) beside a
@@ -10,6 +11,7 @@ import { WebinarPreview } from '@/components/WebinarPreview'
 // the form's Optional details hold, including a PIN lock that is still
 // "Coming soon". The page is the pitch, the preview and the form.
 export function Landing() {
+  const t = useT()
   // The hero's open-source link uses the `u-chip` class directly; the
   // components inject the CSS themselves, plain markup has to ask.
   installChipStyles()
@@ -27,16 +29,10 @@ export function Landing() {
             {/* Left column — heading, copy, then animated preview */}
             <div className="order-1 lg:order-1 text-center lg:text-left">
               <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl xl:text-6xl">
-                Webinars that feel like a{' '}
-                <span className="bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent">
-                  real conversation
-                </span>
-                .
+                {t.rich('home.hero', { highlight: <span className="bg-gradient-to-r from-brand-500 to-brand-700 bg-clip-text text-transparent">{t('home.hero_highlight')}</span> })}
               </h1>
               <p className="mt-6 max-w-xl text-lg text-slate-600 dark:text-slate-300 sm:text-xl lg:mx-0 mx-auto">
-                Host a polished live session, let the audience react in real
-                time, and invite anyone up on stage with a single tap — no
-                installs, no friction.
+                {t('home.hero_body')}
               </p>
               <div className="mt-8">
                 <WebinarPreview />
@@ -62,7 +58,7 @@ export function Landing() {
                   <span className="u-chip__icon" aria-hidden="true">
                     <Github />
                   </span>
-                  Open source — self-host or PRO hosted by UNI SIM
+                  {t('home.open_source')}
                   <ArrowRight className="h-3 w-3 opacity-60" />
                 </a>
               </div>

@@ -4,6 +4,7 @@ import type {
   WebinarUpdate,
   WebinarWithManageToken,
 } from './database.types'
+import { getT } from '../i18n/runtime.ts'
 
 const MANAGE_TOKEN_KEY_PREFIX = 'uw:manageToken:'
 
@@ -60,7 +61,7 @@ export function forgetManageToken(slug: string): void {
 
 export async function uploadLogo(file: File): Promise<string> {
   if (file.size > 1024 * 1024) {
-    throw new Error('Logo must be under 1 MB.')
+    throw new Error(getT()('form.logo_big'))
   }
   const safeExt = (file.name.match(/\.([a-z0-9]+)$/i)?.[1] ?? 'png').toLowerCase()
   const path = `${crypto.randomUUID()}.${safeExt}`

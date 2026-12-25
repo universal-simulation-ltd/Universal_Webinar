@@ -8,6 +8,7 @@ import {
 } from '@/lib/calendar'
 import type { WebinarRow } from '@/lib/database.types'
 import { cn } from '@/lib/utils'
+import { useT } from '@/i18n'
 
 interface Props {
   webinar: WebinarRow
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function AddToCalendarButton({ webinar, joinUrl, className }: Props) {
+  const t = useT()
   const [open, setOpen] = useState(false)
 
   function handleIcs() {
@@ -41,7 +43,7 @@ export function AddToCalendarButton({ webinar, joinUrl, className }: Props) {
         onClick={() => setOpen((v) => !v)}
         icon={<CalendarPlus />}
       >
-        Add to calendar
+        {t('register.add_calendar')}
         <ChevronDown
           className={cn(
             'ml-auto h-3.5 w-3.5 transition-transform',
@@ -53,7 +55,7 @@ export function AddToCalendarButton({ webinar, joinUrl, className }: Props) {
         <>
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t('common.close')}
             className="fixed inset-0 z-30 cursor-default"
             onClick={() => setOpen(false)}
           />
@@ -63,14 +65,14 @@ export function AddToCalendarButton({ webinar, joinUrl, className }: Props) {
               onClick={handleGoogle}
               className="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
-              Google Calendar
+              {t('register.google_calendar')}
             </button>
             <button
               type="button"
               onClick={handleIcs}
               className="block w-full rounded-md px-3 py-2 text-left text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
             >
-              Apple Calendar / Outlook (.ics)
+              {t('register.other_calendar')}
             </button>
           </div>
         </>

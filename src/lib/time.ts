@@ -1,3 +1,4 @@
+import { getT } from '../i18n/runtime.ts'
 // Timezone helpers, built on the platform Intl API — no date library needed.
 //
 // Ported from Universal Date Polling's src/lib/time.ts, which shipped the same
@@ -68,7 +69,7 @@ const FALLBACK_ZONES = [
  *  when a viewer's devices disagree about their locale, which is exactly the
  *  case this was built for. */
 export function formatWithZone(instant: Date, tz: string): string {
-  const when = new Intl.DateTimeFormat('en-GB', {
+  const when = new Intl.DateTimeFormat(getT().locale, {
     timeZone: tz, weekday: 'short', day: 'numeric', month: 'short',
     hour: '2-digit', minute: '2-digit', hour12: false,
   }).format(instant)
@@ -101,7 +102,7 @@ export function isUtc(tz: string, at: Date = new Date()): boolean {
  *  with the UTC anchor in brackets unless they already are UTC. */
 export function formatLocalWithUtc(instant: Date, tz: string): string {
   const local = formatWithZone(instant, tz)
-  return isUtc(tz, instant) ? local : `${local} (equivalent to ${formatUtc(instant)})`
+  return isUtc(tz, instant) ? local : getT()('register.time_utc', { local, utc: formatUtc(instant) })
 }
 
 /** An ISO time as a `datetime-local` value in the browser's own zone. */

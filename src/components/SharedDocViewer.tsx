@@ -1,5 +1,6 @@
 import { FileText } from 'lucide-react'
 import { trustedSharedDocUrl } from '@/lib/sharedDoc'
+import { useT } from '@/i18n'
 
 /**
  * Renders whatever the host put on the stage.
@@ -23,13 +24,14 @@ export function SharedDocViewer({
   name: string
   className?: string
 }) {
+  const t = useT()
   // Checked here as well as by the callers: this component is the one that
   // puts the URL in an <iframe>, so it doesn't trust anyone else to have done it.
   const safeUrl = trustedSharedDocUrl(url)
   if (!safeUrl) {
     return (
       <div className={`grid place-items-center bg-slate-50 dark:bg-slate-950 px-6 text-center text-sm text-slate-500 dark:text-slate-400 ${className}`}>
-        This document can't be shown here.
+        {t('room.doc_blocked')}
       </div>
     )
   }
@@ -45,6 +47,7 @@ function TrustedDocViewer({
   name: string
   className: string
 }) {
+  const t = useT()
   const isPdf = /\.pdf(\?|$)/i.test(new URL(url).pathname)
 
   if (!isPdf) {
@@ -63,15 +66,7 @@ function TrustedDocViewer({
       </noscript>
       <p className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 bg-gradient-to-t from-slate-50 dark:from-slate-950 to-transparent py-1 text-[11px] text-slate-500 dark:text-slate-400">
         <FileText className="h-3 w-3" />
-        Can't see it?{' '}
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          className="pointer-events-auto underline underline-offset-2"
-        >
-          open in a new tab
-        </a>
+        {t.rich('room.cant_see', { link: <a href={url} target="_blank" rel="noreferrer" className="pointer-events-auto underline underline-offset-2">{t('room.open_tab')}</a> })}
       </p>
     </div>
   )
