@@ -45,6 +45,7 @@ import { OtpVerifyDialog } from '@/components/OtpVerifyDialog'
 import { HostBroadcast } from '@/components/HostBroadcast'
 import { useFinishedRecording } from '@/lib/recordingStore'
 import { useRecordingCopy } from '@/lib/recordingCopy'
+import { ActionError } from '@/components/ActionError'
 import { PanelCard } from '@/components/PanelCard'
 import { SharedDocViewer } from '@/components/SharedDocViewer'
 import { cn } from '@/lib/utils'
@@ -81,6 +82,7 @@ import {
   registrationsCsvFilename,
 } from '@/lib/csv'
 import { getErrorMessage } from '@/lib/errors'
+import { openJoinLink, registerLink } from '@/lib/links'
 import { getLiveKitToken, isLiveKitConfigured, LiveKitLimitError, type FreeWebinarLimits } from '@/lib/livekit'
 import { formatWithZone, localTimezone } from '@/lib/time'
 import CustomQuestionsEditor from '@/components/CustomQuestionsEditor'
@@ -165,6 +167,8 @@ export function HostManage() {
   const [registrations, setRegistrations] = useState<RegistrationRow[]>([])
   const [refreshingRegs, setRefreshingRegs] = useState(false)
   const [loading, setLoading] = useState(true)
+  // The page couldn't load at all, as against something on it that failed.
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tokenInvalid, setTokenInvalid] = useState(false)
   const [saving, setSaving] = useState<string | null>(null)
@@ -275,7 +279,7 @@ export function HostManage() {
   useEffect(() => {
     let active = true
     setLoading(true)
-    setError(null)
+    setLoadError(null)
     ;(async () => {
       try {
         // The token is verified server-side now (migration 0067) — it's the
@@ -288,7 +292,7 @@ export function HostManage() {
           const publicRow = await getWebinarBySlug(slug)
           if (!active) return
           if (!publicRow) {
-            setError(`No webinar found for "${slug}".`)
+            setLoadError(`No webinar found for "${slug}".`)
             return
           }
           setTokenInvalid(true)
@@ -331,7 +335,7 @@ export function HostManage() {
           // already on air would read as "nobody is speaking".
         }
       } catch (err) {
-        if (active) setError(getErrorMessage(err, 'Load failed.'))
+        if (active) setLoadError(getErrorMessage(err, 'Load failed.'))
       } finally {
         if (active) setLoading(false)
       }
@@ -700,17 +704,14 @@ export function HostManage() {
 
   async function copyOpenJoinLink() {
     if (!webinar) return
-    await navigator.clipboard.writeText(
-      `${window.location.origin}/w/${webinar.slug}`,
-    )
+    await navigator.clipboard.writeText(openJoinLink(webinar.slug))
     setOpenCopied(true)
     setTimeout(() => setOpenCopied(false), 1500)
   }
 
   async function copyShareLink() {
     if (!webinar) return
-    const url = `${window.location.origin}/w/${webinar.slug}/register`
-    await navigator.clipboard.writeText(url)
+    await navigator.clipboard.writeText(registerLink(webinar.slug))
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }
@@ -769,12 +770,12 @@ export function HostManage() {
     )
   }
 
-  if (error || !webinar) {
+  if (loadError || !webinar) {
     return (
       <div className="container py-12">
         <Card>
           <CardContent className="p-6">
-            <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
+            <p className="text-sm text-red-700 dark:text-red-400">{loadError}</p>
             <Button asChild className="mt-4" variant="outline">
               <Link to="/">Back home</Link>
             </Button>
@@ -854,6 +855,7 @@ export function HostManage() {
 
   return (
     <div className="container py-8">
+      <ActionError message={error} onDismiss={() => setError(null)} />
       <OtpVerifyDialog
         open={verifyOpen}
         onOpenChange={setVerifyOpen}
@@ -932,8 +934,7 @@ export function HostManage() {
             <CardHeader>
               <CardTitle>Your stage</CardTitle>
               <CardDescription>
-                Camera preview and broadcast controls. Wires up in Phase 4 with
-                LiveKit.
+                Check your camera here first, then go live when you're ready.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -1489,7 +1490,7 @@ export function HostManage() {
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <code className="flex-1 truncate rounded-md bg-slate-50 dark:bg-slate-950 px-2.5 py-2 text-xs text-slate-600 dark:text-slate-300">
-                  {`${window.location.origin}/w/${webinar.slug}`}
+                  {openJoinLink(webinar.slug)}
                 </code>
                 <Button
                   variant="outline"

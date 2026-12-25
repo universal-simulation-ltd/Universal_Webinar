@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { ActionError } from '@/components/ActionError'
 import { ReplayPanel } from '@/components/ReplayPanel'
 import {
   Card,
@@ -73,6 +74,7 @@ export function HostWrapUp() {
   const [attendance, setAttendance] = useState<AttendanceRow[]>([])
   const [stats, setStats] = useState<WebinarStats | null>(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState<string | null>(null)
   const [exported, setExported] = useState(false)
@@ -85,7 +87,7 @@ export function HostWrapUp() {
     ;(async () => {
       try {
         if (!token) {
-          setError(
+          setLoadError(
             'We need your manage link to show this. Open the webinar from the link you were given, then come back.',
           )
           return
@@ -93,7 +95,7 @@ export function HostWrapUp() {
         const w = await getWebinarByManageToken(slug, token)
         if (!active) return
         if (!w) {
-          setError(`No webinar found for "${slug}".`)
+          setLoadError(`No webinar found for "${slug}".`)
           return
         }
         setWebinar(w)
@@ -109,7 +111,7 @@ export function HostWrapUp() {
           if (active) setAttendance(a)
         } catch { /* no attendance detail */ }
       } catch (err) {
-        if (active) setError(getErrorMessage(err, 'Could not load the wrap-up.'))
+        if (active) setLoadError(getErrorMessage(err, 'Could not load the wrap-up.'))
       } finally {
         if (active) setLoading(false)
       }
@@ -165,12 +167,12 @@ export function HostWrapUp() {
     )
   }
 
-  if (error || !webinar) {
+  if (loadError || !webinar) {
     return (
       <div className="container py-12">
         <Card>
           <CardContent className="p-6">
-            <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
+            <p className="text-sm text-red-700 dark:text-red-400">{loadError}</p>
             <Button asChild className="mt-4" variant="outline">
               <Link to={`/host/w/${slug}`}>Back to the webinar</Link>
             </Button>
@@ -185,6 +187,7 @@ export function HostWrapUp() {
 
   return (
     <div className="container max-w-2xl py-8">
+      <ActionError message={error} onDismiss={() => setError(null)} />
       <div className="mb-6">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
           {webinar.company_name ?? 'Wrap-up'}

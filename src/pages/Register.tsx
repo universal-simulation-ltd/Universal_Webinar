@@ -43,6 +43,7 @@ import {
   sendRegistrationConfirmation,
 } from '@/lib/db'
 import { getErrorMessage } from '@/lib/errors'
+import { liveRoomLink } from '@/lib/links'
 import { supabase } from '@/lib/supabase'
 import { readLocal, removeLocal, writeLocal } from '@/lib/localPrefs'
 import type { RegistrationStatus, WebinarRow } from '@/lib/database.types'
@@ -279,7 +280,7 @@ export function Register() {
 
   const joinUrl = useMemo(() => {
     if (!webinar) return ''
-    return `${window.location.origin}/w/${webinar.slug}/live`
+    return liveRoomLink(webinar.slug)
   }, [webinar])
 
   const scheduleInfo = useMemo(() => {

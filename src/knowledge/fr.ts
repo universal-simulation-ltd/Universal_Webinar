@@ -111,7 +111,7 @@ Lorsque vous créez un webinaire, vous obtenez un **lien de gestion**. C'est la 
 
 À la fin de la session, la page de clôture rassemble ce qu'il reste à faire.
 
-1. **Enregistrement** — Universal Webinar n'enregistre pas la session lui-même. Si vous l'avez enregistrée par un autre moyen, collez le lien ici : il sera envoyé dans l'e-mail de suivi à toutes les personnes inscrites.
+1. **Enregistrement** : cliquez sur **Enregistrer ce webinaire** sur la scène pour enregistrer dans votre propre navigateur. Mettez cet enregistrement en ligne comme replay, ou collez le lien d'un enregistrement fait autrement : il sera envoyé dans l'e-mail de suivi à toutes les personnes inscrites.
 2. **Votre liste** — téléchargez un fichier tableur contenant les noms, les adresses e-mail, les réponses, les personnes présentes et celles qui ont rejoint sans s'inscrire.
 3. **Conserver ou fermer** — choisissez **Enregistrer dans le cloud** pour conserver le webinaire et toutes les personnes qui y sont liées aussi longtemps que vous le souhaitez. Ou choisissez **Fermer le webinaire** pour libérer de la place pour votre prochain webinaire. Avec l'offre gratuite, un webinaire fermé et ses inscriptions sont supprimés 30 jours plus tard : téléchargez donc votre liste d'abord.`,
   },

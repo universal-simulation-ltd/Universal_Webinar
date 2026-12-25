@@ -12,6 +12,7 @@ import { ConnectionState, Track } from 'livekit-client'
 import { AlertCircle, FileText, Hand, Heart, Loader2, Mic, MicOff, Users } from 'lucide-react'
 import { Chip, ValueChip } from '@unisim/sdk'
 import { Button } from '@/components/ui/button'
+import { ActionError } from '@/components/ActionError'
 import { CameraBubble } from '@/components/CameraBubble'
 import { RecordingChip, RecordingWatcher } from '@/components/RecordingBadge'
 import { useRecordingCopy } from '@/lib/recordingCopy'
@@ -185,6 +186,7 @@ export function Live() {
   const [reactions, setReactions] = useState<ReactionRow[]>([])
   const [viewerCount, setViewerCount] = useState(0)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   // Speak request state
@@ -217,7 +219,7 @@ export function Live() {
         const w = await getWebinarBySlug(slug)
         if (!active) return
         if (!w) {
-          setError(`No webinar found for "${slug}".`)
+          setLoadError(`No webinar found for "${slug}".`)
           return
         }
         setWebinar(w)
@@ -247,7 +249,7 @@ export function Live() {
         if (myRequest) setSpeakRequest(myRequest)
         knownMessageIds.current = new Set(initialMessages.map((m) => m.id))
       } catch (err) {
-        if (active) setError(getErrorMessage(err, 'Could not load the room.'))
+        if (active) setLoadError(getErrorMessage(err, 'Could not load the room.'))
       } finally {
         if (active) setLoading(false)
       }
@@ -523,11 +525,11 @@ export function Live() {
     )
   }
 
-  if (error || !webinar) {
+  if (loadError || !webinar) {
     return (
       <div className="container py-12">
         <div className="mx-auto max-w-md text-center">
-          <h1 className="text-xl font-semibold">{error ?? 'Room unavailable'}</h1>
+          <h1 className="text-xl font-semibold">{loadError ?? 'Room unavailable'}</h1>
           <Button asChild className="mt-6" variant="outline">
             <Link to="/">Go home</Link>
           </Button>
@@ -545,6 +547,7 @@ export function Live() {
 
   return (
     <div className="container py-6">
+      <ActionError message={error} onDismiss={() => setError(null)} />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {webinar.logo_url && (

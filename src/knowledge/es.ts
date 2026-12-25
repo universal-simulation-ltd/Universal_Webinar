@@ -111,7 +111,7 @@ Al crear un webinar obtienes un **enlace de gestión**. Es la llave de tu webina
 
 Cuando termina la sesión, la página de cierre reúne lo que queda por hacer.
 
-1. **Grabación** — Universal Webinar no graba la sesión por sí mismo. Si la has grabado de otra forma, pega aquí el enlace y se enviará en el correo de seguimiento a todas las personas inscritas.
+1. **Grabación**: pulsa **Grabar este webinar** en el escenario para grabar en tu propio navegador. Sube esa grabación como repetición, o pega el enlace de una hecha de otra forma, y se enviará en el correo de seguimiento a todas las personas inscritas.
 2. **Tu lista** — descarga un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
 3. **Guardar o cerrar** — elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista.`,
   },

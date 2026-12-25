@@ -111,7 +111,7 @@ When you create a webinar you get a **manage link**. It is the key to your webin
 
 When the session ends, the wrap-up page brings together what is left to do.
 
-1. **Recording** — Universal Webinar does not record the session itself. If you recorded it another way, paste the link here and it goes out in the follow-up email to everyone who registered.
+1. **Recording**: press **Record this webinar** on the stage to record in your own browser. Upload that recording as the replay, or paste a link to one you made another way, and it goes out in the follow-up email to everyone who registered.
 2. **Your list** — download a spreadsheet file of names, email addresses, answers, who turned up and anyone who joined without registering.
 3. **Keep or close** — choose **Save to cloud** to keep the webinar and everyone in it for as long as you like. Or choose **Close webinar** to make room for your next one. On the free plan, a closed webinar and its registrations are deleted 30 days later, so download your list first.`,
   },

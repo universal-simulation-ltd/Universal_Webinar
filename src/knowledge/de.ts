@@ -111,7 +111,7 @@ Wenn du ein Webinar erstellst, erhältst du einen **Verwaltungslink**. Er ist de
 
 Wenn die Sitzung endet, fasst die Abschlussseite zusammen, was noch zu tun ist.
 
-1. **Aufzeichnung** — Universal Webinar zeichnet die Sitzung nicht selbst auf. Wenn du sie auf andere Weise aufgezeichnet hast, füge den Link hier ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
+1. **Aufzeichnung**: Klicke auf der Bühne auf **Dieses Webinar aufzeichnen**, um in deinem eigenen Browser aufzuzeichnen. Lade sie hoch oder füge den Link zu einer anderen Aufzeichnung ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
 2. **Deine Liste** — lade eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
 3. **Behalten oder schließen** — wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste also vorher herunter.`,
   },

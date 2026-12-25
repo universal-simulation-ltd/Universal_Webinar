@@ -111,7 +111,7 @@ Quando crei un webinar ricevi un **link di gestione**. È la chiave del tuo webi
 
 Al termine della sessione, la pagina di chiusura riunisce quello che resta da fare.
 
-1. **Registrazione video** — Universal Webinar non registra la sessione in autonomia. Se l'hai registrata in un altro modo, incolla qui il link: verrà inviato nell'email successiva all'evento a tutti gli iscritti.
+1. **Registrazione video**: premi **Registra questo webinar** sul palco per registrare nel tuo browser. Carica la registrazione come replica, oppure incolla il link di una fatta in un altro modo: verrà inviato nell'email successiva all'evento a tutti gli iscritti.
 2. **La tua lista** — scarica un file di foglio di calcolo con nomi, indirizzi email, risposte, chi si è presentato e chi è entrato senza registrarsi.
 3. **Conservare o chiudere** — scegli **Salva nel cloud** per conservare il webinar e tutte le persone che ne fanno parte per tutto il tempo che vuoi. Oppure scegli **Chiudi webinar** per fare spazio al tuo prossimo webinar. Con il piano gratuito, un webinar chiuso e le sue registrazioni vengono eliminati 30 giorni dopo, quindi scarica prima la tua lista.`,
   },
