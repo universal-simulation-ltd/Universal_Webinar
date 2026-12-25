@@ -22,7 +22,7 @@ Diese Form macht Webinare für größere Gruppen geeignet, denn ein Raum mit fü
 
 Ein Webinar ist mehr als die Stunde, die es dauert. Üblicherweise melden sich die Leute vorab an, erhalten eine Bestätigung und Erinnerungen, nehmen am Tag selbst teil und hören danach noch einmal vom Gastgeber, oft mit einem Link zu einer Aufzeichnung. Universal Webinar übernimmt jeden dieser Schritte, sodass ein Gastgeber alles von einem Ort aus erledigen kann.
 
-## Live, nicht aufgezeichnet
+## In Echtzeit
 
 Alles im Raum geschieht in Echtzeit. Zwischen dem Moment, in dem der Gastgeber spricht, und dem Moment, in dem das Publikum es hört, liegt eine Verzögerung von etwa einem Augenblick. Deshalb treffen Fragen im Chat manchmal erst ein, wenn der Gastgeber schon weitergemacht hat. Es lohnt sich, nach einer Frage an das Publikum eine kurze Pause zu lassen.`,
   },
@@ -136,7 +136,7 @@ Deine E-Mail-Adresse wird verwendet, um dir die Bestätigung, die Erinnerungen u
 
 ## Live-Video und -Audio
 
-Video und Audio werden über verschlüsselte Verbindungen übertragen, wie bei allen WebRTC-Verbindungen. Auf dem Weg zu allen im Raum laufen sie über die Server des Videodienstes, sie sind also nicht Ende-zu-Ende-verschlüsselt. Universal Webinar zeichnet die Sitzung nicht auf; ein Gastgeber kann sie mit anderen Werkzeugen aufzeichnen und sollte dir das mitteilen, wenn er es tut.
+Video und Audio werden über verschlüsselte Verbindungen übertragen, wie bei allen WebRTC-Verbindungen. Auf dem Weg zu allen im Raum laufen sie über die Server des Videodienstes, sie sind also nicht Ende-zu-Ende-verschlüsselt. Der Gastgeber kann die Sitzung aufzeichnen. Währenddessen siehst du das Abzeichen „Aufnahme“. Ein Gastgeber kann sie auch mit anderen Werkzeugen aufzeichnen und sollte dir das mitteilen, wenn er es tut.
 
 ## Wie lange es aufbewahrt wird
 

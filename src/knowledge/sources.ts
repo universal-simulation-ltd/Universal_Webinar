@@ -12,8 +12,8 @@ import type { Source } from './types'
 // host's export is RFC 4180 CSV that neutralises leading = + - @ in
 // lib/csv.ts; the room PIN is checked server-side with a guess limit
 // (migration 0102); the manage link is a secret token that works as a
-// capability URL). The app does not record sessions, so nothing on recording
-// or media storage is cited.
+// capability URL). The host can record (docs/README.md, Recording); nothing on
+// recording or media storage is cited.
 //
 // ⚠️ `pdf` (our hosted copy at opensource.unisim.co.uk/kb/papers/) ONLY where
 // the licence allows redistribution: US Government works, IETF RFCs, and EU

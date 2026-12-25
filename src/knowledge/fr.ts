@@ -22,7 +22,7 @@ Ce format rend les webinaires adaptés aux grands groupes, car une salle de cinq
 
 Un webinaire ne se limite pas à l'heure pendant laquelle il se déroule. En général, les gens s'inscrivent à l'avance, reçoivent une confirmation et des rappels, se connectent le jour venu, puis ont à nouveau des nouvelles de l'hôte, souvent avec un lien vers un enregistrement. Universal Webinar prend en charge chacune de ces étapes, afin qu'un hôte puisse tout gérer depuis un seul endroit.
 
-## En direct, pas enregistré
+## En temps réel
 
 Tout ce qui se passe dans la salle a lieu en temps réel. Il y a un léger décalage, de l'ordre d'un instant, entre le moment où l'hôte parle et celui où le public l'entend. C'est pourquoi les questions posées dans le chat arrivent parfois juste après que l'hôte est passé à autre chose. Il est utile de marquer une courte pause après avoir posé une question au public.`,
   },
@@ -136,7 +136,7 @@ Votre adresse e-mail sert à envoyer la confirmation, les rappels et le message 
 
 ## Vidéo et audio en direct
 
-La vidéo et l'audio circulent sur des connexions chiffrées, comme toutes les connexions WebRTC. Ils passent par les serveurs du service vidéo avant d'atteindre les personnes présentes dans la salle ; ils ne sont donc pas chiffrés de bout en bout. Universal Webinar n'enregistre pas la session ; un hôte peut l'enregistrer avec d'autres outils, et doit vous en informer s'il le fait.
+La vidéo et l'audio circulent sur des connexions chiffrées, comme toutes les connexions WebRTC. Ils passent par les serveurs du service vidéo avant d'atteindre les personnes présentes dans la salle ; ils ne sont donc pas chiffrés de bout en bout. L'hôte peut enregistrer la session. Un badge « Enregistrement » s'affiche pendant ce temps. Un hôte peut aussi l'enregistrer avec d'autres outils, et doit vous en informer s'il le fait.
 
 ## Durée de conservation
 

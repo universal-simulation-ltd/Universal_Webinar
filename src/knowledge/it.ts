@@ -22,7 +22,7 @@ Questa struttura rende i webinar adatti ai gruppi numerosi, perché una sala di 
 
 Un webinar è più dell'ora in cui si svolge. Di solito le persone si registrano in anticipo, ricevono una conferma e dei promemoria, si collegano il giorno stabilito e in seguito ricevono di nuovo notizie dall'organizzatore, spesso con un link a una registrazione. Universal Webinar gestisce ciascuno di questi passaggi, così l'organizzatore può fare tutto da un unico posto.
 
-## Dal vivo, non registrato
+## In tempo reale
 
 Tutto ciò che accade nella sala avviene in tempo reale. C'è un ritardo di un istante tra il momento in cui l'organizzatore parla e quello in cui il pubblico lo sente, ed è per questo che le domande in chat a volte arrivano subito dopo che l'organizzatore è passato ad altro. Conviene lasciare una breve pausa dopo aver chiesto qualcosa al pubblico.`,
   },
@@ -136,7 +136,7 @@ Il tuo indirizzo email viene usato per inviarti la conferma, i promemoria e il m
 
 ## Video e audio dal vivo
 
-Video e audio viaggiano su connessioni cifrate, come tutte le connessioni WebRTC. Passano dai server del servizio video per arrivare a tutti nella sala, quindi non sono cifrati end-to-end. Universal Webinar non registra la sessione; un organizzatore può registrarla con altri strumenti, e dovrebbe dirtelo se lo fa.
+Video e audio viaggiano su connessioni cifrate, come tutte le connessioni WebRTC. Passano dai server del servizio video per arrivare a tutti nella sala, quindi non sono cifrati end-to-end. L'organizzatore può registrare la sessione. Finché lo fa vedrai un badge «Registrazione». Un organizzatore può anche registrarla con altri strumenti, e dovrebbe dirtelo se lo fa.
 
 ## Per quanto tempo viene conservato
 

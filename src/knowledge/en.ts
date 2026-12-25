@@ -22,7 +22,7 @@ That shape makes webinars suited to larger groups, because a room of fifty or fi
 
 A webinar is more than the hour it runs for. Usually people register in advance, receive a confirmation and reminders, join on the day, and afterwards hear from the host again, often with a link to a recording. Universal Webinar handles each of those steps, so a host can run the whole thing from one place.
 
-## Live, not recorded
+## In real time
 
 Everything in the room happens in real time. There is a delay of a moment or so between the host speaking and the audience hearing it, which is why questions in chat sometimes arrive just after the host has moved on. It is worth leaving a short pause after asking the audience something.`,
   },
@@ -136,7 +136,7 @@ Your email address is used to send the confirmation, reminders and follow-up for
 
 ## Live video and audio
 
-Video and audio travel over encrypted connections, as all WebRTC connections do. They pass through the video service's servers on their way to everyone in the room, so they are not end-to-end encrypted. Universal Webinar does not record the session; a host may record it with other tools, and should tell you if they do.
+Video and audio travel over encrypted connections, as all WebRTC connections do. They pass through the video service's servers on their way to everyone in the room, so they are not end-to-end encrypted. The host can record the session. You’ll see a Recording badge while they do. A host may also record it with other tools, and should tell you if they do.
 
 ## How long it is kept
 

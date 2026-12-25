@@ -22,7 +22,7 @@ Bu yapı, webinarları daha büyük gruplar için uygun hale getirir, çünkü e
 
 Bir webinar, sürdüğü bir saatten ibaret değildir. Genellikle insanlar önceden kaydolur, bir onay ve hatırlatmalar alır, günü geldiğinde katılır ve sonrasında sunucudan, çoğu zaman bir kayıt bağlantısıyla birlikte, yeniden haber alır. Universal Webinar bu adımların her birini üstlenir; böylece sunucu her şeyi tek bir yerden yönetebilir.
 
-## Kayıt değil, canlı
+## Gerçek zamanlı
 
 Odada olan her şey gerçek zamanlı gerçekleşir. Sunucunun konuşması ile kitlenin bunu duyması arasında bir an kadar gecikme olur; bu yüzden sohbetteki sorular bazen sunucu başka konuya geçtikten hemen sonra gelir. Kitleye bir şey sorduktan sonra kısa bir ara vermeniz faydalı olur.`,
   },
@@ -136,7 +136,7 @@ E-posta adresiniz, sunucu bunları kapatmadıkça kaydolduğunuz webinarın onay
 
 ## Canlı video ve ses
 
-Video ve ses, tüm WebRTC bağlantılarında olduğu gibi şifreli bağlantılar üzerinden iletilir. Odadaki herkese ulaşırken video hizmetinin sunucularından geçer; bu nedenle uçtan uca şifreli değildir. Universal Webinar oturumu kaydetmez; bir sunucu oturumu başka araçlarla kaydedebilir ve bunu yapıyorsa size bildirmelidir.
+Video ve ses, tüm WebRTC bağlantılarında olduğu gibi şifreli bağlantılar üzerinden iletilir. Odadaki herkese ulaşırken video hizmetinin sunucularından geçer; bu nedenle uçtan uca şifreli değildir. Sunucu oturumu kaydedebilir. Kayıt sürerken “Kaydediliyor” rozetini görürsünüz. Bir sunucu oturumu başka araçlarla da kaydedebilir ve bunu yapıyorsa size bildirmelidir.
 
 ## Ne kadar süre saklanır
 

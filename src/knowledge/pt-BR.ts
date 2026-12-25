@@ -22,7 +22,7 @@ Esse formato torna os webinars adequados para grupos maiores, porque uma sala co
 
 Um webinar é mais do que a hora em que acontece. Normalmente as pessoas se inscrevem com antecedência, recebem uma confirmação e lembretes, entram no dia e, depois, recebem notícias do anfitrião de novo, muitas vezes com um link para uma gravação. O Universal Webinar cuida de cada uma dessas etapas, para que o anfitrião possa conduzir tudo em um só lugar.
 
-## Ao vivo, não gravado
+## Em tempo real
 
 Tudo na sala acontece em tempo real. Há um atraso de mais ou menos um instante entre o anfitrião falar e o público ouvir, e é por isso que as perguntas no chat às vezes chegam logo depois que o anfitrião já passou para outro assunto. Vale a pena fazer uma breve pausa depois de perguntar algo ao público.`,
   },
@@ -136,7 +136,7 @@ Seu endereço de e-mail é usado para enviar a confirmação, os lembretes e o a
 
 ## Vídeo e áudio ao vivo
 
-O vídeo e o áudio trafegam por conexões criptografadas, como acontece com todas as conexões WebRTC. Eles passam pelos servidores do serviço de vídeo a caminho de todos na sala, portanto não têm criptografia de ponta a ponta. O Universal Webinar não grava a sessão; um anfitrião pode gravá-la com outras ferramentas e deve avisar você se fizer isso.
+O vídeo e o áudio trafegam por conexões criptografadas, como acontece com todas as conexões WebRTC. Eles passam pelos servidores do serviço de vídeo a caminho de todos na sala, portanto não têm criptografia de ponta a ponta. O anfitrião pode gravar a sessão. Enquanto isso, você verá o selo “Gravando”. Um anfitrião também pode gravá-la com outras ferramentas e deve avisar você se fizer isso.
 
 ## Por quanto tempo é guardado
 
