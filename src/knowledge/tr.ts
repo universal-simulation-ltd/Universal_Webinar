@@ -78,10 +78,10 @@ Her e-posta aynı kişisel katılım bağlantısını içerir. Sunucular onayı,
 
 Sunucular girişi farklı şekillerde ayarlayabilir:
 
-- **Onay** — kaydınız sunucu onaylayana kadar bekler. Katılım bağlantınızı içeren onay e-postası ancak onaylandıktan sonra gönderilir.
-- **Kontenjan sınırı** — webinar dolduğunda yeni kayıtlar bekleme listesine alınır ve bir yer boşaldığında kişiler otomatik olarak sıra atlar.
-- **Açık katılım bağlantısı** — sunucu, insanların önceden kaydolmadan etkinlik günü katılmasına izin verebilir ve bu kapıyı istediği zaman kapatabilir. Daha önce kaydolmuş ve onaylanmış kişiler yine de girebilir.
-- **PIN** — sunucu odaya bir PIN koyabilir. Kaydolanlar dahil herkesin girmek için bu PIN'e ihtiyacı vardır.
+- **Onay**: kaydınız sunucu onaylayana kadar bekler. Katılım bağlantınızı içeren onay e-postası ancak onaylandıktan sonra gönderilir.
+- **Kontenjan sınırı**: webinar dolduğunda yeni kayıtlar bekleme listesine alınır ve bir yer boşaldığında kişiler otomatik olarak sıra atlar.
+- **Açık katılım bağlantısı**: sunucu, insanların önceden kaydolmadan etkinlik günü katılmasına izin verebilir ve bu kapıyı istediği zaman kapatabilir. Daha önce kaydolmuş ve onaylanmış kişiler yine de girebilir.
+- **PIN**: sunucu odaya bir PIN koyabilir. Kaydolanlar dahil herkesin girmek için bu PIN'e ihtiyacı vardır.
 
 Bu kurallar yalnızca gördüğünüz sayfa tarafından değil, hizmet tarafından denetlenir.
 
@@ -102,18 +102,18 @@ Bir webinar oluşturduğunuzda bir **yönetim bağlantısı** alırsınız. Bu b
 
 ## Odada
 
-- **Sahneniz** — kameranız ve mikrofonunuz odadaki herkese iletilir.
-- **Belge paylaşma** — katılımcıların okuması için sahneye bir PDF ya da görsel koyabilirsiniz. Herkes belgeyi kendisi kaydırır; sayfalar sizinkiyle eşzamanlı tutulmaz.
-- **Sorular** — katılımcılar el kaldırır. Birini yayına alabilir, yeniden yayından çıkarabilir, bir isteği reddedebilir ya da bir kişinin izlemeye ve sohbete yazmaya devam etmesine izin verirken yeniden söz istemesini engelleyebilirsiniz.
-- **Kayıtlar** — kimlerin kaydolduğunu görebilir, onay şartı koyduysanız kişileri onaylayabilir veya reddedebilir ve bekleme listesini yönetebilirsiniz.
+- **Sahneniz**: kameranız ve mikrofonunuz odadaki herkese iletilir.
+- **Belge paylaşma**: katılımcıların okuması için sahneye bir PDF ya da görsel koyabilirsiniz. Herkes belgeyi kendisi kaydırır; sayfalar sizinkiyle eşzamanlı tutulmaz.
+- **Sorular**: katılımcılar el kaldırır. Birini yayına alabilir, yeniden yayından çıkarabilir, bir isteği reddedebilir ya da bir kişinin izlemeye ve sohbete yazmaya devam etmesine izin verirken yeniden söz istemesini engelleyebilirsiniz.
+- **Kayıtlar**: kimlerin kaydolduğunu görebilir, onay şartı koyduysanız kişileri onaylayabilir veya reddedebilir ve bekleme listesini yönetebilirsiniz.
 
 ## Kapanış
 
 Oturum sona erdiğinde kapanış sayfası geriye kalan işleri bir araya getirir.
 
 1. **Kayıt**: kendi tarayıcınızda kaydetmek için sahnede **Bu webinarı kaydet** düğmesine basın. Bu kaydı tekrar izleme olarak yükleyin ya da başka bir yolla yaptığınız kaydın bağlantısını yapıştırın; bağlantı, kaydolan herkese giden takip e-postasına eklenir.
-2. **Listeniz** — adları, e-posta adreslerini, yanıtları, kimlerin katıldığını ve kaydolmadan katılanları içeren bir elektronik tablo dosyası indirin.
-3. **Saklama veya kapatma** — webinarı ve içindeki herkesi istediğiniz kadar saklamak için **Buluta kaydet** seçeneğini seçin. Ya da bir sonraki webinarınıza yer açmak için **Webinarı kapat** seçeneğini seçin. Ücretsiz planda kapatılan bir webinar ve kayıtları 30 gün sonra silinir; bu nedenle önce listenizi indirin.`,
+2. **Listeniz**: adları, e-posta adreslerini, yanıtları, kimlerin katıldığını ve kaydolmadan katılanları içeren bir elektronik tablo dosyası indirin.
+3. **Saklama veya kapatma**: webinarı ve içindeki herkesi istediğiniz kadar saklamak için **Buluta kaydet** seçeneğini seçin. Ya da bir sonraki webinarınıza yer açmak için **Webinarı kapat** seçeneğini seçin. Ücretsiz planda kapatılan bir webinar ve kayıtları 30 gün sonra silinir; bu nedenle önce listenizi indirin.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Yönetim bağlantınıza sahip olan herkes webinarınızı yönetebilir: ayarlar
 
 ## Neler herkese açık, neler değil
 
-- **Herkese açık** — webinarın başlık, açıklama, program, şirket adı ve logo gibi ayrıntıları, insanların katılıp katılmayacaklarına karar verebilmeleri için herkese açıktır.
-- **Bağlantıya sahip herkese açık** — sahnede paylaştığınız belgeler ve logonuz uzun, rastgele web adreslerinde saklanır. Bu adreslerden birine sahip olan herkes dosyayı açabilir; odadaki herkesin dosyayı görebilmesini sağlayan da budur. Paylaşılan bir belgeyi kaldırmak onu siler.
-- **Gizli** — kayıtlı kişilerin e-posta adresleri ve yanıtları ile oda PIN'i hiçbir zaman herkese açık sayfalarda gösterilmez. Bunlar yalnızca yönetim bağlantınızı sunan kişiye döndürülür.
+- **Herkese açık**: webinarın başlık, açıklama, program, şirket adı ve logo gibi ayrıntıları, insanların katılıp katılmayacaklarına karar verebilmeleri için herkese açıktır.
+- **Bağlantıya sahip herkese açık**: sahnede paylaştığınız belgeler ve logonuz uzun, rastgele web adreslerinde saklanır. Bu adreslerden birine sahip olan herkes dosyayı açabilir; odadaki herkesin dosyayı görebilmesini sağlayan da budur. Paylaşılan bir belgeyi kaldırmak onu siler.
+- **Gizli**: kayıtlı kişilerin e-posta adresleri ve yanıtları ile oda PIN'i hiçbir zaman herkese açık sayfalarda gösterilmez. Bunlar yalnızca yönetim bağlantınızı sunan kişiye döndürülür.
 
 E-posta adresiniz ve eklediğiniz kayıt bağlantısı herkese açık sayfalarda gösterilmez. Kaydolan kişiler ikisini de görebilir: webinarınızın e-postalarına verilen yanıtlar sizin adresinize gelir, kayıt bağlantısı da takip e-postasında yer alır.
 

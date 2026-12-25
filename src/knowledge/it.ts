@@ -78,10 +78,10 @@ Ogni email contiene lo stesso link di accesso personale. Gli organizzatori posso
 
 Gli organizzatori possono regolare l'accesso in modi diversi:
 
-- **Approvazione** — la tua registrazione resta in attesa finché l'organizzatore non la approva. L'email di conferma con il tuo link di accesso viene inviata solo dopo l'approvazione.
-- **Limite di posti** — quando il webinar è al completo, le nuove registrazioni finiscono in una lista d'attesa, e le persone avanzano automaticamente quando si libera un posto.
-- **Link di accesso aperto** — l'organizzatore può permettere di partecipare il giorno stesso senza registrarsi prima, e può chiudere questo accesso in qualsiasi momento. Chi si era già registrato ed è stato approvato può comunque entrare.
-- **PIN** — l'organizzatore può proteggere la sala con un PIN. Serve a tutti per entrare, anche a chi si è registrato.
+- **Approvazione**: la tua registrazione resta in attesa finché l'organizzatore non la approva. L'email di conferma con il tuo link di accesso viene inviata solo dopo l'approvazione.
+- **Limite di posti**: quando il webinar è al completo, le nuove registrazioni finiscono in una lista d'attesa, e le persone avanzano automaticamente quando si libera un posto.
+- **Link di accesso aperto**: l'organizzatore può permettere di partecipare il giorno stesso senza registrarsi prima, e può chiudere questo accesso in qualsiasi momento. Chi si era già registrato ed è stato approvato può comunque entrare.
+- **PIN**: l'organizzatore può proteggere la sala con un PIN. Serve a tutti per entrare, anche a chi si è registrato.
 
 Queste regole vengono verificate dal servizio, non solo dalla pagina che vedi.
 
@@ -102,18 +102,18 @@ Quando crei un webinar ricevi un **link di gestione**. È la chiave del tuo webi
 
 ## Nella sala
 
-- **Il tuo palco** — la tua videocamera e il tuo microfono vengono trasmessi a tutti nella sala.
-- **Condividere un documento** — puoi mettere sul palco un PDF o un'immagine da far leggere ai partecipanti. Ognuno lo scorre per conto proprio; le pagine non sono sincronizzate con le tue.
-- **Domande** — i partecipanti alzano la mano. Puoi mandare qualcuno in onda, toglierlo di nuovo, rifiutare una richiesta, oppure impedire a una persona di chiedere ancora la parola lasciandole comunque guardare e scrivere in chat.
-- **Registrazioni** — puoi vedere chi si è registrato, approvare o rifiutare le persone se richiedi l'approvazione, e gestire una lista d'attesa.
+- **Il tuo palco**: la tua videocamera e il tuo microfono vengono trasmessi a tutti nella sala.
+- **Condividere un documento**: puoi mettere sul palco un PDF o un'immagine da far leggere ai partecipanti. Ognuno lo scorre per conto proprio; le pagine non sono sincronizzate con le tue.
+- **Domande**: i partecipanti alzano la mano. Puoi mandare qualcuno in onda, toglierlo di nuovo, rifiutare una richiesta, oppure impedire a una persona di chiedere ancora la parola lasciandole comunque guardare e scrivere in chat.
+- **Registrazioni**: puoi vedere chi si è registrato, approvare o rifiutare le persone se richiedi l'approvazione, e gestire una lista d'attesa.
 
 ## Chiusura
 
 Al termine della sessione, la pagina di chiusura riunisce quello che resta da fare.
 
 1. **Registrazione video**: premi **Registra questo webinar** sul palco per registrare nel tuo browser. Carica la registrazione come replica, oppure incolla il link di una fatta in un altro modo: verrà inviato nell'email successiva all'evento a tutti gli iscritti.
-2. **La tua lista** — scarica un file di foglio di calcolo con nomi, indirizzi email, risposte, chi si è presentato e chi è entrato senza registrarsi.
-3. **Conservare o chiudere** — scegli **Salva nel cloud** per conservare il webinar e tutte le persone che ne fanno parte per tutto il tempo che vuoi. Oppure scegli **Chiudi webinar** per fare spazio al tuo prossimo webinar. Con il piano gratuito, un webinar chiuso e le sue registrazioni vengono eliminati 30 giorni dopo, quindi scarica prima la tua lista.`,
+2. **La tua lista**: scarica un file di foglio di calcolo con nomi, indirizzi email, risposte, chi si è presentato e chi è entrato senza registrarsi.
+3. **Conservare o chiudere**: scegli **Salva nel cloud** per conservare il webinar e tutte le persone che ne fanno parte per tutto il tempo che vuoi. Oppure scegli **Chiudi webinar** per fare spazio al tuo prossimo webinar. Con il piano gratuito, un webinar chiuso e le sue registrazioni vengono eliminati 30 giorni dopo, quindi scarica prima la tua lista.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Chiunque abbia il tuo link di gestione può guidare il tuo webinar: cambiarne le
 
 ## Cosa è pubblico e cosa no
 
-- **Pubblico** — i dettagli del webinar, come titolo, descrizione, orario, nome dell'azienda e logo, sono pubblici così le persone possono decidere se partecipare.
-- **Pubblico per chiunque abbia il link** — un documento che condividi sul palco e il tuo logo sono salvati a indirizzi web lunghi e casuali. Chiunque abbia uno di questi indirizzi può aprire il file, ed è questo che permette a tutti nella sala di vederlo. Rimuovere un documento condiviso lo elimina.
-- **Privato** — gli indirizzi email e le risposte degli iscritti, così come il PIN della sala, non vengono mai mostrati nelle pagine pubbliche. Vengono restituiti solo a chi presenta il tuo link di gestione.
+- **Pubblico**: i dettagli del webinar, come titolo, descrizione, orario, nome dell'azienda e logo, sono pubblici così le persone possono decidere se partecipare.
+- **Pubblico per chiunque abbia il link**: un documento che condividi sul palco e il tuo logo sono salvati a indirizzi web lunghi e casuali. Chiunque abbia uno di questi indirizzi può aprire il file, ed è questo che permette a tutti nella sala di vederlo. Rimuovere un documento condiviso lo elimina.
+- **Privato**: gli indirizzi email e le risposte degli iscritti, così come il PIN della sala, non vengono mai mostrati nelle pagine pubbliche. Vengono restituiti solo a chi presenta il tuo link di gestione.
 
 Il tuo indirizzo email e l'eventuale link alla registrazione che aggiungi non vengono mostrati nelle pagine pubbliche. Chi si iscrive può vedere entrambi: le risposte alle email del tuo webinar arrivano al tuo indirizzo, e il link alla registrazione è nel messaggio successivo.
 

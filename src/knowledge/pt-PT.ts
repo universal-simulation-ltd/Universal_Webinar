@@ -78,10 +78,10 @@ Cada e-mail inclui a mesma ligação de entrada pessoal. Os anfitriões podem at
 
 Os anfitriões podem configurar a entrada de diferentes formas:
 
-- **Aprovação** — a sua inscrição fica em espera até o anfitrião a aprovar. O e-mail de confirmação com a sua ligação de entrada só é enviado depois de ser aprovado.
-- **Limite de lugares** — quando o webinar fica lotado, as novas inscrições passam para uma lista de espera, e as pessoas sobem automaticamente quando fica um lugar livre.
-- **Ligação de entrada aberta** — o anfitrião pode permitir que as pessoas entrem no dia sem se inscreverem primeiro, e pode fechar essa porta a qualquer momento. Quem já se inscreveu e foi aprovado continua a poder entrar.
-- **PIN** — o anfitrião pode colocar um PIN na sala. Todos precisam dele para entrar, incluindo quem se inscreveu.
+- **Aprovação**: a sua inscrição fica em espera até o anfitrião a aprovar. O e-mail de confirmação com a sua ligação de entrada só é enviado depois de ser aprovado.
+- **Limite de lugares**: quando o webinar fica lotado, as novas inscrições passam para uma lista de espera, e as pessoas sobem automaticamente quando fica um lugar livre.
+- **Ligação de entrada aberta**: o anfitrião pode permitir que as pessoas entrem no dia sem se inscreverem primeiro, e pode fechar essa porta a qualquer momento. Quem já se inscreveu e foi aprovado continua a poder entrar.
+- **PIN**: o anfitrião pode colocar um PIN na sala. Todos precisam dele para entrar, incluindo quem se inscreveu.
 
 Estas regras são verificadas pelo serviço, e não apenas pela página que vê.
 
@@ -102,18 +102,18 @@ Ao criar um webinar, recebe uma **ligação de gestão**. É a chave do seu webi
 
 ## Na sala
 
-- **O seu palco** — a sua câmara e o seu microfone são transmitidos a todos na sala.
-- **Partilhar um documento** — pode colocar um PDF ou uma imagem no palco para os participantes lerem. Cada pessoa percorre o documento por si; as páginas não acompanham as suas.
-- **Perguntas** — os participantes levantam a mão. Pode colocar alguém em antena, voltar a retirá-lo, recusar um pedido ou impedir que uma pessoa volte a pedir, deixando-a continuar a assistir e a escrever no chat.
-- **Inscrições** — pode ver quem se inscreveu, aprovar ou recusar pessoas se exigir aprovação, e gerir uma lista de espera.
+- **O seu palco**: a sua câmara e o seu microfone são transmitidos a todos na sala.
+- **Partilhar um documento**: pode colocar um PDF ou uma imagem no palco para os participantes lerem. Cada pessoa percorre o documento por si; as páginas não acompanham as suas.
+- **Perguntas**: os participantes levantam a mão. Pode colocar alguém em antena, voltar a retirá-lo, recusar um pedido ou impedir que uma pessoa volte a pedir, deixando-a continuar a assistir e a escrever no chat.
+- **Inscrições**: pode ver quem se inscreveu, aprovar ou recusar pessoas se exigir aprovação, e gerir uma lista de espera.
 
 ## Conclusão
 
 Quando a sessão termina, a página de conclusão reúne o que falta fazer.
 
 1. **Gravação**: clique em **Gravar este webinar** no palco para gravar no seu próprio navegador. Carregue essa gravação como repetição, ou cole a ligação de uma feita de outra forma, e será enviada no e-mail de acompanhamento a todos os inscritos.
-2. **A sua lista** — transfira um ficheiro de folha de cálculo com nomes, endereços de e-mail, respostas, quem compareceu e quem entrou sem se inscrever.
-3. **Manter ou fechar** — escolha **Guardar na nuvem** para manter o webinar e todos os inscritos durante o tempo que quiser. Ou escolha **Fechar webinar** para libertar espaço para o seu próximo webinar. No plano gratuito, um webinar fechado e as respetivas inscrições são eliminados 30 dias depois, por isso transfira primeiro a sua lista.`,
+2. **A sua lista**: transfira um ficheiro de folha de cálculo com nomes, endereços de e-mail, respostas, quem compareceu e quem entrou sem se inscrever.
+3. **Manter ou fechar**: escolha **Guardar na nuvem** para manter o webinar e todos os inscritos durante o tempo que quiser. Ou escolha **Fechar webinar** para libertar espaço para o seu próximo webinar. No plano gratuito, um webinar fechado e as respetivas inscrições são eliminados 30 dias depois, por isso transfira primeiro a sua lista.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Qualquer pessoa que tenha a sua ligação de gestão pode gerir o seu webinar: a
 
 ## O que é público, e o que não é
 
-- **Público** — os detalhes do webinar, como o título, a descrição, o horário, o nome da empresa e o logótipo, são públicos para que as pessoas possam decidir se participam.
-- **Público para quem tiver a ligação** — um documento que partilhe no palco e o seu logótipo são guardados em endereços web longos e aleatórios. Qualquer pessoa que tenha um desses endereços pode abrir o ficheiro, e é isso que permite a todos na sala vê-lo. Remover um documento partilhado elimina-o.
-- **Privado** — os endereços de e-mail e as respostas dos inscritos, bem como o PIN da sala, nunca são mostrados em páginas públicas. Só são devolvidos a quem apresentar a sua ligação de gestão.
+- **Público**: os detalhes do webinar, como o título, a descrição, o horário, o nome da empresa e o logótipo, são públicos para que as pessoas possam decidir se participam.
+- **Público para quem tiver a ligação**: um documento que partilhe no palco e o seu logótipo são guardados em endereços web longos e aleatórios. Qualquer pessoa que tenha um desses endereços pode abrir o ficheiro, e é isso que permite a todos na sala vê-lo. Remover um documento partilhado elimina-o.
+- **Privado**: os endereços de e-mail e as respostas dos inscritos, bem como o PIN da sala, nunca são mostrados em páginas públicas. Só são devolvidos a quem apresentar a sua ligação de gestão.
 
 O seu endereço de e-mail e qualquer ligação de gravação que acrescente não são mostrados em páginas públicas. Quem se inscreve pode ver ambos: as respostas aos e-mails do seu webinar vão para o seu endereço, e a ligação de gravação está no e-mail de acompanhamento.
 

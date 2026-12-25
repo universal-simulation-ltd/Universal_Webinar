@@ -78,10 +78,10 @@ Cada correo incluye el mismo enlace de acceso personal. Los anfitriones pueden a
 
 Los anfitriones pueden configurar el acceso de distintas maneras:
 
-- **Aprobación** — tu inscripción queda en espera hasta que el anfitrión la apruebe. El correo de confirmación con tu enlace de acceso solo se envía una vez que has sido aprobado.
-- **Límite de plazas** — cuando el webinar está completo, las nuevas inscripciones pasan a una lista de espera, y las personas avanzan automáticamente cuando se libera una plaza.
-- **Enlace de acceso abierto** — el anfitrión puede permitir que la gente se una el mismo día sin inscribirse antes, y puede cerrar esa puerta en cualquier momento. Las personas que ya se inscribieron y fueron aprobadas pueden seguir entrando.
-- **PIN** — el anfitrión puede proteger la sala con un PIN. Todo el mundo lo necesita para entrar, incluidas las personas inscritas.
+- **Aprobación**: tu inscripción queda en espera hasta que el anfitrión la apruebe. El correo de confirmación con tu enlace de acceso solo se envía una vez que has sido aprobado.
+- **Límite de plazas**: cuando el webinar está completo, las nuevas inscripciones pasan a una lista de espera, y las personas avanzan automáticamente cuando se libera una plaza.
+- **Enlace de acceso abierto**: el anfitrión puede permitir que la gente se una el mismo día sin inscribirse antes, y puede cerrar esa puerta en cualquier momento. Las personas que ya se inscribieron y fueron aprobadas pueden seguir entrando.
+- **PIN**: el anfitrión puede proteger la sala con un PIN. Todo el mundo lo necesita para entrar, incluidas las personas inscritas.
 
 Estas reglas las comprueba el servicio, no solo la página que tú ves.
 
@@ -102,18 +102,18 @@ Al crear un webinar obtienes un **enlace de gestión**. Es la llave de tu webina
 
 ## En la sala
 
-- **Tu escenario** — tu cámara y tu micrófono se emiten a todas las personas de la sala.
-- **Compartir un documento** — puedes mostrar un PDF o una imagen en el escenario para que los asistentes lo lean. Cada persona se desplaza por él por su cuenta; las páginas no se sincronizan con las tuyas.
-- **Preguntas** — los asistentes levantan la mano. Puedes sacar a alguien en antena, volver a retirarlo, rechazar una petición o impedir que una persona vuelva a pedir la palabra sin dejar de permitirle mirar y escribir en el chat.
-- **Inscripciones** — puedes ver quién se ha inscrito, aprobar o rechazar a personas si exiges aprobación, y gestionar una lista de espera.
+- **Tu escenario**: tu cámara y tu micrófono se emiten a todas las personas de la sala.
+- **Compartir un documento**: puedes mostrar un PDF o una imagen en el escenario para que los asistentes lo lean. Cada persona se desplaza por él por su cuenta; las páginas no se sincronizan con las tuyas.
+- **Preguntas**: los asistentes levantan la mano. Puedes sacar a alguien en antena, volver a retirarlo, rechazar una petición o impedir que una persona vuelva a pedir la palabra sin dejar de permitirle mirar y escribir en el chat.
+- **Inscripciones**: puedes ver quién se ha inscrito, aprobar o rechazar a personas si exiges aprobación, y gestionar una lista de espera.
 
 ## Cierre
 
 Cuando termina la sesión, la página de cierre reúne lo que queda por hacer.
 
 1. **Grabación**: pulsa **Grabar este webinar** en el escenario para grabar en tu propio navegador. Sube esa grabación como repetición, o pega el enlace de una hecha de otra forma, y se enviará en el correo de seguimiento a todas las personas inscritas.
-2. **Tu lista** — descarga un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
-3. **Guardar o cerrar** — elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista.`,
+2. **Tu lista**: descarga un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
+3. **Guardar o cerrar**: elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Cualquiera que tenga tu enlace de gestión puede dirigir tu webinar: cambiar su 
 
 ## Qué es público y qué no
 
-- **Público** — los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste.
-- **Público para cualquiera que tenga el enlace** — un documento que compartas en el escenario y tu logotipo se guardan en direcciones web largas y aleatorias. Cualquiera que tenga una de esas direcciones puede abrir el archivo, que es lo que permite que toda la sala lo vea. Retirar un documento compartido lo elimina.
-- **Privado** — las direcciones de correo y las respuestas de los inscritos, así como el PIN de la sala, nunca se muestran en páginas públicas. Solo se devuelven a quien presente tu enlace de gestión.
+- **Público**: los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste.
+- **Público para cualquiera que tenga el enlace**: un documento que compartas en el escenario y tu logotipo se guardan en direcciones web largas y aleatorias. Cualquiera que tenga una de esas direcciones puede abrir el archivo, que es lo que permite que toda la sala lo vea. Retirar un documento compartido lo elimina.
+- **Privado**: las direcciones de correo y las respuestas de los inscritos, así como el PIN de la sala, nunca se muestran en páginas públicas. Solo se devuelven a quien presente tu enlace de gestión.
 
 Tu dirección de correo y cualquier enlace de grabación que añadas no se muestran en páginas públicas. Quienes se inscriben pueden ver ambos: las respuestas a los correos de tu webinar llegan a tu dirección, y el enlace de grabación va en el correo de seguimiento.
 

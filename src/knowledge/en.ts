@@ -78,10 +78,10 @@ Each email carries the same personal join link. Hosts can switch the confirmatio
 
 Hosts can set up the door in different ways:
 
-- **Approval** — your registration waits until the host approves it. The confirmation email with your join link is only sent once you are approved.
-- **Seat limit** — once the webinar is full, new registrations join a waitlist, and people move up automatically when a seat frees.
-- **Open join link** — the host can let people join on the day without registering first, and can close that door at any time. People who already registered and were approved can still get in.
-- **PIN** — the host can put a PIN on the room. Everyone needs it to enter, including people who registered.
+- **Approval**: your registration waits until the host approves it. The confirmation email with your join link is only sent once you are approved.
+- **Seat limit**: once the webinar is full, new registrations join a waitlist, and people move up automatically when a seat frees.
+- **Open join link**: the host can let people join on the day without registering first, and can close that door at any time. People who already registered and were approved can still get in.
+- **PIN**: the host can put a PIN on the room. Everyone needs it to enter, including people who registered.
 
 These rules are checked by the service, not just by the page you see.
 
@@ -102,18 +102,18 @@ When you create a webinar you get a **manage link**. It is the key to your webin
 
 ## In the room
 
-- **Your stage** — your camera and microphone go out to everyone in the room.
-- **Share a document** — you can put a PDF or image on the stage for attendees to read. Each person scrolls it themselves; pages are not kept in step with yours.
-- **Questions** — attendees raise their hands. You can put someone on air, take them off again, turn a request down, or stop a person from asking again while still letting them watch and chat.
-- **Registrations** — you can see who has registered, approve or decline people if you require approval, and manage a waitlist.
+- **Your stage**: your camera and microphone go out to everyone in the room.
+- **Share a document**: you can put a PDF or image on the stage for attendees to read. Each person scrolls it themselves; pages are not kept in step with yours.
+- **Questions**: attendees raise their hands. You can put someone on air, take them off again, turn a request down, or stop a person from asking again while still letting them watch and chat.
+- **Registrations**: you can see who has registered, approve or decline people if you require approval, and manage a waitlist.
 
 ## Wrapping up
 
 When the session ends, the wrap-up page brings together what is left to do.
 
 1. **Recording**: press **Record this webinar** on the stage to record in your own browser. Upload that recording as the replay, or paste a link to one you made another way, and it goes out in the follow-up email to everyone who registered.
-2. **Your list** — download a spreadsheet file of names, email addresses, answers, who turned up and anyone who joined without registering.
-3. **Keep or close** — choose **Save to cloud** to keep the webinar and everyone in it for as long as you like. Or choose **Close webinar** to make room for your next one. On the free plan, a closed webinar and its registrations are deleted 30 days later, so download your list first.`,
+2. **Your list**: download a spreadsheet file of names, email addresses, answers, who turned up and anyone who joined without registering.
+3. **Keep or close**: choose **Save to cloud** to keep the webinar and everyone in it for as long as you like. Or choose **Close webinar** to make room for your next one. On the free plan, a closed webinar and its registrations are deleted 30 days later, so download your list first.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Anyone who has your manage link can run your webinar: change its settings, see e
 
 ## What is public, and what is not
 
-- **Public** — the webinar's details, such as its title, description, schedule, company name and logo, are public so that people can decide whether to come.
-- **Public to anyone with the link** — a document you share on stage and your logo are stored with long, random web addresses. Anyone who has one of those addresses can open the file, which is what lets everyone in the room see it. Removing a shared document deletes it.
-- **Private** — registrants' email addresses and answers, and the room PIN, are never shown on public pages. They are only returned to someone who presents your manage link.
+- **Public**: the webinar's details, such as its title, description, schedule, company name and logo, are public so that people can decide whether to come.
+- **Public to anyone with the link**: a document you share on stage and your logo are stored with long, random web addresses. Anyone who has one of those addresses can open the file, which is what lets everyone in the room see it. Removing a shared document deletes it.
+- **Private**: registrants' email addresses and answers, and the room PIN, are never shown on public pages. They are only returned to someone who presents your manage link.
 
 Your email address and any recording link you add aren’t shown on public pages. People who register can see both: replies to your webinar’s emails go to your address, and the recording link is in the follow-up email.
 

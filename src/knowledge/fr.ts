@@ -78,10 +78,10 @@ Chaque e-mail contient le même lien de participation personnel. Les hôtes peuv
 
 Les hôtes peuvent configurer l'accès de différentes manières :
 
-- **Approbation** — votre inscription reste en attente jusqu'à ce que l'hôte l'approuve. L'e-mail de confirmation contenant votre lien de participation n'est envoyé qu'une fois votre inscription approuvée.
-- **Nombre de places limité** — une fois le webinaire complet, les nouvelles inscriptions rejoignent une liste d'attente, et les personnes avancent automatiquement lorsqu'une place se libère.
-- **Lien de participation ouvert** — l'hôte peut permettre aux gens de rejoindre le jour même sans s'inscrire au préalable, et peut fermer cet accès à tout moment. Les personnes déjà inscrites et approuvées peuvent toujours entrer.
-- **PIN** — l'hôte peut protéger la salle par un PIN. Tout le monde en a besoin pour entrer, y compris les personnes inscrites.
+- **Approbation** : votre inscription reste en attente jusqu'à ce que l'hôte l'approuve. L'e-mail de confirmation contenant votre lien de participation n'est envoyé qu'une fois votre inscription approuvée.
+- **Nombre de places limité** : une fois le webinaire complet, les nouvelles inscriptions rejoignent une liste d'attente, et les personnes avancent automatiquement lorsqu'une place se libère.
+- **Lien de participation ouvert** : l'hôte peut permettre aux gens de rejoindre le jour même sans s'inscrire au préalable, et peut fermer cet accès à tout moment. Les personnes déjà inscrites et approuvées peuvent toujours entrer.
+- **PIN** : l'hôte peut protéger la salle par un PIN. Tout le monde en a besoin pour entrer, y compris les personnes inscrites.
 
 Ces règles sont vérifiées par le service, et pas seulement par la page que vous voyez.
 
@@ -102,18 +102,18 @@ Lorsque vous créez un webinaire, vous obtenez un **lien de gestion**. C'est la 
 
 ## Dans la salle
 
-- **Votre scène** — votre caméra et votre microphone sont diffusés à tous les participants de la salle.
-- **Partager un document** — vous pouvez afficher un PDF ou une image sur la scène pour que les participants le lisent. Chacun le fait défiler lui-même ; les pages ne sont pas synchronisées avec les vôtres.
-- **Questions** — les participants lèvent la main. Vous pouvez mettre quelqu'un à l'antenne, l'en retirer, refuser une demande, ou empêcher une personne de redemander la parole tout en la laissant regarder et discuter.
-- **Inscriptions** — vous pouvez voir qui s'est inscrit, approuver ou refuser des personnes si vous exigez une approbation, et gérer une liste d'attente.
+- **Votre scène** : votre caméra et votre microphone sont diffusés à tous les participants de la salle.
+- **Partager un document** : vous pouvez afficher un PDF ou une image sur la scène pour que les participants le lisent. Chacun le fait défiler lui-même ; les pages ne sont pas synchronisées avec les vôtres.
+- **Questions** : les participants lèvent la main. Vous pouvez mettre quelqu'un à l'antenne, l'en retirer, refuser une demande, ou empêcher une personne de redemander la parole tout en la laissant regarder et discuter.
+- **Inscriptions** : vous pouvez voir qui s'est inscrit, approuver ou refuser des personnes si vous exigez une approbation, et gérer une liste d'attente.
 
 ## Clôture
 
 À la fin de la session, la page de clôture rassemble ce qu'il reste à faire.
 
 1. **Enregistrement** : cliquez sur **Enregistrer ce webinaire** sur la scène pour enregistrer dans votre propre navigateur. Mettez cet enregistrement en ligne comme replay, ou collez le lien d'un enregistrement fait autrement : il sera envoyé dans l'e-mail de suivi à toutes les personnes inscrites.
-2. **Votre liste** — téléchargez un fichier tableur contenant les noms, les adresses e-mail, les réponses, les personnes présentes et celles qui ont rejoint sans s'inscrire.
-3. **Conserver ou fermer** — choisissez **Enregistrer dans le cloud** pour conserver le webinaire et toutes les personnes qui y sont liées aussi longtemps que vous le souhaitez. Ou choisissez **Fermer le webinaire** pour libérer de la place pour votre prochain webinaire. Avec l'offre gratuite, un webinaire fermé et ses inscriptions sont supprimés 30 jours plus tard : téléchargez donc votre liste d'abord.`,
+2. **Votre liste** : téléchargez un fichier tableur contenant les noms, les adresses e-mail, les réponses, les personnes présentes et celles qui ont rejoint sans s'inscrire.
+3. **Conserver ou fermer** : choisissez **Enregistrer dans le cloud** pour conserver le webinaire et toutes les personnes qui y sont liées aussi longtemps que vous le souhaitez. Ou choisissez **Fermer le webinaire** pour libérer de la place pour votre prochain webinaire. Avec l'offre gratuite, un webinaire fermé et ses inscriptions sont supprimés 30 jours plus tard : téléchargez donc votre liste d'abord.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Toute personne qui possède votre lien de gestion peut diriger votre webinaire :
 
 ## Ce qui est public, et ce qui ne l'est pas
 
-- **Public** — les détails du webinaire, comme son titre, sa description, son horaire, le nom de l'entreprise et son logo, sont publics afin que chacun puisse décider s'il souhaite venir.
-- **Public pour toute personne disposant du lien** — un document que vous partagez sur la scène et votre logo sont stockés à des adresses web longues et aléatoires. Toute personne disposant de l'une de ces adresses peut ouvrir le fichier, ce qui permet à toute la salle de le voir. Retirer un document partagé le supprime.
-- **Privé** — les adresses e-mail et les réponses des inscrits, ainsi que le PIN de la salle, ne sont jamais affichés sur les pages publiques. Ils ne sont renvoyés qu'à une personne qui présente votre lien de gestion.
+- **Public** : les détails du webinaire, comme son titre, sa description, son horaire, le nom de l'entreprise et son logo, sont publics afin que chacun puisse décider s'il souhaite venir.
+- **Public pour toute personne disposant du lien** : un document que vous partagez sur la scène et votre logo sont stockés à des adresses web longues et aléatoires. Toute personne disposant de l'une de ces adresses peut ouvrir le fichier, ce qui permet à toute la salle de le voir. Retirer un document partagé le supprime.
+- **Privé** : les adresses e-mail et les réponses des inscrits, ainsi que le PIN de la salle, ne sont jamais affichés sur les pages publiques. Ils ne sont renvoyés qu'à une personne qui présente votre lien de gestion.
 
 Votre adresse e-mail et tout lien d'enregistrement que vous ajoutez ne sont pas affichés sur les pages publiques. Les personnes inscrites peuvent voir les deux : les réponses aux e-mails de votre webinaire arrivent à votre adresse, et le lien d'enregistrement figure dans l'e-mail de suivi.
 

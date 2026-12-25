@@ -78,10 +78,10 @@ Jede E-Mail enthält denselben persönlichen Teilnahmelink. Gastgeber können di
 
 Gastgeber können den Zugang auf verschiedene Weise einrichten:
 
-- **Freigabe** — deine Anmeldung wartet, bis der Gastgeber sie freigibt. Die Bestätigungs-E-Mail mit deinem Teilnahmelink wird erst verschickt, wenn du freigegeben wurdest.
-- **Platzbegrenzung** — ist das Webinar voll, landen neue Anmeldungen auf einer Warteliste, und die Personen rücken automatisch nach, wenn ein Platz frei wird.
-- **Offener Teilnahmelink** — der Gastgeber kann Leuten erlauben, am Tag selbst ohne vorherige Anmeldung teilzunehmen, und diesen Zugang jederzeit schließen. Wer sich bereits angemeldet hat und freigegeben wurde, kommt weiterhin hinein.
-- **PIN** — der Gastgeber kann den Raum mit einer PIN schützen. Alle brauchen sie zum Eintreten, auch angemeldete Personen.
+- **Freigabe**: deine Anmeldung wartet, bis der Gastgeber sie freigibt. Die Bestätigungs-E-Mail mit deinem Teilnahmelink wird erst verschickt, wenn du freigegeben wurdest.
+- **Platzbegrenzung**: ist das Webinar voll, landen neue Anmeldungen auf einer Warteliste, und die Personen rücken automatisch nach, wenn ein Platz frei wird.
+- **Offener Teilnahmelink**: der Gastgeber kann Leuten erlauben, am Tag selbst ohne vorherige Anmeldung teilzunehmen, und diesen Zugang jederzeit schließen. Wer sich bereits angemeldet hat und freigegeben wurde, kommt weiterhin hinein.
+- **PIN**: der Gastgeber kann den Raum mit einer PIN schützen. Alle brauchen sie zum Eintreten, auch angemeldete Personen.
 
 Diese Regeln werden vom Dienst geprüft, nicht nur von der Seite, die du siehst.
 
@@ -102,18 +102,18 @@ Wenn du ein Webinar erstellst, erhältst du einen **Verwaltungslink**. Er ist de
 
 ## Im Raum
 
-- **Deine Bühne** — deine Kamera und dein Mikrofon werden an alle im Raum übertragen.
-- **Ein Dokument teilen** — du kannst ein PDF oder ein Bild auf die Bühne stellen, damit die Teilnehmenden es lesen können. Jede Person scrollt selbst; die Seiten laufen nicht synchron mit deinen.
-- **Fragen** — Teilnehmende heben die Hand. Du kannst jemanden auf Sendung holen, wieder herausnehmen, eine Anfrage ablehnen oder eine Person daran hindern, erneut zu fragen, während sie weiterhin zuschauen und im Chat schreiben kann.
-- **Anmeldungen** — du siehst, wer sich angemeldet hat, kannst Personen freigeben oder ablehnen, wenn du eine Freigabe verlangst, und eine Warteliste verwalten.
+- **Deine Bühne**: deine Kamera und dein Mikrofon werden an alle im Raum übertragen.
+- **Ein Dokument teilen**: du kannst ein PDF oder ein Bild auf die Bühne stellen, damit die Teilnehmenden es lesen können. Jede Person scrollt selbst; die Seiten laufen nicht synchron mit deinen.
+- **Fragen**: Teilnehmende heben die Hand. Du kannst jemanden auf Sendung holen, wieder herausnehmen, eine Anfrage ablehnen oder eine Person daran hindern, erneut zu fragen, während sie weiterhin zuschauen und im Chat schreiben kann.
+- **Anmeldungen**: du siehst, wer sich angemeldet hat, kannst Personen freigeben oder ablehnen, wenn du eine Freigabe verlangst, und eine Warteliste verwalten.
 
 ## Abschluss
 
 Wenn die Sitzung endet, fasst die Abschlussseite zusammen, was noch zu tun ist.
 
 1. **Aufzeichnung**: Klicke auf der Bühne auf **Dieses Webinar aufzeichnen**, um in deinem eigenen Browser aufzuzeichnen. Lade sie hoch oder füge den Link zu einer anderen Aufzeichnung ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
-2. **Deine Liste** — lade eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
-3. **Behalten oder schließen** — wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste also vorher herunter.`,
+2. **Deine Liste**: lade eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
+3. **Behalten oder schließen**: wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste also vorher herunter.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -157,9 +157,9 @@ Wer deinen Verwaltungslink hat, kann dein Webinar leiten: die Einstellungen änd
 
 ## Was öffentlich ist und was nicht
 
-- **Öffentlich** — die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen.
-- **Öffentlich für alle, die den Link haben** — ein Dokument, das du auf der Bühne teilst, und dein Logo werden unter langen, zufälligen Webadressen gespeichert. Wer eine dieser Adressen hat, kann die Datei öffnen. Genau das ermöglicht es allen im Raum, sie zu sehen. Wenn du ein geteiltes Dokument entfernst, wird es gelöscht.
-- **Privat** — die E-Mail-Adressen und Antworten der Angemeldeten sowie die PIN des Raums werden nie auf öffentlichen Seiten angezeigt. Sie werden nur an jemanden herausgegeben, der deinen Verwaltungslink vorlegt.
+- **Öffentlich**: die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen.
+- **Öffentlich für alle, die den Link haben**: ein Dokument, das du auf der Bühne teilst, und dein Logo werden unter langen, zufälligen Webadressen gespeichert. Wer eine dieser Adressen hat, kann die Datei öffnen. Genau das ermöglicht es allen im Raum, sie zu sehen. Wenn du ein geteiltes Dokument entfernst, wird es gelöscht.
+- **Privat**: die E-Mail-Adressen und Antworten der Angemeldeten sowie die PIN des Raums werden nie auf öffentlichen Seiten angezeigt. Sie werden nur an jemanden herausgegeben, der deinen Verwaltungslink vorlegt.
 
 Deine E-Mail-Adresse und ein Aufzeichnungslink, den du hinzufügst, werden nicht auf öffentlichen Seiten angezeigt. Wer sich anmeldet, kann beides sehen: Antworten auf die E-Mails zu deinem Webinar gehen an deine Adresse, und der Aufzeichnungslink steht in der E-Mail zur Nachbereitung.
 
