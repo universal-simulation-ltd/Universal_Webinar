@@ -157,9 +157,11 @@ Yönetim bağlantınıza sahip olan herkes webinarınızı yönetebilir: ayarlar
 
 ## Neler herkese açık, neler değil
 
-- **Herkese açık** — webinarın başlık, açıklama, program, şirket adı ve logo gibi ayrıntıları, insanların katılıp katılmayacaklarına karar verebilmeleri için herkese açıktır. Sunum yaptığınız e-posta adresi ve eklediğiniz kayıt bağlantıları bu ayrıntılarla birlikte saklanır; bu nedenle katılımcıların görmesinde sakınca görmediğiniz bir adres kullanın.
+- **Herkese açık** — webinarın başlık, açıklama, program, şirket adı ve logo gibi ayrıntıları, insanların katılıp katılmayacaklarına karar verebilmeleri için herkese açıktır.
 - **Bağlantıya sahip herkese açık** — sahnede paylaştığınız belgeler ve logonuz uzun, rastgele web adreslerinde saklanır. Bu adreslerden birine sahip olan herkes dosyayı açabilir; odadaki herkesin dosyayı görebilmesini sağlayan da budur. Paylaşılan bir belgeyi kaldırmak onu siler.
 - **Gizli** — kayıtlı kişilerin e-posta adresleri ve yanıtları ile oda PIN'i hiçbir zaman herkese açık sayfalarda gösterilmez. Bunlar yalnızca yönetim bağlantınızı sunan kişiye döndürülür.
+
+E-posta adresiniz ve eklediğiniz kayıt bağlantısı herkese açık sayfalarda gösterilmez. Kaydolan kişiler ikisini de görebilir: webinarınızın e-postalarına verilen yanıtlar sizin adresinize gelir, kayıt bağlantısı da takip e-postasında yer alır.
 
 ## Oda PIN'i hakkında
 

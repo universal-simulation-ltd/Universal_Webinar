@@ -157,9 +157,11 @@ Wer deinen Verwaltungslink hat, kann dein Webinar leiten: die Einstellungen änd
 
 ## Was öffentlich ist und was nicht
 
-- **Öffentlich** — die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen. Die E-Mail-Adresse, mit der du veranstaltest, und ein etwaiger Aufzeichnungslink, den du hinzufügst, werden zusammen mit diesen Details gespeichert. Verwende also eine Adresse, die Teilnehmende ruhig sehen dürfen.
+- **Öffentlich** — die Details des Webinars wie Titel, Beschreibung, Zeitplan, Firmenname und Logo sind öffentlich, damit die Leute entscheiden können, ob sie kommen.
 - **Öffentlich für alle, die den Link haben** — ein Dokument, das du auf der Bühne teilst, und dein Logo werden unter langen, zufälligen Webadressen gespeichert. Wer eine dieser Adressen hat, kann die Datei öffnen. Genau das ermöglicht es allen im Raum, sie zu sehen. Wenn du ein geteiltes Dokument entfernst, wird es gelöscht.
 - **Privat** — die E-Mail-Adressen und Antworten der Angemeldeten sowie die PIN des Raums werden nie auf öffentlichen Seiten angezeigt. Sie werden nur an jemanden herausgegeben, der deinen Verwaltungslink vorlegt.
+
+Deine E-Mail-Adresse und ein Aufzeichnungslink, den du hinzufügst, werden nicht auf öffentlichen Seiten angezeigt. Wer sich anmeldet, kann beides sehen: Antworten auf die E-Mails zu deinem Webinar gehen an deine Adresse, und der Aufzeichnungslink steht in der E-Mail zur Nachbereitung.
 
 ## Zur PIN des Raums
 

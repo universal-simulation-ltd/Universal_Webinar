@@ -157,9 +157,11 @@ Anyone who has your manage link can run your webinar: change its settings, see e
 
 ## What is public, and what is not
 
-- **Public** — the webinar's details, such as its title, description, schedule, company name and logo, are public so that people can decide whether to come. The email address you host with and any recording link you add are stored with those details, so use an address you are happy for attendees to see.
+- **Public** — the webinar's details, such as its title, description, schedule, company name and logo, are public so that people can decide whether to come.
 - **Public to anyone with the link** — a document you share on stage and your logo are stored with long, random web addresses. Anyone who has one of those addresses can open the file, which is what lets everyone in the room see it. Removing a shared document deletes it.
 - **Private** — registrants' email addresses and answers, and the room PIN, are never shown on public pages. They are only returned to someone who presents your manage link.
+
+Your email address and any recording link you add aren’t shown on public pages. People who register can see both: replies to your webinar’s emails go to your address, and the recording link is in the follow-up email.
 
 ## About the room PIN
 

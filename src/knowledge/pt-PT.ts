@@ -157,9 +157,11 @@ Qualquer pessoa que tenha a sua ligação de gestão pode gerir o seu webinar: a
 
 ## O que é público, e o que não é
 
-- **Público** — os detalhes do webinar, como o título, a descrição, o horário, o nome da empresa e o logótipo, são públicos para que as pessoas possam decidir se participam. O endereço de e-mail com que apresenta o webinar e qualquer ligação de gravação que acrescente são guardados com esses detalhes, por isso use um endereço que não se importe que os participantes vejam.
+- **Público** — os detalhes do webinar, como o título, a descrição, o horário, o nome da empresa e o logótipo, são públicos para que as pessoas possam decidir se participam.
 - **Público para quem tiver a ligação** — um documento que partilhe no palco e o seu logótipo são guardados em endereços web longos e aleatórios. Qualquer pessoa que tenha um desses endereços pode abrir o ficheiro, e é isso que permite a todos na sala vê-lo. Remover um documento partilhado elimina-o.
 - **Privado** — os endereços de e-mail e as respostas dos inscritos, bem como o PIN da sala, nunca são mostrados em páginas públicas. Só são devolvidos a quem apresentar a sua ligação de gestão.
+
+O seu endereço de e-mail e qualquer ligação de gravação que acrescente não são mostrados em páginas públicas. Quem se inscreve pode ver ambos: as respostas aos e-mails do seu webinar vão para o seu endereço, e a ligação de gravação está no e-mail de acompanhamento.
 
 ## Sobre o PIN da sala
 

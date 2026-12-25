@@ -157,9 +157,11 @@ Toute personne qui possède votre lien de gestion peut diriger votre webinaire :
 
 ## Ce qui est public, et ce qui ne l'est pas
 
-- **Public** — les détails du webinaire, comme son titre, sa description, son horaire, le nom de l'entreprise et son logo, sont publics afin que chacun puisse décider s'il souhaite venir. L'adresse e-mail avec laquelle vous animez et tout lien d'enregistrement que vous ajoutez sont stockés avec ces détails : utilisez donc une adresse que vous acceptez de montrer aux participants.
+- **Public** — les détails du webinaire, comme son titre, sa description, son horaire, le nom de l'entreprise et son logo, sont publics afin que chacun puisse décider s'il souhaite venir.
 - **Public pour toute personne disposant du lien** — un document que vous partagez sur la scène et votre logo sont stockés à des adresses web longues et aléatoires. Toute personne disposant de l'une de ces adresses peut ouvrir le fichier, ce qui permet à toute la salle de le voir. Retirer un document partagé le supprime.
 - **Privé** — les adresses e-mail et les réponses des inscrits, ainsi que le PIN de la salle, ne sont jamais affichés sur les pages publiques. Ils ne sont renvoyés qu'à une personne qui présente votre lien de gestion.
+
+Votre adresse e-mail et tout lien d'enregistrement que vous ajoutez ne sont pas affichés sur les pages publiques. Les personnes inscrites peuvent voir les deux : les réponses aux e-mails de votre webinaire arrivent à votre adresse, et le lien d'enregistrement figure dans l'e-mail de suivi.
 
 ## À propos du PIN de la salle
 

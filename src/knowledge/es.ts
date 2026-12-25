@@ -157,9 +157,11 @@ Cualquiera que tenga tu enlace de gestión puede dirigir tu webinar: cambiar su 
 
 ## Qué es público y qué no
 
-- **Público** — los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste. La dirección de correo con la que organizas y cualquier enlace de grabación que añadas se guardan junto a esos detalles, así que utiliza una dirección que no te importe que vean los asistentes.
+- **Público** — los detalles del webinar, como el título, la descripción, el horario, el nombre de la empresa y el logotipo, son públicos para que la gente pueda decidir si asiste.
 - **Público para cualquiera que tenga el enlace** — un documento que compartas en el escenario y tu logotipo se guardan en direcciones web largas y aleatorias. Cualquiera que tenga una de esas direcciones puede abrir el archivo, que es lo que permite que toda la sala lo vea. Retirar un documento compartido lo elimina.
 - **Privado** — las direcciones de correo y las respuestas de los inscritos, así como el PIN de la sala, nunca se muestran en páginas públicas. Solo se devuelven a quien presente tu enlace de gestión.
+
+Tu dirección de correo y cualquier enlace de grabación que añadas no se muestran en páginas públicas. Quienes se inscriben pueden ver ambos: las respuestas a los correos de tu webinar llegan a tu dirección, y el enlace de grabación va en el correo de seguimiento.
 
 ## Sobre el PIN de la sala
 
