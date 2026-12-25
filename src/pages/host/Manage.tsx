@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   AlertTriangle,
   Archive,
   Ban,
   BellRing,
+  CalendarClock,
   Camera,
   Check,
   Copy,
@@ -26,6 +27,7 @@ import {
   RefreshCw,
   Settings2,
   ShieldCheck,
+  SlidersHorizontal,
   UserCheck,
   Users,
   UserX,
@@ -45,6 +47,7 @@ import { OtpVerifyDialog } from '@/components/OtpVerifyDialog'
 import { HostBroadcast } from '@/components/HostBroadcast'
 import { useFinishedRecording } from '@/lib/recordingStore'
 import { useRecordingCopy } from '@/lib/recordingCopy'
+import { DetailsEditor } from '@/components/DetailsEditor'
 import { ActionError } from '@/components/ActionError'
 import { PanelCard } from '@/components/PanelCard'
 import { SharedDocViewer } from '@/components/SharedDocViewer'
@@ -82,6 +85,8 @@ import {
   registrationsCsvFilename,
 } from '@/lib/csv'
 import { getErrorMessage } from '@/lib/errors'
+import { emailsToTell } from '@/lib/detailsPatch'
+import { randomPin } from '@/lib/pin'
 import { openJoinLink, registerLink } from '@/lib/links'
 import { getLiveKitToken, isLiveKitConfigured, LiveKitLimitError, type FreeWebinarLimits } from '@/lib/livekit'
 import { formatWithZone, localTimezone } from '@/lib/time'
@@ -138,14 +143,6 @@ const SPEAK_QUEUE_POLL_MS = 10_000
 // "James's request" (James, 2026-11-03, suite-wide).
 const whose = (n: string) => (/s$/i.test(n.trim()) ? `${n}'` : `${n}'s`)
 
-/** Six digits, from the CSPRNG. Long enough to say out loud, short enough to
- *  type on a phone; the length limitation is discussed in migration 0102. */
-function randomPin(): string {
-  const bytes = new Uint32Array(1)
-  crypto.getRandomValues(bytes)
-  return String(bytes[0] % 1_000_000).padStart(6, '0')
-}
-
 function formatBytes(bytes: number): string {
   return bytes >= 1024 * 1024
     ? `${(bytes / 1024 / 1024).toFixed(1)} MB`
@@ -155,6 +152,7 @@ function formatBytes(bytes: number): string {
 export function HostManage() {
   const { slug = '' } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const [params, setParams] = useSearchParams()
 
   const initialToken = useMemo(
@@ -169,12 +167,19 @@ export function HostManage() {
   const [loading, setLoading] = useState(true)
   // The page couldn't load at all, as against something on it that failed.
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  // A webinar hosted again arrives with a note when its new PIN didn't take.
+  const [error, setError] = useState<string | null>(
+    () => (location.state as { notice?: string } | null)?.notice ?? null,
+  )
   const [tokenInvalid, setTokenInvalid] = useState(false)
   const [saving, setSaving] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [openCopied, setOpenCopied] = useState(false)
   const [verifyOpen, setVerifyOpen] = useState(false)
+  const [editingDetails, setEditingDetails] = useState(false)
+  // Set when a new time is saved while people already hold the old one.
+  const [rescheduled, setRescheduled] = useState(false)
+  const [emailsCopied, setEmailsCopied] = useState(false)
   // Draft of the custom registration questions — edited locally, saved on demand
   // (unlike the room toggles, which save on each change).
   const [questionsDraft, setQuestionsDraft] = useState<CustomQuestion[]>([])
@@ -582,6 +587,24 @@ export function HostManage() {
     }
   }
 
+  async function saveDetails(update: WebinarUpdate) {
+    try {
+      await patchStrict(update, 'details')
+      setEditingDetails(false)
+      if ('scheduled_at' in update && emailsToTell(registrations).length > 0) {
+        setRescheduled(true)
+      }
+    } catch (err) {
+      setError(getErrorMessage(err, 'Update failed.'))
+    }
+  }
+
+  async function copyEmails() {
+    await navigator.clipboard.writeText(emailsToTell(registrations).join(', '))
+    setEmailsCopied(true)
+    setTimeout(() => setEmailsCopied(false), 1500)
+  }
+
   async function patch(update: WebinarUpdate, label: string) {
     if (!webinar || !token) return
     setSaving(label)
@@ -883,6 +906,11 @@ export function HostManage() {
                 /{webinar.slug}
               </span>
             </h1>
+            {webinar.scheduled_at && webinar.status === 'scheduled' && (
+              <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300" data-testid="manage-when">
+                {formatWithZone(new Date(webinar.scheduled_at), localTimezone())}
+              </p>
+            )}
           </div>
         </div>
         <Button
@@ -899,6 +927,36 @@ export function HostManage() {
           {webinar.status === 'live' ? 'End webinar' : 'Go live'}
         </Button>
       </div>
+
+      {editingDetails && (
+        <DetailsEditor
+          webinar={webinar}
+          saving={saving === 'details'}
+          onSave={saveDetails}
+          onClose={() => setEditingDetails(false)}
+        />
+      )}
+
+      {rescheduled && (
+        <div role="status" className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
+          <CalendarClock className="mt-0.5 h-4 w-4 flex-shrink-0" />
+          <div className="flex-1 space-y-2">
+            <p>
+              The new time is saved. People who already registered haven't been
+              told, so let them know. Their join links still work.
+              {registrations.some((r) => r.reminder_24h_sent_at || r.reminder_1h_sent_at) &&
+                " Anyone who has already had a reminder won't get that one again."}
+            </p>
+            <Button size="sm" variant="outline" onClick={() => void copyEmails()}>
+              {emailsCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+              {emailsCopied ? 'Copied!' : 'Copy their email addresses'}
+            </Button>
+          </div>
+          <button type="button" aria-label="Dismiss" onClick={() => setRescheduled(false)} className="shrink-0 rounded p-0.5 hover:bg-amber-100 dark:hover:bg-amber-900">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {!webinar.host_verified && (
         <div className="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 p-3 text-sm text-amber-900 dark:text-amber-200">
@@ -926,9 +984,18 @@ export function HostManage() {
             Open registration page ↗
           </Link>
         </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setEditingDetails((v) => !v)}
+          aria-expanded={editingDetails}
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+          Title and time
+        </Button>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-4">
           <Card>
             <CardHeader>
@@ -1457,7 +1524,7 @@ export function HostManage() {
                   hint={
                     webinar.scheduled_at
                       ? 'A nudge the day before and again an hour ahead.'
-                      : 'Set a date under Scheduled for — reminders need one.'
+                      : 'Reminders need a date. Set one under Title and time.'
                   }
                   checked={webinar.send_reminders}
                   disabled={saving === 'send_reminders'}
@@ -1847,7 +1914,7 @@ export function HostManage() {
             <Button asChild variant="outline" size="sm" className="w-full">
               <Link to={`/host/w/${webinar.slug}/wrap`}>
                 <Archive className="h-4 w-4" />
-                Wrap-up — recording, numbers &amp; closing
+                Wrap-up: recording, numbers &amp; closing
               </Link>
             </Button>
           )}

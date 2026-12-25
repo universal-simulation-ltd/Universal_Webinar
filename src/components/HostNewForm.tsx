@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight,
   Building2,
@@ -34,11 +34,22 @@ import { supabase } from '@/lib/supabase'
 import { noCompanyCopy, SET_UP_COMPANY_URL } from '@/lib/noCompanyCopy'
 import { cn } from '@/lib/utils'
 import { CreateWebinarError, createWebinar } from '@/lib/db'
-import { rememberManageToken, uploadLogo, sendHostOtp, verifyHostOtp } from '@/lib/host'
+import {
+  getWebinarByManageToken,
+  recallManageToken,
+  rememberManageToken,
+  sendHostOtp,
+  updateWebinarByToken,
+  uploadLogo,
+  verifyHostOtp,
+} from '@/lib/host'
+import { hostAgainSettings } from '@/lib/hostAgain'
+import { randomPin } from '@/lib/pin'
 import { getErrorMessage } from '@/lib/errors'
 import { slugifyTitle } from '@/lib/slug'
 import CustomQuestionsEditor from '@/components/CustomQuestionsEditor'
 import { type CustomQuestion, parseQuestions } from '@/lib/customQuestions'
+import type { WebinarRow } from '@/lib/database.types'
 
 // The host hears about the free limit only once they reach it. Nothing is for
 // sale for the everyday apps (2026-10-03): the at-limit note says how to make
@@ -168,6 +179,43 @@ export function HostNewForm() {
   const [otpCode, setOtpCode] = useState('')
   const [verifying, setVerifying] = useState(false)
 
+  // Hosting a past webinar again (/host/new?from=<slug>): its settings fill the
+  // form in, read through the manage link this browser already holds.
+  const [params] = useSearchParams()
+  const from = params.get('from')
+  const [copiedFrom, setCopiedFrom] = useState<WebinarRow | null>(null)
+  useEffect(() => {
+    const token = from ? recallManageToken(from) : null
+    if (!from || !token) return
+    let active = true
+    getWebinarByManageToken(from, token)
+      .then((w) => {
+        if (!active || !w) return
+        const s = hostAgainSettings(w)
+        setCopiedFrom(w)
+        setTitle(s.title)
+        setDescription(s.description ?? '')
+        setCapacity(s.capacity == null ? '' : String(s.capacity))
+        setCustomQuestions(parseQuestions(s.custom_questions))
+        setCompanyName(s.company_name ?? '')
+        setLogoPreview(s.logo_url ?? null)
+        setShowGuestCount(s.show_guest_count ?? true)
+        setAllowSpeakRequests(s.allow_speak_requests ?? false)
+        setSendConfirmation(s.send_confirmation ?? true)
+        setSendReminders(s.send_reminders ?? true)
+        setSendFollowup(s.send_followup ?? true)
+        setHostName((name) => name || (w.host_name ?? ''))
+        // The date is the one thing still to set, and it lives in there.
+        setOptionalOpen(true)
+      })
+      .catch(() => {
+        // The form still works, just empty.
+      })
+    return () => {
+      active = false
+    }
+  }, [from])
+
   // "Go live" now, or "Schedule webinar" when a future date/time is set.
   const isScheduled = !!scheduledAt && new Date(scheduledAt).getTime() > Date.now()
   const goLabel = isScheduled ? 'Schedule webinar' : 'Go live'
@@ -200,7 +248,9 @@ export function HostNewForm() {
     setError(null)
     setSubmitting(true)
     try {
-      let logoUrl: string | null = null
+      // A copied webinar's logo is already stored; its preview is its address.
+      let logoUrl: string | null =
+        copiedFrom?.logo_url && logoPreview === copiedFrom.logo_url ? logoPreview : null
       if (logoFile) {
         logoUrl = await uploadLogo(logoFile)
       }
@@ -234,6 +284,11 @@ export function HostNewForm() {
             company_name: companyName.trim() || null,
             logo_url: logoUrl,
             custom_questions: parseQuestions(customQuestions),
+            // Set on the host page, not in this form, so they are copied as is.
+            ...(copiedFrom && {
+              require_approval: copiedFrom.require_approval,
+              open_join: copiedFrom.open_join,
+            }),
           },
           needsAccount ? supabase : suiteClient,
         )
@@ -254,15 +309,26 @@ export function HostNewForm() {
       }
 
       rememberManageToken(created.slug, created.manage_token)
+      // A locked room stays locked, with a PIN of its own: last time's is known
+      // to everyone who came.
+      let notice: string | undefined
+      if (copiedFrom?.pin_required) {
+        try {
+          await updateWebinarByToken(created.slug, created.manage_token, { entry_pin: randomPin() })
+        } catch {
+          notice = 'This webinar has no PIN yet. Turn the PIN lock on under Fine-tune the room.'
+        }
+      }
       navigate(`/host/w/${created.slug}?token=${created.manage_token}`, {
         replace: true,
+        state: { notice },
       })
     } catch (err) {
       setError(getErrorMessage(err))
     } finally {
       setSubmitting(false)
     }
-  }, [logoFile, title, description, scheduledAt, showGuestCount, allowSpeakRequests, sendConfirmation, sendReminders, capacity, sendFollowup, customQuestions, needsAccount, hostName, hostEmail, signedInName, signedInEmail, companyName, suiteClient, navigate])
+  }, [copiedFrom, logoFile, logoPreview, title, description, scheduledAt, showGuestCount, allowSpeakRequests, sendConfirmation, sendReminders, capacity, sendFollowup, customQuestions, needsAccount, hostName, hostEmail, signedInName, signedInEmail, companyName, suiteClient, navigate])
 
   const setUpCompanyButton = (
     <a
@@ -322,8 +388,9 @@ export function HostNewForm() {
         {/* The date lives in Optional details, folded away — so a host
             planning ahead has to be told that "Go live" isn't the only way. */}
         <CardDescription>
-          Give it a name and go live now — or set a date under Optional details
-          to schedule it for later.
+          {copiedFrom
+            ? `Everything is copied from “${copiedFrom.title}” except its date and its people.`
+            : 'Give it a name and go live now, or set a date under Optional details to schedule it for later.'}
         </CardDescription>
       </CardHeader>
       <CardContent>

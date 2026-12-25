@@ -15,7 +15,7 @@ export function ActionError({
 }) {
   if (!message) return null
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 md:bottom-4 flex justify-center px-4">
       <div
         role="alert"
         className="pointer-events-auto flex max-w-md items-start gap-3 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950 px-4 py-3 text-sm text-red-800 dark:text-red-200 shadow-lg"

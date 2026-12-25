@@ -1,6 +1,7 @@
 import { Sparkles } from 'lucide-react'
 import { Chip } from '@unisim/sdk'
 import { HostNewForm } from '@/components/HostNewForm'
+import { YourWebinars } from '@/components/YourWebinars'
 
 export function HostNew() {
   return (
@@ -18,6 +19,7 @@ export function HostNew() {
         </div>
 
         <HostNewForm />
+        <YourWebinars />
       </div>
     </div>
   )

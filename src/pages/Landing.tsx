@@ -1,6 +1,7 @@
 import { ArrowRight, Github } from 'lucide-react'
 import { installChipStyles } from '@unisim/sdk'
 import { HostNewForm } from '@/components/HostNewForm'
+import { YourWebinars } from '@/components/YourWebinars'
 import { WebinarPreview } from '@/components/WebinarPreview'
 
 // No feature cards under the hero (removed 2026-11-20). Three of the four
@@ -22,7 +23,7 @@ export function Landing() {
         </div>
 
         <div className="container py-16 sm:py-20 lg:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left column — heading, copy, then animated preview */}
             <div className="order-1 lg:order-1 text-center lg:text-left">
               <h1 className="text-4xl font-semibold leading-tight tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl xl:text-6xl">
@@ -46,6 +47,7 @@ export function Landing() {
             <div className="order-2 lg:order-2 text-center lg:text-left">
               <div className="mt-6">
                 <HostNewForm />
+                <YourWebinars />
               </div>
               {/* An Orbit chip on a link, so it's the class rather than the
                   <Chip> span; the wrapper carries the margin, which the chip's

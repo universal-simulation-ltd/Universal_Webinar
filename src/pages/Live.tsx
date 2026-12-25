@@ -623,7 +623,7 @@ export function Live() {
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
           <div className="relative aspect-video overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-soft">
             {isSpeaker && lkReady ? (

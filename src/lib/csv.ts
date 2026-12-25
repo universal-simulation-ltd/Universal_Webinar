@@ -1,6 +1,7 @@
 import type { CustomQuestion } from './customQuestions'
 import type {
   AttendanceRow,
+  ChatLine,
   RegistrationRow,
   WebinarRow,
 } from './database.types'
@@ -9,7 +10,7 @@ import type {
 // embedded quotes. We always quote so commas, newlines and leading =/+/-/@
 // (spreadsheet formula-injection vectors) can't break the row or be executed.
 function csvCell(value: string): string {
-  const safe = /^[=+\-@]/.test(value) ? `'${value}` : value
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
   return `"${safe.replace(/"/g, '""')}"`
 }
 
@@ -111,6 +112,22 @@ export function buildRegistrationsCsv(
     '﻿' +
     [header.map(csvCell).join(','), ...rows, ...walkUpRows].join('\r\n')
   )
+}
+
+/**
+ * The room's chat, oldest first. `messages` is what the host's token-gated read
+ * returns: removed messages are already left out, and there are no email
+ * addresses, only the names the room saw.
+ */
+export function buildChatCsv(messages: ChatLine[]): string {
+  const rows = messages.map((m) =>
+    [iso(m.created_at), m.author_name ?? '', m.content].map(csvCell).join(','),
+  )
+  return '\uFEFF' + [['Time', 'Name', 'Message'].map(csvCell).join(','), ...rows].join('\r\n')
+}
+
+export function chatCsvFilename(webinar: Pick<WebinarRow, 'slug'>): string {
+  return `${webinar.slug}-chat.csv`
 }
 
 export function downloadCsv(csv: string, filename: string): void {

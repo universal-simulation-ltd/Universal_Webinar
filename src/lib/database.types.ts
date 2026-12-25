@@ -239,6 +239,13 @@ export interface MessageRow {
   deleted_by_admin: boolean
 }
 
+/** One chat message as the host's download carries it: no email, no ids. */
+export interface ChatLine {
+  author_name: string | null
+  content: string
+  created_at: string
+}
+
 export interface MessageInsert {
   webinar_id: string
   attendee_id: string

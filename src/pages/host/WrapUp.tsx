@@ -8,6 +8,7 @@ import {
   CloudUpload,
   Download,
   Loader2,
+  Repeat,
   TrendingUp,
   Video,
 } from 'lucide-react'
@@ -24,6 +25,7 @@ import {
 } from '@/components/ui/card'
 import {
   archiveWebinarByToken,
+  getChatByToken,
   getWebinarAttendanceByToken,
   getWebinarStatsByToken,
   listRegistrationsByToken,
@@ -35,15 +37,19 @@ import {
   updateWebinarByToken,
 } from '@/lib/host'
 import {
+  buildChatCsv,
   buildRegistrationsCsv,
+  chatCsvFilename,
   downloadCsv,
   registrationsCsvFilename,
 } from '@/lib/csv'
 import { getErrorMessage } from '@/lib/errors'
 import { formatWithZone, localTimezone } from '@/lib/time'
 import { parseQuestions } from '@/lib/customQuestions'
+import { hostAgainPath } from '@/lib/hostAgain'
 import type {
   AttendanceRow,
+  ChatLine,
   RegistrationRow,
   WebinarRow,
 } from '@/lib/database.types'
@@ -73,6 +79,7 @@ export function HostWrapUp() {
   const [registrations, setRegistrations] = useState<RegistrationRow[]>([])
   const [attendance, setAttendance] = useState<AttendanceRow[]>([])
   const [stats, setStats] = useState<WebinarStats | null>(null)
+  const [chat, setChat] = useState<ChatLine[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -110,6 +117,10 @@ export function HostWrapUp() {
           const a = await getWebinarAttendanceByToken(slug, token)
           if (active) setAttendance(a)
         } catch { /* no attendance detail */ }
+        try {
+          const c = await getChatByToken(slug, token)
+          if (active && c) setChat(c)
+        } catch { /* no chat to download */ }
       } catch (err) {
         if (active) setLoadError(getErrorMessage(err, 'Could not load the wrap-up.'))
       } finally {
@@ -317,6 +328,34 @@ export function HostWrapUp() {
                 <Download className="h-4 w-4" />
               )}
               {exported ? 'Exported' : 'Export CSV'}
+            </Button>
+            {chat.length > 0 && (
+              <Button
+                variant="outline"
+                className="mt-2 w-full"
+                onClick={() => downloadCsv(buildChatCsv(chat), chatCsvFilename(webinar))}
+              >
+                <Download className="h-4 w-4" />
+                Download the chat
+              </Button>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Again ------------------------------------------------------------ */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Repeat className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+              Running it again?
+            </CardTitle>
+            <CardDescription>
+              Start a new webinar with the same details, questions and settings.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button asChild variant="outline" className="w-full">
+              <Link to={hostAgainPath(webinar.slug)}>Host again</Link>
             </Button>
           </CardContent>
         </Card>

@@ -10,6 +10,7 @@ import type {
   AttendanceRow,
   AttendeeInsert,
   AttendeeRow,
+  ChatLine,
   JoinTokenLookup,
   MessageRow,
   RegistrationStatus,
@@ -328,6 +329,24 @@ export async function getWebinarAttendanceByToken(
   })
   if (error) throw error
   return (data ?? []) as AttendanceRow[]
+}
+
+/**
+ * The room's chat for a manage-token host, who can't read `messages` directly
+ * (its policies are for people in the room). Null on a database that doesn't
+ * have this read yet, so the page can leave the download out.
+ */
+export async function getChatByToken(
+  slug: string,
+  token: string,
+): Promise<ChatLine[] | null> {
+  const { data, error } = await supabase.rpc('webinar_chat_by_token', {
+    p_slug: slug,
+    p_token: token,
+  })
+  if (isMissingFunction(error)) return null
+  if (error) throw error
+  return (data ?? []) as ChatLine[]
 }
 
 // ──────────────────────────────────────────────────────────────────────────────

@@ -30,6 +30,22 @@ export function recallManageToken(slug: string): string | null {
   }
 }
 
+/** Every webinar this browser holds a manage token for. */
+export function rememberedManageTokens(): { slug: string; token: string }[] {
+  const held: { slug: string; token: string }[] = []
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i)
+      if (!key?.startsWith(MANAGE_TOKEN_KEY_PREFIX)) continue
+      const token = localStorage.getItem(key)
+      if (token) held.push({ slug: key.slice(MANAGE_TOKEN_KEY_PREFIX.length), token })
+    }
+  } catch {
+    // No storage, nothing remembered.
+  }
+  return held
+}
+
 export function forgetManageToken(slug: string): void {
   try {
     localStorage.removeItem(MANAGE_TOKEN_KEY_PREFIX + slug)
