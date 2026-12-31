@@ -131,7 +131,7 @@ export function ChatPanel({
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : messages.length === 0 ? (
-          <p className="py-8 text-center text-xs text-slate-400">
+          <p className="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
             {t('chat.empty')}
           </p>
         ) : (
@@ -266,7 +266,7 @@ function ChatBubble({
   if (deleted) {
     return (
       <div className={mine ? 'text-right' : ''}>
-        <span className="inline-block max-w-[85%] rounded-xl bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs italic text-slate-400">
+        <span className="inline-block max-w-[85%] rounded-xl bg-slate-50 dark:bg-slate-950 px-3 py-1.5 text-xs italic text-slate-500 dark:text-slate-400">
           {t('chat.removed')}
         </span>
       </div>

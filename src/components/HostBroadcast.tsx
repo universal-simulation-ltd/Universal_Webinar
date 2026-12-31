@@ -245,7 +245,7 @@ function HostBroadcastInner({
           className={cn(
             'ml-auto text-xs',
             connectionState === ConnectionState.Connected
-              ? 'text-slate-400'
+              ? 'text-slate-500 dark:text-slate-400'
               : 'text-amber-700 dark:text-amber-400',
           )}
         >

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight,
-  Building2,
   ChevronDown,
   ImagePlus,
   Loader2,
@@ -397,7 +396,7 @@ export function HostNewForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        <form className="space-y-4 text-left" onSubmit={handleSubmit}>
           <div className="space-y-1.5">
             <Label htmlFor="title">{t('form.title')}</Label>
             <Input
@@ -457,7 +456,7 @@ export function HostNewForm() {
                           {signedInName || signedInEmail}
                         </strong>
                         {signedInName && signedInEmail && (
-                          <span className="text-slate-400"> · {signedInEmail}</span>
+                          <span className="text-slate-500 dark:text-slate-400"> · {signedInEmail}</span>
                         )}
                       </>
                     ),
@@ -535,13 +534,7 @@ export function HostNewForm() {
                   </p>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <Label
-                        htmlFor="companyName"
-                        className="flex items-center gap-1.5"
-                      >
-                        <Building2 className="h-3.5 w-3.5" />
-                        {t('form.company')}
-                      </Label>
+                      <Label htmlFor="companyName">{t('form.company')}</Label>
                       <Input
                         id="companyName"
                         value={companyName}
@@ -598,7 +591,7 @@ export function HostNewForm() {
                       type="checkbox"
                       checked={showGuestCount}
                       onChange={(e) => setShowGuestCount(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -613,7 +606,7 @@ export function HostNewForm() {
                       onChange={(e) =>
                         setAllowSpeakRequests(e.target.checked)
                       }
-                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -626,7 +619,7 @@ export function HostNewForm() {
                       type="checkbox"
                       checked={sendConfirmation}
                       onChange={(e) => setSendConfirmation(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -642,7 +635,7 @@ export function HostNewForm() {
                       type="checkbox"
                       checked={sendReminders}
                       onChange={(e) => setSendReminders(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -658,7 +651,7 @@ export function HostNewForm() {
                       type="checkbox"
                       checked={sendFollowup}
                       onChange={(e) => setSendFollowup(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 dark:border-slate-700 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                     />
                     <span className="text-sm">
                       <span className="font-medium text-slate-900 dark:text-slate-100">

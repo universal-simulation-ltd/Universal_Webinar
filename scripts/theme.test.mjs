@@ -14,7 +14,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 
-const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
+const read = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 
 const match = /createThemeStore\('([^']+)'\)/.exec(read('src/stores/themeStore.ts'))
 assert.ok(match, 'themeStore.ts no longer calls createThemeStore with a literal key')

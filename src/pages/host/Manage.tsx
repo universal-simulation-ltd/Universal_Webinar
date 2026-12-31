@@ -900,7 +900,7 @@ export function HostManage() {
             </p>
             <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
               {webinar.title}{' '}
-              <span className="text-slate-400">·</span>{' '}
+              <span className="text-slate-500 dark:text-slate-400">·</span>{' '}
               <span className="text-slate-500 dark:text-slate-400 text-base font-mono">
                 /{webinar.slug}
               </span>
@@ -1209,7 +1209,7 @@ export function HostManage() {
                           <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                             {r.email}
                           </p>
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-slate-500 dark:text-slate-400">
                             {t('manage.asked', { when: formatWithZone(new Date(r.requested_at), localTimezone()) })}
                           </p>
                         </div>
@@ -1265,7 +1265,7 @@ export function HostManage() {
                     RPC, not from what this page happened to click. */}
                 {speakers.length > 0 && (
                   <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                    <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                       {t('manage.on_air_count', { count: speakers.length })} {speakers.length}
                     </p>
                     <ul className="mt-1 divide-y divide-slate-100 dark:divide-slate-800 text-sm">
@@ -1805,7 +1805,7 @@ export function HostManage() {
                             <dl className="mt-1.5 space-y-1 border-l-2 border-slate-100 dark:border-slate-800 pl-2">
                               {answered.map((q) => (
                                 <div key={q.id}>
-                                  <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-400">
+                                  <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                                     {q.label}
                                   </dt>
                                   <dd className="whitespace-pre-wrap text-xs text-slate-600 dark:text-slate-300">
@@ -1828,7 +1828,7 @@ export function HostManage() {
                   than only "no one has registered yet". */}
               {walkUps.length > 0 && (
                 <div className="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
-                  <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
                     {t('manage.walkups', { count: walkUps.length })} {walkUps.length}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -1839,7 +1839,7 @@ export function HostManage() {
                       <li key={a.email} className="flex flex-col py-2">
                         <span className="font-medium text-slate-900 dark:text-slate-100">{a.name}</span>
                         <span className="text-xs text-slate-500 dark:text-slate-400">{a.email}</span>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           {t('manage.joined', { when: formatWithZone(new Date(a.first_joined_at), localTimezone()) })}
                         </span>
                       </li>
@@ -1885,7 +1885,7 @@ export function HostManage() {
           <button
             type="button"
             onClick={resetLayout}
-            className="w-full pt-1 text-center text-xs text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-300"
+            className="w-full pt-1 text-center text-xs text-slate-500 dark:text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-300"
           >
             {t('manage.reset_cards')}
           </button>
