@@ -15,6 +15,8 @@ interface Props {
   isAdmin: boolean
   loading?: boolean
   readOnly?: boolean
+  /** Guests are told the host can keep a copy of what is said here. */
+  downloadNotice?: boolean
   onSend?: (content: string) => Promise<void> | void
   onAddReaction?: (messageId: string, emoji: string) => Promise<void> | void
   onRemoveReaction?: (messageId: string, emoji: string) => Promise<void> | void
@@ -28,6 +30,7 @@ export function ChatPanel({
   isAdmin,
   loading,
   readOnly,
+  downloadNotice,
   onSend,
   onAddReaction,
   onRemoveReaction,
@@ -158,6 +161,8 @@ export function ChatPanel({
           className={cn(
             'pointer-events-none absolute inset-x-0 flex justify-center',
             !readOnly && onSend ? (sendFailed ? 'bottom-20' : 'bottom-16') : 'bottom-3',
+            // The notice line sits under the list, so the pill clears it too.
+            downloadNotice && 'mb-6',
           )}
         >
           <button
@@ -168,6 +173,12 @@ export function ChatPanel({
             {t.plural('chat.new', unseen)} ↓
           </button>
         </div>
+      )}
+      {downloadNotice && (
+        // Outside the form, so a muted guest, who has no box to type in, sees it too.
+        <p className="border-t border-slate-200 dark:border-slate-800 px-3 py-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          {t('chat.host_can_download')}
+        </p>
       )}
       {!readOnly && onSend && (
         <form className="border-t border-slate-200 dark:border-slate-800 p-2.5" onSubmit={handleSend}>

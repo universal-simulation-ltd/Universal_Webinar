@@ -737,6 +737,7 @@ export function Live() {
               currentAttendeeId={attendee?.id ?? null}
               isAdmin={false}
               readOnly={attendee?.muted_by_admin}
+              downloadNotice
               onSend={handleSend}
               onAddReaction={handleAddReaction}
               onRemoveReaction={handleRemoveReaction}

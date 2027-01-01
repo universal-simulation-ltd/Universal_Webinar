@@ -35,6 +35,7 @@ import {
 } from 'lucide-react'
 import { Chip, useFileDrop, ValueChip } from '@unisim/sdk'
 import { Button } from '@/components/ui/button'
+import { ChatDownload } from '@/components/ChatDownload'
 import { Input } from '@/components/ui/input'
 import {
   Card,
@@ -1866,6 +1867,9 @@ export function HostManage() {
 
           {/* Everything above only registered itself. This is what renders. */}
           {panelOrder.map((id) => panelNodes[id])}
+
+          {/* During the webinar as well as after: the file holds the chat so far. */}
+          {token && <ChatDownload slug={webinar.slug} token={token} size="sm" />}
 
           {/* Only after the event. Before and during, the wrap-up is nothing a
               host can act on — no attendance yet, no recording to paste — and

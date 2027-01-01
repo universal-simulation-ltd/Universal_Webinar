@@ -219,6 +219,10 @@ export const en = {
     delete: 'Delete this message',
     react_with: 'React with {emoji}',
     count_yours: '{emoji} {count}, including yours',
+    host_can_download: 'The host can download this chat',
+    download_empty: 'There are no chat messages to download yet.',
+    download_unavailable: 'The chat download isn’t switched on yet. Try again later.',
+    download_failed: 'The chat didn’t download. Check your connection and try again.',
   },
   manage: {
     doc_type: 'Share a PDF, PNG, JPG or WebP.',

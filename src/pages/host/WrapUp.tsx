@@ -15,6 +15,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { ActionError } from '@/components/ActionError'
+import { ChatDownload } from '@/components/ChatDownload'
 import { ReplayPanel } from '@/components/ReplayPanel'
 import {
   Card,
@@ -25,7 +26,6 @@ import {
 } from '@/components/ui/card'
 import {
   archiveWebinarByToken,
-  getChatByToken,
   getWebinarAttendanceByToken,
   getWebinarStatsByToken,
   listRegistrationsByToken,
@@ -37,9 +37,7 @@ import {
   updateWebinarByToken,
 } from '@/lib/host'
 import {
-  buildChatCsv,
   buildRegistrationsCsv,
-  chatCsvFilename,
   downloadCsv,
   registrationsCsvFilename,
 } from '@/lib/csv'
@@ -49,7 +47,6 @@ import { parseQuestions } from '@/lib/customQuestions'
 import { hostAgainPath } from '@/lib/hostAgain'
 import type {
   AttendanceRow,
-  ChatLine,
   RegistrationRow,
   WebinarRow,
 } from '@/lib/database.types'
@@ -82,7 +79,6 @@ export function HostWrapUp() {
   const [registrations, setRegistrations] = useState<RegistrationRow[]>([])
   const [attendance, setAttendance] = useState<AttendanceRow[]>([])
   const [stats, setStats] = useState<WebinarStats | null>(null)
-  const [chat, setChat] = useState<ChatLine[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -120,10 +116,6 @@ export function HostWrapUp() {
           const a = await getWebinarAttendanceByToken(slug, token)
           if (active) setAttendance(a)
         } catch { /* no attendance detail */ }
-        try {
-          const c = await getChatByToken(slug, token)
-          if (active && c) setChat(c)
-        } catch { /* no chat to download */ }
       } catch (err) {
         if (active) setLoadError(getErrorMessage(err, getT()('wrap.load_failed')))
       } finally {
@@ -327,16 +319,7 @@ export function HostWrapUp() {
               )}
               {exported ? t('wrap.exported') : t('common.export_csv')}
             </Button>
-            {chat.length > 0 && (
-              <Button
-                variant="outline"
-                className="mt-2 w-full"
-                onClick={() => downloadCsv(buildChatCsv(chat), chatCsvFilename(webinar))}
-              >
-                <Download className="h-4 w-4" />
-                {t('wrap.chat')}
-              </Button>
-            )}
+            {token && <ChatDownload slug={webinar.slug} token={token} className="mt-2" />}
           </CardContent>
         </Card>
 

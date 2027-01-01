@@ -218,6 +218,10 @@ export const it: Draft = {
     delete: 'Elimina questo messaggio',
     react_with: 'Reagisci con {emoji}',
     count_yours: '{emoji} {count}, compresa la tua',
+    host_can_download: 'Chi ospita può scaricare questa chat',
+    download_empty: 'Non ci sono ancora messaggi della chat da scaricare.',
+    download_unavailable: 'Il download della chat non è ancora attivo. Riprova più tardi.',
+    download_failed: 'La chat non è stata scaricata. Controlla la connessione e riprova.',
   },
   manage: {
     doc_type: 'Condividi un PDF, PNG, JPG o WebP.',

@@ -334,19 +334,31 @@ export async function getWebinarAttendanceByToken(
 /**
  * The room's chat for a manage-token host, who can't read `messages` directly
  * (its policies are for people in the room). Null on a database that doesn't
- * have this read yet, so the page can leave the download out.
+ * have this read yet, so the page can say so.
+ *
+ * Read a page at a time: the API hands back at most 1,000 rows a call, and a
+ * busy room says more than that. The order is fixed on the database side.
  */
 export async function getChatByToken(
   slug: string,
   token: string,
 ): Promise<ChatLine[] | null> {
-  const { data, error } = await supabase.rpc('webinar_chat_by_token', {
-    p_slug: slug,
-    p_token: token,
-  })
-  if (isMissingFunction(error)) return null
-  if (error) throw error
-  return (data ?? []) as ChatLine[]
+  const PAGE = 1000
+  // 100 pages is 100,000 messages. The cap is there so a server that ignored
+  // the range could never keep this asking for ever.
+  const MAX_PAGES = 100
+  const all: ChatLine[] = []
+  for (let from = 0; from < PAGE * MAX_PAGES; from += PAGE) {
+    const { data, error } = await supabase
+      .rpc('webinar_chat_by_token', { p_slug: slug, p_token: token })
+      .range(from, from + PAGE - 1)
+    if (isMissingFunction(error)) return null
+    if (error) throw error
+    const rows = (data ?? []) as ChatLine[]
+    all.push(...rows)
+    if (rows.length < PAGE) break
+  }
+  return all
 }
 
 // ──────────────────────────────────────────────────────────────────────────────

@@ -218,6 +218,10 @@ export const ptBR: Draft = {
     delete: 'Excluir esta mensagem',
     react_with: 'Reagir com {emoji}',
     count_yours: '{emoji} {count}, incluindo a sua',
+    host_can_download: 'O anfitrião pode baixar este chat',
+    download_empty: 'Ainda não há mensagens do chat para baixar.',
+    download_unavailable: 'O download do chat ainda não está ativado. Tente de novo mais tarde.',
+    download_failed: 'O chat não foi baixado. Verifique sua conexão e tente de novo.',
   },
   manage: {
     doc_type: 'Compartilhe um PDF, PNG, JPG ou WebP.',

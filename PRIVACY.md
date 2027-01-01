@@ -29,7 +29,7 @@ What is stored about you:
 | Your time zone | so reminders and the host's list show times you can read | the host |
 | Your answers to the host's registration questions, if they asked any | the host asked | the host |
 | When you joined and left the room | the host's attendance list | the host |
-| Your chat messages, with your name | the room's chat | everyone in the room, and the host |
+| Your chat messages, with your name | the room's chat | everyone in the room, and the host, who can download them |
 | Whether you asked to speak | so the host can bring you on | the host |
 
 Your browser also remembers the name and email you last typed, in its own
@@ -37,7 +37,10 @@ local storage, so you don't have to type them again
 ([`src/lib/localPrefs.ts`](src/lib/localPrefs.ts)).
 
 **The host** is whoever created the webinar. They can see the registration
-list and the attendance list, and download them as a spreadsheet. What they do
+list and the attendance list, and download them as a spreadsheet. They can
+also download the room's chat, during the webinar or after it: each message,
+when it was sent and the name its writer typed, without email addresses. The
+chat box tells you so. Messages that were removed are left out. What they do
 with a copy they downloaded is up to them. UNI·SIM's own administrators can
 also see webinars, for support.
 

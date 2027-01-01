@@ -218,6 +218,10 @@ export const tr: Draft = {
     delete: 'Bu mesajı sil',
     react_with: '{emoji} ile tepki ver',
     count_yours: '{emoji} {count}, sizinki dahil',
+    host_can_download: 'Ev sahibi bu sohbeti indirebilir',
+    download_empty: 'Henüz indirilecek sohbet mesajı yok.',
+    download_unavailable: 'Sohbet indirme henüz açık değil. Daha sonra tekrar deneyin.',
+    download_failed: 'Sohbet indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.',
   },
   manage: {
     doc_type: 'PDF, PNG, JPG veya WebP paylaşın.',
