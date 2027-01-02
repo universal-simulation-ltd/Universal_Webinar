@@ -119,11 +119,12 @@ export function buildRegistrationsCsv(
 /**
  * The room's chat, oldest first. `messages` is what the host's token-gated read
  * returns: removed messages are already left out, and there are no email
- * addresses, only the names the room saw.
+ * addresses, only the names the room saw. A guest whose details were deleted has
+ * no name left, and is "Guest" here as in the room.
  */
 export function buildChatCsv(messages: ChatLine[]): string {
   const rows = messages.map((m) =>
-    [iso(m.created_at), m.author_name ?? '', m.content].map(csvCell).join(','),
+    [iso(m.created_at), m.author_name?.trim() || getT()('chat.guest'), m.content].map(csvCell).join(','),
   )
   return '\uFEFF' + [[getT()('csv.time'), getT()('csv.name'), getT()('csv.message')].map(csvCell).join(','), ...rows].join('\r\n')
 }

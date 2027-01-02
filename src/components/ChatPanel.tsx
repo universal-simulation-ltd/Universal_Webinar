@@ -293,7 +293,7 @@ function ChatBubble({
         )}
       >
         <span className="truncate max-w-[180px]">
-          {message.author_name ?? t('chat.guest')}
+          {message.author_name?.trim() || t('chat.guest')}
         </span>
       </div>
       <div className={cn('inline-flex items-end gap-1', mine && 'flex-row-reverse')}>

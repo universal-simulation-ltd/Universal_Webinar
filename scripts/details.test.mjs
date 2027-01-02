@@ -77,11 +77,14 @@ test('the chat download is safe to open in a spreadsheet', async () => {
   const csv = buildChatCsv([
     { author_name: 'Zoë', content: 'Hi, "all"\nsecond line', created_at: '2026-12-25T10:00:00Z' },
     { author_name: null, content: '=HYPERLINK("x")', created_at: '2026-12-25T10:01:00Z' },
+    // A guest whose details were deleted: the name is blank, not missing.
+    { author_name: '', content: 'Bye', created_at: '2026-12-25T10:02:00Z' },
   ])
   assert.equal(
     csv,
     '\uFEFF"Time","Name","Message"\r\n' +
       '"2026-12-25T10:00:00.000Z","Zoë","Hi, ""all""\nsecond line"\r\n' +
-      '"2026-12-25T10:01:00.000Z","","\'=HYPERLINK(""x"")"',
+      '"2026-12-25T10:01:00.000Z","Guest","\'=HYPERLINK(""x"")"\r\n' +
+      '"2026-12-25T10:02:00.000Z","Guest","Bye"',
   )
 })
