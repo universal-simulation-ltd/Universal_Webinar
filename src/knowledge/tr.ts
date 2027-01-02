@@ -113,7 +113,8 @@ Oturum sona erdiğinde kapanış sayfası geriye kalan işleri bir araya getirir
 
 1. **Kayıt**: kendi tarayıcınızda kaydetmek için sahnede **Bu webinarı kaydet** düğmesine basın. Bu kaydı tekrar izleme olarak yükleyin ya da başka bir yolla yaptığınız kaydın bağlantısını yapıştırın; bağlantı, kaydolan herkese giden takip e-postasına eklenir.
 2. **Listeniz**: adları, e-posta adreslerini, yanıtları, kimlerin katıldığını ve kaydolmadan katılanları içeren bir elektronik tablo dosyası indirin.
-3. **Saklama veya kapatma**: webinarı ve içindeki herkesi istediğiniz kadar saklamak için **Buluta kaydet** seçeneğini seçin. Ya da bir sonraki webinarınıza yer açmak için **Webinarı kapat** seçeneğini seçin. Ücretsiz planda kapatılan bir webinar ve kayıtları 30 gün sonra silinir; bu nedenle önce listenizi indirin.`,
+3. **Sohbet**: her mesajı, ne zaman gönderildiğini ve yazanın girdiği adı içeren bir elektronik tablo dosyası için **Sohbeti indir** düğmesine basın. E-posta adresleri ve kaldırılan mesajlar dosyada yer almaz. Bunu webinar sırasında da yapabilirsiniz; dosya o ana kadarki sohbeti içerir.
+4. **Saklama veya kapatma**: webinarı ve içindeki herkesi istediğiniz kadar saklamak için **Buluta kaydet** seçeneğini seçin. Ya da bir sonraki webinarınıza yer açmak için **Webinarı kapat** seçeneğini seçin. Ücretsiz planda kapatılan bir webinar ve kayıtları 30 gün sonra silinir; bu nedenle önce listenizi ve sohbeti indirin.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Kaydolduğunuzda veya katıldığınızda adınızı, e-posta adresinizi ve sunu
 ## Kim neyi görebilir
 
 - **Diğer katılımcılar** sohbet mesajlarınızın yanında adınızı görür. E-posta adresinizi görmezler.
-- **Sunucu** adınızı, e-posta adresinizi, yanıtlarınızı, katılıp katılmadığınızı ve sohbet mesajlarınızı görür. Düzenlediği her etkinlikte olduğu gibi bu listeyi indirebilir.
+- **Sunucu** adınızı, e-posta adresinizi, yanıtlarınızı, katılıp katılmadığınızı ve sohbet mesajlarınızı görür. Düzenlediği her etkinlikte olduğu gibi bu listeyi indirebilir. Sohbeti de indirebilir: her mesaj, ne zaman gönderildiği ve girdiğiniz ad yer alır, e-posta adresiniz yer almaz.
 - **Odadaki herkes**, sunucu sizi yayına alır ve siz de kameranızı veya mikrofonunuzu açarsanız sizi görebilir ve duyabilir. Aksi halde kameranız ve mikrofonunuz kullanılmaz.
 
 ## Aldığınız e-postalar

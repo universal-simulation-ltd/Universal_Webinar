@@ -113,7 +113,8 @@ Quando a sessão termina, a página de encerramento reúne o que ainda falta faz
 
 1. **Gravação**: clique em **Gravar este webinar** no palco para gravar no seu próprio navegador. Envie essa gravação como reprise, ou cole o link de uma feita de outra forma, e ele será enviado no e-mail de acompanhamento a todos que se inscreveram.
 2. **Sua lista**: baixe um arquivo de planilha com nomes, endereços de e-mail, respostas, quem compareceu e quem entrou sem se inscrever.
-3. **Manter ou fechar**: escolha **Salvar na nuvem** para manter o webinar e todos os inscritos pelo tempo que quiser. Ou escolha **Fechar webinar** para abrir espaço para o próximo webinar. No plano gratuito, um webinar fechado e suas inscrições são excluídos 30 dias depois, então baixe sua lista antes.`,
+3. **O chat**: clique em **Baixar o chat** para obter um arquivo de planilha com cada mensagem, quando foi enviada e o nome que o autor digitou. Endereços de e-mail e mensagens removidas ficam de fora. Você também pode fazer isso durante o webinar, com o chat até aquele momento.
+4. **Manter ou fechar**: escolha **Salvar na nuvem** para manter o webinar e todos os inscritos pelo tempo que quiser. Ou escolha **Fechar webinar** para abrir espaço para o próximo webinar. No plano gratuito, um webinar fechado e suas inscrições são excluídos 30 dias depois, então baixe sua lista e o chat antes.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Ao se inscrever ou entrar, você fornece seu nome e endereço de e-mail, e as re
 ## Quem pode ver o quê
 
 - **Outros participantes** veem seu nome ao lado das suas mensagens no chat. Eles não veem seu endereço de e-mail.
-- **O anfitrião** vê seu nome, endereço de e-mail, respostas, se você compareceu e suas mensagens no chat. Ele pode baixar essa lista, como em qualquer evento que organiza.
+- **O anfitrião** vê seu nome, endereço de e-mail, respostas, se você compareceu e suas mensagens no chat. Ele pode baixar essa lista, como em qualquer evento que organiza, e também o chat: cada mensagem, quando foi enviada e o nome que você digitou, sem seu endereço de e-mail.
 - **Todos na sala** podem ver e ouvir você se o anfitrião colocar você no ar e você ligar sua câmera ou seu microfone. Caso contrário, sua câmera e seu microfone não são usados.
 
 ## Os e-mails que você recebe

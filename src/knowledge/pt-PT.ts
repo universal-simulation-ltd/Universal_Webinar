@@ -113,7 +113,8 @@ Quando a sessão termina, a página de conclusão reúne o que falta fazer.
 
 1. **Gravação**: clique em **Gravar este webinar** no palco para gravar no seu próprio navegador. Carregue essa gravação como repetição, ou cole a ligação de uma feita de outra forma, e será enviada no e-mail de acompanhamento a todos os inscritos.
 2. **A sua lista**: transfira um ficheiro de folha de cálculo com nomes, endereços de e-mail, respostas, quem compareceu e quem entrou sem se inscrever.
-3. **Manter ou fechar**: escolha **Guardar na nuvem** para manter o webinar e todos os inscritos durante o tempo que quiser. Ou escolha **Fechar webinar** para libertar espaço para o seu próximo webinar. No plano gratuito, um webinar fechado e as respetivas inscrições são eliminados 30 dias depois, por isso transfira primeiro a sua lista.`,
+3. **O chat**: clique em **Transferir o chat** para obter um ficheiro de folha de cálculo com cada mensagem, quando foi enviada e o nome que o autor escreveu. Os endereços de e-mail e as mensagens removidas ficam de fora. Também o pode fazer durante o webinar, com o chat até esse momento.
+4. **Manter ou fechar**: escolha **Guardar na nuvem** para manter o webinar e todos os inscritos durante o tempo que quiser. Ou escolha **Fechar webinar** para libertar espaço para o seu próximo webinar. No plano gratuito, um webinar fechado e as respetivas inscrições são eliminados 30 dias depois, por isso transfira primeiro a sua lista e o chat.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Quando se inscreve ou entra, fornece o seu nome e endereço de e-mail, e as resp
 ## Quem pode ver o quê
 
 - **Os outros participantes** veem o seu nome junto às suas mensagens no chat. Não veem o seu endereço de e-mail.
-- **O anfitrião** vê o seu nome, endereço de e-mail, respostas, se compareceu e as suas mensagens no chat. Pode transferir essa lista, como em qualquer evento que organize.
+- **O anfitrião** vê o seu nome, endereço de e-mail, respostas, se compareceu e as suas mensagens no chat. Pode transferir essa lista, como em qualquer evento que organize, e também o chat: cada mensagem, quando foi enviada e o nome que escreveu, sem o seu endereço de e-mail.
 - **Todos na sala** podem vê-lo e ouvi-lo se o anfitrião o colocar em antena e ligar a sua câmara ou o seu microfone. Caso contrário, a sua câmara e o seu microfone não são usados.
 
 ## Os e-mails que recebe

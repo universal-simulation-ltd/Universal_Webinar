@@ -113,7 +113,8 @@ Lorsque vous créez un webinaire, vous obtenez un **lien de gestion**. C'est la 
 
 1. **Enregistrement** : cliquez sur **Enregistrer ce webinaire** sur la scène pour enregistrer dans votre propre navigateur. Mettez cet enregistrement en ligne comme replay, ou collez le lien d'un enregistrement fait autrement : il sera envoyé dans l'e-mail de suivi à toutes les personnes inscrites.
 2. **Votre liste** : téléchargez un fichier tableur contenant les noms, les adresses e-mail, les réponses, les personnes présentes et celles qui ont rejoint sans s'inscrire.
-3. **Conserver ou fermer** : choisissez **Enregistrer dans le cloud** pour conserver le webinaire et toutes les personnes qui y sont liées aussi longtemps que vous le souhaitez. Ou choisissez **Fermer le webinaire** pour libérer de la place pour votre prochain webinaire. Avec l'offre gratuite, un webinaire fermé et ses inscriptions sont supprimés 30 jours plus tard : téléchargez donc votre liste d'abord.`,
+3. **Le chat** : cliquez sur **Télécharger le chat** pour obtenir un fichier tableur avec chaque message, l'heure d'envoi et le nom saisi par son auteur. Les adresses e-mail et les messages supprimés n'y figurent pas. C'est aussi possible pendant le webinaire, avec le chat jusqu'à ce moment.
+4. **Conserver ou fermer** : choisissez **Enregistrer dans le cloud** pour conserver le webinaire et toutes les personnes qui y sont liées aussi longtemps que vous le souhaitez. Ou choisissez **Fermer le webinaire** pour libérer de la place pour votre prochain webinaire. Avec l'offre gratuite, un webinaire fermé et ses inscriptions sont supprimés 30 jours plus tard : téléchargez donc d'abord votre liste et le chat.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Lorsque vous vous inscrivez ou rejoignez un webinaire, vous fournissez votre nom
 ## Qui peut voir quoi
 
 - **Les autres participants** voient votre nom à côté de vos messages dans le chat. Ils ne voient pas votre adresse e-mail.
-- **L'hôte** voit votre nom, votre adresse e-mail, vos réponses, si vous avez assisté à la session et vos messages dans le chat. Il peut télécharger cette liste, comme pour tout événement qu'il organise.
+- **L'hôte** voit votre nom, votre adresse e-mail, vos réponses, si vous avez assisté à la session et vos messages dans le chat. Il peut télécharger cette liste, comme pour tout événement qu'il organise, ainsi que le chat : chaque message, l'heure d'envoi et le nom que vous avez saisi, sans votre adresse e-mail.
 - **Toutes les personnes présentes dans la salle** peuvent vous voir et vous entendre si l'hôte vous met à l'antenne et que vous activez votre caméra ou votre microphone. Sinon, votre caméra et votre microphone ne sont pas utilisés.
 
 ## Les e-mails que vous recevez

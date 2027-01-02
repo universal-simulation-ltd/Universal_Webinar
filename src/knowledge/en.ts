@@ -113,7 +113,8 @@ When the session ends, the wrap-up page brings together what is left to do.
 
 1. **Recording**: press **Record this webinar** on the stage to record in your own browser. Upload that recording as the replay, or paste a link to one you made another way, and it goes out in the follow-up email to everyone who registered.
 2. **Your list**: download a spreadsheet file of names, email addresses, answers, who turned up and anyone who joined without registering.
-3. **Keep or close**: choose **Save to cloud** to keep the webinar and everyone in it for as long as you like. Or choose **Close webinar** to make room for your next one. On the free plan, a closed webinar and its registrations are deleted 30 days later, so download your list first.`,
+3. **The chat**: press **Download the chat** for a spreadsheet file of every message, when it was sent and the name its writer typed. Email addresses and removed messages are left out. You can press it during the webinar too, for the chat so far.
+4. **Keep or close**: choose **Save to cloud** to keep the webinar and everyone in it for as long as you like. Or choose **Close webinar** to make room for your next one. On the free plan, a closed webinar and its registrations are deleted 30 days later, so download your list and the chat first.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ When you register or join, you give your name and email address, and answers to 
 ## Who can see what
 
 - **Other attendees** see your name next to your chat messages. They do not see your email address.
-- **The host** sees your name, email address, answers, whether you attended and your chat messages. They can download that list, as with any event they run.
+- **The host** sees your name, email address, answers, whether you attended and your chat messages. They can download that list, as with any event they run, and the chat: each message, when it was sent and the name you typed, without your email address.
 - **Everyone in the room** can see and hear you if the host puts you on air and you switch on your camera or microphone. Otherwise your camera and microphone are not used.
 
 ## The emails you receive

@@ -113,7 +113,8 @@ Cuando termina la sesión, la página de cierre reúne lo que queda por hacer.
 
 1. **Grabación**: pulsa **Grabar este webinar** en el escenario para grabar en tu propio navegador. Sube esa grabación como repetición, o pega el enlace de una hecha de otra forma, y se enviará en el correo de seguimiento a todas las personas inscritas.
 2. **Tu lista**: descarga un archivo de hoja de cálculo con los nombres, las direcciones de correo, las respuestas, quién asistió y quién se unió sin inscribirse.
-3. **Guardar o cerrar**: elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista.`,
+3. **El chat**: pulsa **Descargar el chat** para obtener un archivo de hoja de cálculo con cada mensaje, cuándo se envió y el nombre que escribió su autor. No incluye direcciones de correo ni mensajes eliminados. También puedes hacerlo durante el webinar, con el chat hasta ese momento.
+4. **Guardar o cerrar**: elige **Guardar en la nube** para conservar el webinar y a todas las personas que lo integran durante el tiempo que quieras. O elige **Cerrar webinar** para dejar sitio a tu próximo webinar. En el plan gratuito, un webinar cerrado y sus inscripciones se eliminan 30 días después, así que descarga antes tu lista y el chat.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Cuando te inscribes o te unes, aportas tu nombre y tu dirección de correo elect
 ## Quién puede ver qué
 
 - **Los demás asistentes** ven tu nombre junto a tus mensajes del chat. No ven tu dirección de correo electrónico.
-- **El anfitrión** ve tu nombre, tu dirección de correo, tus respuestas, si asististe y tus mensajes del chat. Puede descargar esa lista, como en cualquier evento que organice.
+- **El anfitrión** ve tu nombre, tu dirección de correo, tus respuestas, si asististe y tus mensajes del chat. Puede descargar esa lista, como en cualquier evento que organice, y también el chat: cada mensaje, cuándo se envió y el nombre que escribiste, sin tu dirección de correo.
 - **Todas las personas de la sala** pueden verte y oírte si el anfitrión te saca en antena y tú activas tu cámara o tu micrófono. De lo contrario, tu cámara y tu micrófono no se utilizan.
 
 ## Los correos que recibes

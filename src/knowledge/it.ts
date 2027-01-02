@@ -113,7 +113,8 @@ Al termine della sessione, la pagina di chiusura riunisce quello che resta da fa
 
 1. **Registrazione video**: premi **Registra questo webinar** sul palco per registrare nel tuo browser. Carica la registrazione come replica, oppure incolla il link di una fatta in un altro modo: verrà inviato nell'email successiva all'evento a tutti gli iscritti.
 2. **La tua lista**: scarica un file di foglio di calcolo con nomi, indirizzi email, risposte, chi si è presentato e chi è entrato senza registrarsi.
-3. **Conservare o chiudere**: scegli **Salva nel cloud** per conservare il webinar e tutte le persone che ne fanno parte per tutto il tempo che vuoi. Oppure scegli **Chiudi webinar** per fare spazio al tuo prossimo webinar. Con il piano gratuito, un webinar chiuso e le sue registrazioni vengono eliminati 30 giorni dopo, quindi scarica prima la tua lista.`,
+3. **La chat**: premi **Scarica la chat** per ottenere un file di foglio di calcolo con ogni messaggio, quando è stato inviato e il nome scritto dal suo autore. Gli indirizzi email e i messaggi rimossi non sono inclusi. Puoi farlo anche durante il webinar, con la chat fino a quel momento.
+4. **Conservare o chiudere**: scegli **Salva nel cloud** per conservare il webinar e tutte le persone che ne fanno parte per tutto il tempo che vuoi. Oppure scegli **Chiudi webinar** per fare spazio al tuo prossimo webinar. Con il piano gratuito, un webinar chiuso e le sue registrazioni vengono eliminati 30 giorni dopo, quindi scarica prima la tua lista e la chat.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Quando ti registri o partecipi, fornisci il tuo nome e il tuo indirizzo email, p
 ## Chi può vedere cosa
 
 - **Gli altri partecipanti** vedono il tuo nome accanto ai tuoi messaggi in chat. Non vedono il tuo indirizzo email.
-- **L'organizzatore** vede il tuo nome, il tuo indirizzo email, le tue risposte, se hai partecipato e i tuoi messaggi in chat. Può scaricare questa lista, come per qualsiasi evento che organizza.
+- **L'organizzatore** vede il tuo nome, il tuo indirizzo email, le tue risposte, se hai partecipato e i tuoi messaggi in chat. Può scaricare questa lista, come per qualsiasi evento che organizza, e anche la chat: ogni messaggio, quando è stato inviato e il nome che hai scritto, senza il tuo indirizzo email.
 - **Tutti nella sala** possono vederti e sentirti se l'organizzatore ti manda in onda e tu attivi la videocamera o il microfono. Altrimenti la tua videocamera e il tuo microfono non vengono usati.
 
 ## Le email che ricevi

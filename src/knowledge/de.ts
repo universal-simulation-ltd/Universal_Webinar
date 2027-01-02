@@ -113,7 +113,8 @@ Wenn die Sitzung endet, fasst die Abschlussseite zusammen, was noch zu tun ist.
 
 1. **Aufzeichnung**: Klicke auf der Bühne auf **Dieses Webinar aufzeichnen**, um in deinem eigenen Browser aufzuzeichnen. Lade sie hoch oder füge den Link zu einer anderen Aufzeichnung ein. Er wird dann in der Nachbereitungs-E-Mail an alle Angemeldeten verschickt.
 2. **Deine Liste**: lade eine Tabellendatei mit Namen, E-Mail-Adressen, Antworten, den tatsächlich Erschienenen und allen herunter, die ohne Anmeldung teilgenommen haben.
-3. **Behalten oder schließen**: wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste also vorher herunter.`,
+3. **Der Chat**: Klicke auf **Chat herunterladen**, um eine Tabellendatei mit jeder Nachricht, dem Zeitpunkt und dem eingegebenen Namen zu erhalten. E-Mail-Adressen und entfernte Nachrichten sind nicht enthalten. Das geht auch während des Webinars, dann mit dem bisherigen Chat.
+4. **Behalten oder schließen**: wähle **In der Cloud speichern**, um das Webinar und alle Beteiligten so lange zu behalten, wie du möchtest. Oder wähle **Webinar schließen**, um Platz für dein nächstes Webinar zu schaffen. Im kostenlosen Tarif werden ein geschlossenes Webinar und seine Anmeldungen 30 Tage später gelöscht. Lade deine Liste und den Chat also vorher herunter.`,
   },
   {
     id: 'privacy-for-attendees',
@@ -127,7 +128,7 @@ Wenn du dich anmeldest oder teilnimmst, gibst du deinen Namen und deine E-Mail-A
 ## Wer was sehen kann
 
 - **Andere Teilnehmende** sehen deinen Namen neben deinen Chatnachrichten. Deine E-Mail-Adresse sehen sie nicht.
-- **Der Gastgeber** sieht deinen Namen, deine E-Mail-Adresse, deine Antworten, ob du teilgenommen hast, und deine Chatnachrichten. Er kann diese Liste herunterladen, wie bei jeder Veranstaltung, die er durchführt.
+- **Der Gastgeber** sieht deinen Namen, deine E-Mail-Adresse, deine Antworten, ob du teilgenommen hast, und deine Chatnachrichten. Er kann diese Liste herunterladen, wie bei jeder Veranstaltung, die er durchführt, und ebenso den Chat: jede Nachricht, den Zeitpunkt und den Namen, den du eingegeben hast, ohne deine E-Mail-Adresse.
 - **Alle im Raum** können dich sehen und hören, wenn der Gastgeber dich auf Sendung holt und du deine Kamera oder dein Mikrofon einschaltest. Andernfalls werden deine Kamera und dein Mikrofon nicht verwendet.
 
 ## Die E-Mails, die du erhältst
